@@ -72,6 +72,19 @@
   .badge span{display:block}
   .badge i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 5px;border-radius:50%;border:4px solid #c3ccd6;background:#e3e8ee;color:#7b8794;font-style:normal;font-weight:bold;font-size:17px}
   .badge.got i{background:var(--grad);border-color:var(--light);color:white}
+  .card.path{background:var(--grad);color:white}
+  .path .small{color:#cfe3f7}
+  .path .bar{background:#ffffff2e}
+  .path .bar i{background:var(--light)}
+  .path .tier{background:#ffffff14;border-color:#ffffff33}
+  .path .tier.locked{opacity:.6}
+  .path .tier.next{border-color:var(--light)}
+  .path .tier.got{background:var(--light);border-color:var(--light);color:#102a43}
+  .path .tier.got .small{color:#102a43}
+  .card.marks{background:var(--grad);color:white}
+  .marks .small{color:#cfe3f7}
+  .marks .badge i{border-color:#ffffff33;background:#ffffff14;color:#cfe3f7}
+  .marks .badge.got i{background:var(--light);border-color:var(--light);color:#102a43}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -257,7 +270,7 @@ function badgeCard(){
     ['Sport 5×',sport,5],['Sport 20×',sport,20],['3 kvízy',q,3],['Všechny kvízy',q,all],['Ovoce a zelenina 10×',veg,10]];
   // jednou získaný odznak zůstane
   list.forEach(([n,v,need]) => { if(v>=need && !data.badges.includes(n)) data.badges.push(n); });
-  return `<div class="card"><b>Odznaky</b> <span class="small">${data.badges.length} z ${list.length}</span>
+  return `<div class="card marks"><b>Odznaky</b> <span class="small">${data.badges.length} z ${list.length}</span>
     <div class="badges">${list.map(([n,v,need]) => {
       const got = data.badges.includes(n);
       return `<div class="badge${got?' got':''}"><i>${need}</i><span>${n}</span><span class="small">${got?'Získáno':Math.min(v,need)+'/'+need}</span></div>`;
@@ -272,7 +285,7 @@ function pathCard(){
     tiles += `<div class="tier ${i<=lv?'got':i===lv+1?'next':'locked'}"><b>Úroveň ${i}</b>
       ${art ? '<div class="small">článek</div>' : ''}</div>`;
   }
-  return `<div class="card"><b>Úroveň ${lv}</b>
+  return `<div class="card path"><b>Úroveň ${lv}</b>
     <div class="bar"><i style="width:${data.xp%100}%"></i></div>
     <p class="small">${data.xp%100}/100 XP do další úrovně</p>
     <div class="track" id="track">${tiles}</div></div>`;
@@ -798,11 +811,11 @@ function page(x){
             : '<p class="small">Nic zatím není zapsáno.</p>'}
         </div>`;
       }).join('') +
-      `<div class="card"><div class="grid">`+
+      `<div class="card sum macros"><div class="grid">`+
         [['p','Bílkoviny'],['c','Sacharidy'],['f','Tuky'],['v','Vláknina']].map(([k,n]) =>
           `<div class="m"><b>${n}</b>
             <div class="circle" style="--p:${t[k] ? Math.min(100,sum(current,k)/t[k]*100) : 0}%">
-              <span>${sum(current,k)}/${t[k]} g</span></div></div>`).join('')+
+              <span><b>${sum(current,k)}</b>z ${t[k]} g</span></div></div>`).join('')+
       `</div></div>` + waterCard() + sportCard();
   }
   else if(x === 'rew'){
