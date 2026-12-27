@@ -66,6 +66,12 @@
   input:focus,select:focus{outline:2px solid var(--light)}
   /* tmavě modrá karta je jen ta s kolečky, plus spodní lišta */
   .card.sum{background:var(--grad);color:white}
+  .result.picked{outline:3px solid var(--light);font-weight:bold}
+  .result:disabled{opacity:.75}
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;text-align:center;font-size:13px}
+  .badge span{display:block}
+  .badge i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 5px;border-radius:50%;border:4px solid #c3ccd6;background:#e3e8ee;color:#7b8794;font-style:normal;font-weight:bold;font-size:17px}
+  .badge.got i{background:var(--grad);border-color:var(--light);color:white}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -89,7 +95,34 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
 const KEY = 'nutriapp';
 // ČLÁNKY: text se doplní do "text". Odemyká se úrovní (level) nebo počtem zápisů (count + need).
 const articles = [
-  {id:'bilkoviny', title:'Proč jsou pro nás důležité bílkoviny', level:5, text:''},
+  {id:'hydratace', title:"Hydratace a sportovní výkon", level: 1,
+   text:"Spousta lidí nebere v potaz jak důležitá je hydratace pro sportovní výkon, v dnešním článku se proto na toto téma zaměříme. Důležité je i to v jakém stavu (hydratovaném) do aktivity vstupujeme. Studie poukazují na to, že dokonce hyperhydratace může podpořit náš výkon. Konkrétně tak, že dokáže napomáhat k udržovaní hladiny nižšího srdečního tepu. Problém nastává v tom, že u mnoha lidí ve studiích se u hyperhydratace objevily zažívací potíže.\n\nDalší studie na hydrataci a výkon porovnávala dvě strategie pití vody. Obě strategie začínaly aktivitu v normálním hydratovaném stavu. Jedna ze strategií vedla k úrovni dehydratace, považované za dostatečnou k narušení výkonu, avšak bylo zjištěno, že obě strategie mají podobný vliv na 1-2 hodinový cyklistický nebo běžecký výkon se střední až vysokou intenzitou a za mírných až teplých okolních podmínek. Ovšem ani tohle neznamená závěr, že při aktivitě se dostaneme do stavu dehydratace a podáme stejný výkon jako ve stavu hydratovaném.\n\nJiná studie zase poukazovala na to, že při dehydrataci se využívá více glykogenu a sacharidů (speciálně v teplém prostředí), tento účinek se neukazoval při normálních teplotách. Výsledky naznačují, že dehydratace není jediným faktorem ovlivňujícím využívání sacharidů a glykogenu, ale může k němu přispívat, zejména v teplém prostředí. Dehydratace může při vytrvalostním cvičení zvýšit využívání sacharidů a svalového glykogenu, což by teoreticky mohlo vést k rychlejšímu vyčerpávání těchto zásob. Nelze však z této studie samotné říct, že právě kvůli tomu dehydratovaní sportovci podají horší výkon.\n\nDalší otázka je, stačí nám při aktivitách pouze voda? V jedné ze studií zkoumali, jaké mají jednotlivé typy iontových nápojů vliv na změnu plazmatického objemu (dPV) jako ukazatel centrální hydratace během kontinuálního cvičení. Hypotonický nápoj vedl k největší změně sledovaného ukazatele. Toto ovšem neznamená, že je nejlepší pro výkon, protože studie se zaměřila pouze na vliv na změnu plazmatického objemu.\n\nDůležitá je i hydratace po tréninku. Na toto byla zaměřená studie a ta zjistila, že sacharidovo-elektrolytové nápoje mohou být při rehydrataci po cvičení účinnější než samotná voda. Hlavně ty co obsahují 4-9% sacharidů nebo 0-3,9%, obě rozmezí mohou být účinná, přičemž výraznější potenciál byl pozorován u 4–9 % sacharidů. Nemůžeme ale udělat závěr, že tyto nápoje jsou vždy lepší než voda. Jejich přínos může záviset například na délce a intenzitě tréninku nebo na dostupnosti sacharidových zásob.\n\nPoslední otázkou tedy je, kolik toho vlastně vypít. Na tuto otázku neexistuje jedno množství, které by bylo vhodné pro každého sportovce. Potřeba tekutin závisí především na rychlosti pocení, délce a intenzitě výkonu a okolních podmínkách. U sportovců může být užitečné zjistit si přibližnou rychlost pocení, porovnáním tělesné hmotnosti před a po tréninku a zohledněním množství vypitých tekutin. Díky tomu můžeme získat představu o tom, kolik tekutin během konkrétní aktivity ztrácíme, a podle toho přizpůsobit svůj příjem tekutin. Cílem by nemělo být za každou cenu nahradit každou kapku potu během výkonu. Při vyšší rychlosti pocení nemusí být úplná náhrada ztracených tekutin během cvičení ani praktická, protože větší množství tekutin může způsobovat zažívací diskomfort. Naopak při nižších ztrátách tekutin může být jejich průběžné doplňování jednodušší. Proto je vhodnější brát potřebu tekutin individuálně a přizpůsobit ji konkrétnímu sportovci a podmínkám, než se řídit jedním univerzálním množstvím.",
+   note:"Nepij přes míru: velké množství vody v krátké době může být nebezpečné.",
+   quiz:[["Na čem hlavně závisí potřeba tekutin?", "Na pocení, délce a intenzitě výkonu a podmínkách", "Jen na věku", "Pro všechny je stejná"], ["Jaké potíže se u hyperhydratace ve studiích často objevily?", "Zažívací", "Se zrakem", "Se sluchem"], ["Jak se dá odhadnout rychlost pocení?", "Porovnáním váhy před a po tréninku a vypitého množství", "Podle barvy dresu", "Podle počtu kroků"], ["Které nápoje mohou být po cvičení při rehydrataci účinnější než voda?", "Sacharidovo-elektrolytové", "Alkoholické", "Žádné, voda je vždy nejlepší"], ["Musíme během výkonu nahradit každou kapku potu?", "Ne, může to způsobit zažívací potíže", "Ano, vždy", "Ano, a ještě jednou tolik"]]},
+  {id:'sacharidy', title:"Sacharidy", level: 2,
+   text:"Sacharidy jsou jedna ze 3 základních makroživin, jsou důležité, protože našemu tělu dodávají energii. Energii dodávají hlavně při náročné fyzické aktivitě např. fotbal, florbal, rychlé běhy atd. Sacharidy můžeme podle jejich struktury rozdělit na monosacharidy, disacharidy a polysacharidy. Mezi monosacharidy patří například glukóza a fruktóza, mezi disacharidy sacharóza a laktóza a mezi polysacharidy například škrob a glykogen.\n\nJednoduché sacharidy, například glukóza a sacharóza, se během trávení vstřebávají a následně mohou být využity jako zdroj energie. Ovšem další druhy sacharidů se hlavně ukládají do jater a svalů ve formě glykogenu, a když tělo potřebuje energii, tak si tenhle glykogen ze zásob vezme. Proto je nezbytné před fyzicky náročnou aktivitou doplnit zásoby glykogenu - přijmout dostatek sacharidů. Pokud nepřijmeme dostatek sacharidů, tak náš výkon nemusí být tak dobrý, jak ve skutečnosti mohl být.\n\nU aktivních jedinců se doporučuje 5-8 g/kg sacharidů za den. Při zápasech se udává dokonce i 10-12 g na kg, ale tohle jsou už extrémní dávky. Pokud ale sportuješ hlavně aerobně - jogging, pohodová jízda na kole, tak je lepší zdroj energie v podobě tuků, ano tohle se často říká, ale má to háček. Při nižší intenzitě se více využívají tuky, ale sacharidy se využívají i při aerobní aktivitě. S rostoucí intenzitou jejich význam obecně roste. Anaerobní práh představuje intenzitu, při které se při zvyšující se zátěži výrazně zvyšuje rychlost tvorby laktátu. Jeho hodnota se mezi jednotlivými lidmi liší například podle trénovanosti.\n\nSacharidy nejsou důležité jen před tréninkem, i po tréninku je vhodné aby měly své místo v jídelníčku. Jak už jsem zmínil, doplnění glykogenových zásob je důležité, navíc pomůžou s rychlejší regenerací.",
+   note:"",
+   quiz:[["Který z nich je monosacharid?", "Glukóza", "Laktóza", "Škrob"], ["Kam se v těle ukládá glykogen?", "Do jater a svalů", "Do kostí", "Do vlasů"], ["Co se děje s významem sacharidů při rostoucí intenzitě?", "Obecně roste", "Mizí", "Nemění se"], ["Kolik sacharidů se v článku uvádí pro aktivní jedince?", "5–8 g/kg za den", "50 g/kg za den", "0,1 g/kg za den"], ["Proč jsou vhodné po tréninku?", "Doplní glykogen a pomůžou s regenerací", "Nahradí spánek", "Sníží potřebu pití"]]},
+  {id:'tuky', title:"Tuky", level: 3,
+   text:"Tuky jsou 3. a poslední makroživina. Obsahují nejvíc energie z makroživin a to 9 kcal na 1 g. Tuky jsou důležité, protože slouží ke vstřebávání vitamínů A, D, E, K. Tuky se dělí na nasycené a nenasycené (nenasycené se dělí na mononenasycené a polynenasycené). Tuky jsou důležité pro tvorbu hormonů. Výsledky studií nejsou jednoznačné. Novější metaanalýza nenašla významný rozdíl v hladinách sledovaných pohlavních hormonů mezi nízkotučnou a vysokotučnou dietou, zatímco některé dřívější studie a metaanalýzy našly při nízkotučné dietě pokles testosteronu.\n\nTuky ale nejsou jen prospěšné, můžou nám i škodit. Největší pozornost bychom měli věnovat nasyceným tukům a trans-mastným kyselinám, při jejich sníženém příjmu můžeme snížit riziko kardiovaskulárních onemocnění. Přínos se objevil u lidí bez kardiovaskulárního onemocnění, ale i u lidí s již existujícím onemocněním. Nasycené tuky můžeme nahradit polynenasycenými tuky.\n\nU kardiovaskulárních onemocnění je také důležitý příjem omega-3, protože omega-3 mohou mírně snižovat riziko onemocnění, zajímavostí je, že EPA více než EPA+DHA. Vyšší dávka omega-3 byla spojena s větším účinkem u některých sledovaných kardiovaskulárních výsledků.\n\nDoporučený denní příjem tuků se pohybuje od 20-30 % z energie denního příjmu. Nasycených by mělo být kolem 10 %.\n\nZávěr: Je důležité, jaké zdroje tuků konzumujeme a v jaké míře.",
+   note:"",
+   quiz:[["Kolik energie má 1 g tuku?", "9 kcal", "4 kcal", "1 kcal"], ["Které vitamíny pomáhají tuky vstřebávat?", "A, D, E, K", "B a C", "Žádné"], ["Které tuky bychom měli hlídat nejvíc?", "Nasycené a trans", "Polynenasycené", "Omega-3"], ["Čím je vhodné nahrazovat nasycené tuky?", "Polynenasycenými", "Trans tuky", "Cukrem"], ["Na čem u tuků záleží?", "Na zdroji i množství", "Jen na barvě", "Na ničem"]]},
+  {id:'bilkoviny', title:"Proč jsou pro nás důležité bílkoviny", count:'bilkoviny', need:10, hint:'Zapiš 10 zdrojů bílkovin (aspoň 10 g bílkovin na 100 g)',
+   text:"Bílkoviny jsou jedna ze 3 základních makroživin. Dělí se na esenciální a neesenciální, esenciální musíme přijímat stravou, protože si je tělo neumí vyrobit (neesenciální umí tělo syntetizovat). Dále se dělí na plnohodnotné a neplnohodnotné. Plnohodnotné obsahují všechny esenciální aminokyseliny (látka, z které se skládají bílkoviny) v dostatečném množství, plnohodnotné bílkoviny jsou často živočišného původu, neplnohodnotné bývají z rostlinných zdrojů. U některých rostlinných zdrojů je vhodné kombinovat různé zdroje bílkovin, abychom pokryli potřebu všech esenciálních aminokyselin, výjimku tvoří sója, která je plnohodnotná. Bílkoviny jsou základní stavební kámen našeho organismu, svalů, kloubů, kůže a vnitřních orgánů.\n\nOvšem není to jen složka našeho organismu, tato makroživina má význam i na náš fyzický výkon. Přiměřený příjem bílkovin se u každého liší podle hmotnosti, tréninku apod., u neaktivních dospělých jedinců se udává příjem zhruba 1 g na 1 kg. Sportovci (ne siloví) cca 1,3-1,7 g, každý člověk je jiný, proto někomu bude vyhovovat více a někomu zase méně. Největší příjem by měli mít dospívající sportovci, hodnota bílkovin u nich se pohybuje až kolem 2 g na kg. Pokud pokryjeme tyhle hodnoty stravou, tak je zbytečné zařazovat do stravy proteinové suplementy, přijímat více bílkovin ve většině případů nemá další benefity. Proteinový suplement tedy není sám o sobě nutností. Je především praktickým způsobem, jak zvýšit příjem bílkovin v případě, že je obtížné pokrýt potřebu běžnou stravou. Na stranu druhou konzumovat málo bílkovin se také nevyplácí, protože bílkoviny mají pozitivní vliv na nárůst svalové hmoty a síly. Bílkoviny také mají mírně pozitivní vliv na vytrvalostní výkon, společně se sacharidy nám můžou opravdu pomoci.\n\nČastá otázka je, co jíst po tréninku, vhodné je zkombinovat sacharidy společně s bílkovinami, sacharidy doplní zásoby glykogenu a bílkoviny se postarají o růst a regeneraci svalů. Příjem bílkovin po tréninku je praktický způsob, jak zajistit dostatečný příjem bílkovin v období kolem tréninku.\n\nZávěr: Dostatečný příjem bílkovin je nesmírně důležitý, ovšem dá se zvládnout i bez suplementace.",
+   note:"",
+   quiz:[["Co jsou esenciální aminokyseliny?", "Ty, které musíme přijímat stravou", "Ty, které si tělo vyrobí samo", "Ty, které jsou jen v ovoci"], ["Která rostlinná bílkovina je plnohodnotná?", "Sója", "Rýže", "Jablko"], ["Kolik bílkovin se uvádí pro neaktivní dospělé?", "Zhruba 1 g na kg", "Zhruba 10 g na kg", "Žádné"], ["Je proteinový doplněk nutný?", "Ne, je to jen praktická pomoc", "Ano, pro každého", "Ano, pro každého, kdo pije vodu"], ["Co je vhodné jíst po tréninku?", "Bílkoviny se sacharidy", "Jen sůl", "Nic až do druhého dne"]]},
+  {id:'kreatin', title:"Kreatin", level: 7,
+   text:"Kreatin patří mezi nejlépe prozkoumané sportovní doplňky. Ve stravě se nachází hlavně v mase, ovšem je obtížné přijmout množství používané v suplementačních protokolech pouze ze stravy. A k čemu vlastně kreatin slouží? Kreatin podle studií mírně podporuje nárůst svalové hmoty (samozřejmě k tomu musí být vyvinuta i potřebná fyzická aktivita, kreatin sám o sobě svaly nezvětší), dále také může zlepšovat sílu.\n\nNo a proč se teda na hodně informačních zdrojích uvádí, že je vhodný pro všechny, i když nechtějí podpořit tvorbu svalů. Je to kvůli tomu, že podle nejnovějších studií může mít kreatin pozitivní vliv i na kognitivní funkce (hlavně ty krátkodobé). V jedné ze studií vědci přišli na to, že mozek může mít více energie, díky tomu, že kreatin zvyšuje kapacitu tvorby energie v mitochondriích (tato energie samozřejmě pomáhá celému tělu, ale dost také mozku). Tento vztah mezi tvorbou energie a funkcí mozku může být jedním z důvodů, proč má kreatin potenciál pozitivně ovlivňovat kognitivní funkce. Dosavadní studie naznačují, že kreatin může pozitivně ovlivňovat některé kognitivní funkce, především krátkodobou paměť, pozornost a rychlost zpracování informací. Výsledky jsou slibné, ale k definitivnímu potvrzení jsou potřeba další studie.\n\nNa závěr je důležité zmínit, že studie při suplementaci kreatinem nepoukazují na poškození ledvin. Při hodnocení vlivu kreatinu na ledviny se sleduje například eGFR (odhadovaná glomerulární filtrace), která slouží jako ukazatel funkce ledvin. Novější metaanalýzy nezjistily významné změny eGFR po suplementaci kreatinu, přestože se hladina kreatininu může mírně zvýšit.\n\nA kolik kreatinu vlastně brát? V běžně používaných protokolech se po případné nasycovací fázi používá přibližně 3–5 g denně. Existuje také nasycovací fáze, při které se nejčastěji dávají dávky cca 20 g po dobu 5-7 dní, poté se přechází na tzv. udržovací fázi a to jsou již zmíněné 3-5 g.",
+   note:"Doplňky se před 18. rokem, při onemocnění ledvin, v těhotenství nebo při užívání léků neberou bez porady s lékařem.",
+   quiz:[["Kde se kreatin ve stravě nachází hlavně?", "V mase", "V ovoci", "V rostlinných olejích"], ["Co platí o kreatinu a svalech?", "Mírně podporuje nárůst, ale jen spolu s pohybem", "Zvětší svaly i bez pohybu", "Na svaly nemá žádný vliv"], ["Jaká denní dávka se běžně používá po případné nasycovací fázi?", "Přibližně 3–5 g", "Přibližně 50 g", "Přibližně 100 g"], ["Co ukazuje eGFR?", "Funkci ledvin", "Množství svalů", "Hydrataci kůže"], ["Jak jisté jsou účinky na kognitivní funkce?", "Slibné, ale potřebují další studie", "Definitivně potvrzené", "Byly vyvráceny"]]},
+  {id:'omega3', title:"Omega-3", level: 9,
+   text:"Omega-3 jsou jeden z druhů tuku, konkrétně patří do skupiny polynenasycených tuků (společně s omega-6), mezi nejznámější omega-3 mastné kyseliny patří EPA a DHA. Omega-3 se nejčastěji nachází v mořských živočiších. A k čemu omegy vlastně slouží?\n\nOmega-3 můžou snižovat riziko aterosklerotických onemocnění, celkově můžou podporovat zdraví srdce a celého kardiovaskulárního systému. Část jejich účinku souvisí například se snižováním hladiny triglyceridů a u některých skupin také s krevním tlakem.\n\nMají pozitivní vliv také na funkci mozku. Některé studie u starších lidí naznačují souvislost mezi vyšším příjmem omega-3 a nižším rizikem kognitivního poklesu a demence. Můžou mít také přínos pro kognitivní funkce a to hlavně u lidí, kteří mají nějaký problém s kognitivními funkcemi. Zajímavostí je, že samotná DHA měla mírně větší účinek než EPA+DHA.\n\nOvšem omegy se nám můžou hodit i při tvorbě svalů. Některé studie naznačují, že omega-3 mohou podporovat některé procesy spojené s regenerací po náročném tréninku. Zda to vede přímo k většímu růstu svalové hmoty, však není tak jednoznačné.\n\nV různých studiích se používaly velmi rozdílné dávky omega-3, od stovek miligramů až po několik gramů EPA+DHA denně. Proto není možné stanovit jednu univerzální dávku pro všechny účely. V běžných doplňcích se často setkáme s dávkami přibližně 500–1500 mg EPA+DHA denně. Konkrétní potřebné množství se ale může lišit podle jídelníčku a účelu suplementace.",
+   note:"Vyšší dávky doplňků konzultuj s lékařem, hlavně když bereš léky na ředění krve nebo máš potíže se srdečním rytmem.",
+   quiz:[["Do jaké skupiny tuků omega-3 patří?", "Polynenasycené", "Nasycené", "Trans tuky"], ["Které omega-3 jsou nejznámější?", "EPA a DHA", "A a D", "B6 a B12"], ["Kde se nejčastěji nachází?", "V mořských živočiších", "V bílém cukru", "V bílé rýži"], ["S čím souvisí část jejich účinku na srdce?", "Se snižováním triglyceridů", "Se zvyšováním cholesterolu", "Se zvýšením tepu"], ["Existuje jedna univerzální dávka pro všechny účely?", "Ne", "Ano, 10 g", "Ano, 100 mg"]]},
+  {id:'zelezo', title:"Železo", level: 11,
+   text:"Železo je jeden z důležitých minerálů pro naše tělo. Je potřebný nejen pro sportovní výkon, ale také pro celkové zdraví a správné fungování imunity. V tomhle textu si rozebereme jaké může mít železo účinky. Ženy mají vyšší riziko nedostatku železa, mimo jiné kvůli ztrátám krve při menstruaci. Je nesmírně důležité při těhotenství, jak pro zdraví matky tak i plodu.\n\nNež se přesuneme na vliv železa na sportovní výkon, pojďme se podívat jestli železo může mít vliv na riziko kardiovaskulárních onemocnění. U pacientů se srdečním selháním studie naznačují, že intravenózní podávání železa snižuje riziko HHF, ale zda je to spojeno se snížením kardiovaskulární nebo celkové mortality, zůstává nejednoznačné.\n\nŽelezo je důležité u sportovců, protože jeho nedostatek může snižovat výkon, suplementace může pomoci především sportovcům s nedostatkem železa. Železo mělo účinek u sportovců, kteří měli hladinu ferritinu pod 20 mikrogramů/l, u sportovců nad 20 µg/L nemělo takový účinek. Podle některých studií může napomáhat zvyšovat VO2 max a aerobní výkon, ovšem toto není jednoznačné a jsou zapotřebí další studie.\n\nV jednotlivých studiích se používaly různé dávky železa, přibližně od 16 do 100 mg denně. Nelze z toho ale vyvozovat univerzální doporučené dávkování, protože potřeba suplementace závisí na výchozím stavu železa a konkrétní situaci.",
+   note:"Železo neber naslepo. Nejdřív krevní test a porada s lékařem, nadbytek škodí. Bezpečný denní příjem pro dospělé je podle EFSA kolem 40 mg.",
+   quiz:[["Kdo má vyšší riziko nedostatku železa?", "Ženy", "Muži", "Všichni úplně stejně"], ["Proč je to mimo jiné?", "Kvůli ztrátám krve při menstruaci", "Kvůli delším vlasům", "Kvůli menší spotřebě vody"], ["Komu suplementace pomáhá hlavně?", "Sportovcům s nedostatkem železa", "Každému bez rozdílu", "Jen lidem, kteří nesportují"], ["Pod jakou hladinou ferritinu se ve studiích projevil účinek?", "Pod 20 µg/l", "Pod 500 µg/l", "Na hladině nezáleželo"], ["Na čem závisí potřeba suplementace?", "Na výchozím stavu železa a situaci", "Na ročním období", "Na velikosti bot"]]},
   {id:'vlaknina', title:'Proč je pro nás důležitá vláknina', count:'vlaknina', need:10, hint:'Zapiš 10 zdrojů vlákniny (aspoň 5 g vlákniny na 100 g)', text:''},
   {id:'zelenina', title:'Proč jíst ovoce a zeleninu', count:'zelenina', need:10, hint:'Zapiš 10× ovoce nebo zeleninu', text:''}
 ];
@@ -106,7 +139,7 @@ function tasks(d){
 }
 function dayXp(d){
   return 10*Math.min(d.foods.length,5) + 5*Math.floor(Math.min(d.water,2000)/250)
-    + tasks(d).reduce((a,t) => a + (t[1]>=t[2] ? t[3] : 0), 0);
+    + (d.bonus||0) + tasks(d).reduce((a,t) => a + (t[1]>=t[2] ? t[3] : 0), 0);
 }
 // XP se počítají jen za dnešek, aby nešly nasbírat zpětným vyplňováním
 function change(fn){
@@ -120,7 +153,7 @@ function change(fn){
 const level = () => Math.floor(data.xp/100)+1;
 function count(kind){
   const all = Object.values(data.days).flatMap(d => d.foods);
-  return all.filter(f => kind==='vlaknina' ? f.grams>0 && f.v/f.grams*100>=5 : fruitVeg.has(f.name)).length;
+  return all.filter(f => kind==='bilkoviny' ? f.grams>0 && f.p/f.grams*100>=10 : kind==='vlaknina' ? f.grams>0 && f.v/f.grams*100>=5 : fruitVeg.has(f.name)).length;
 }
 // jednou odemčený článek zůstane odemčený
 function unlock(){
@@ -163,9 +196,72 @@ function rewardsPage(){
   return `<h1>Odměny</h1>` + pathCard() + tasksCard() + `<h2>Články</h2>` + articles.map(a => {
     const open = data.unlocked.includes(a.id);
     const how = a.level ? `Odemkne se na úrovni ${a.level} (teď ${level()})` : `${a.hint} (${Math.min(count(a.count),a.need)}/${a.need})`;
-    return `<div class="card${open?'':' locked'}"><div class="row"><b>${a.title}</b>${open?'':'<span class="small">Zamčeno</span>'}</div>
-      ${open ? `<p style="white-space:pre-line">${a.text ? esc(a.text) : 'Text připravujeme.'}</p>` : `<p class="small">${how}</p>`}</div>`;
+    if(!open) return `<div class="card locked"><div class="row"><b>${a.title}</b><span class="small">Zamčeno</span></div><p class="small">${how}</p></div>`;
+    const shown = openArticle===a.id;
+    return `<div class="card" id="art-${a.id}"><div class="row"><b>${a.title}</b><button onclick="toggleArticle('${a.id}')">${shown?'Zavřít':'Číst'}</button></div>
+      ${shown ? `<p style="white-space:pre-line">${a.text ? esc(a.text) : 'Text připravujeme.'}</p>
+        ${a.note ? `<p class="small"><b>Upozornění:</b> ${a.note}</p>` : ''}
+        ${a.text ? '<p class="small">Informační text, nenahrazuje radu lékaře nebo nutričního terapeuta.</p>' : ''}
+        ${a.quiz ? quizBox(a) : ''}` : ''}</div>`;
   }).join('') + xpChart();
+}
+
+let openArticle = null, quiz = null;
+function toggleArticle(id){ openArticle = openArticle===id ? null : id; quiz = null; page('rew'); el('art-'+id).scrollIntoView(); }
+function redraw(){ const y = scrollY, x = el('track').scrollLeft; page('rew'); el('track').scrollLeft = x; scrollTo(0,y); }
+function startQuiz(id){
+  const a = articles.find(a => a.id===id);
+  const mix = list => list.map(v => [Math.random(),v]).sort((a,b) => a[0]-b[0]).map(v => v[1]);
+  quiz = {id, order:a.quiz.map(q => mix([0,1,2])), picked:[], result:null};
+  redraw();
+}
+function answer(i,n){ quiz.picked[i] = n; redraw(); }
+function finishQuiz(){
+  if(quiz.picked.filter(v => v!==undefined).length<5){ alert('Odpověz na všech 5 otázek.'); return; }
+  quiz.result = quiz.picked.filter(v => v===0).length;
+  if(quiz.result>=4 && !data.quizzes.includes(quiz.id)){
+    // XP za kvíz jen jednou, vždy k dnešku
+    const d = data.days[today()] || (data.days[today()] = {foods:[],water:0});
+    d.bonus = (d.bonus||0)+10; data.xp += 10; d.gain = dayXp(d);
+    data.quizzes.push(quiz.id); unlock(); save();
+  }
+  redraw();
+}
+function quizBox(a){
+  const done = data.quizzes.includes(a.id);
+  if(!quiz || quiz.id!==a.id) return `<button onclick="startQuiz('${a.id}')">${done?'Kvíz znovu':'Spustit kvíz (+10 XP)'}</button>`;
+  const r = quiz.result;
+  return a.quiz.map((q,i) => `<div class="food"><b>${i+1}. ${q[0]}</b>${quiz.order[i].map(n => {
+      const mine = quiz.picked[i]===n;
+      const mark = r===null ? '' : n===0 ? ' (správně)' : mine ? ' (tvoje odpověď)' : '';
+      return `<button class="result${mine?' picked':''}" ${r===null?`onclick="answer(${i},${n})"`:'disabled'}>${q[n+1]}${mark}</button>`;
+    }).join('')}</div>`).join('') +
+    (r===null ? '<button onclick="finishQuiz()">Vyhodnotit</button>'
+      : `<p><b>${r} z 5 správně.</b> ${r>=4 ? 'Kvíz splněn, 10 XP se počítá jen jednou.' : 'Na 10 XP potřebuješ aspoň 4.'}</p><button onclick="startQuiz('${a.id}')">Zkusit znovu</button>`);
+}
+
+// nejdelší série dní po sobě, kdy je zapsané aspoň jedno jídlo
+function streak(){
+  const dates = Object.keys(data.days).filter(k => data.days[k].foods.length && k<=today()).sort();
+  let best = 0, run = 0;
+  dates.forEach((k,i) => { run = i && shift(dates[i-1],1)===k ? run+1 : 1; best = Math.max(best,run); });
+  return best;
+}
+function badgeCard(){
+  const days = Object.values(data.days);
+  const drink = days.filter(d => d.water>=data.waterGoal).length;
+  const sport = days.reduce((a,d) => a+(d.sport||[]).length, 0);
+  const veg = count('zelenina'), q = data.quizzes.length, row = streak();
+  const all = articles.filter(a => a.quiz).length;
+  const list = [['Série 3 dny',row,3],['Série 7 dní',row,7],['Série 30 dní',row,30],['Pití 5 dní',drink,5],['Pití 20 dní',drink,20],
+    ['Sport 5×',sport,5],['Sport 20×',sport,20],['3 kvízy',q,3],['Všechny kvízy',q,all],['Ovoce a zelenina 10×',veg,10]];
+  // jednou získaný odznak zůstane
+  list.forEach(([n,v,need]) => { if(v>=need && !data.badges.includes(n)) data.badges.push(n); });
+  return `<div class="card"><b>Odznaky</b> <span class="small">${data.badges.length} z ${list.length}</span>
+    <div class="badges">${list.map(([n,v,need]) => {
+      const got = data.badges.includes(n);
+      return `<div class="badge${got?' got':''}"><i>${need}</i><span>${n}</span><span class="small">${got?'Získáno':Math.min(v,need)+'/'+need}</span></div>`;
+    }).join('')}</div></div>`;
 }
 
 function pathCard(){
@@ -244,6 +340,25 @@ function waterCard(){
     <button onclick="water(1)">Přidat pití</button><button onclick="water(-1)" ${w?'':'disabled'}>Ubrat</button></div>`;
 }
 
+function exportData(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+  a.download = 'jidelnicek-zaloha-'+today()+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+async function importData(input){
+  const file = input.files[0]; input.value = '';
+  if(!file) return;
+  let d;
+  try { d = JSON.parse(await file.text()); } catch(e){}
+  const obj = x => x && typeof x==='object' && !Array.isArray(x);
+  const ok = obj(d) && d.ml && obj(d.days) && Object.values(d.days).every(x => obj(x) && Array.isArray(x.foods));
+  if(!ok){ alert('Tenhle soubor není záloha z této aplikace.'); return; }
+  if(!confirm('Přepsat současná data zálohou? Dní v záloze: '+Object.keys(d.days).length)) return;
+  data = Object.assign(blank(), d);
+  save(); alert('Záloha obnovena.'); page('profile');
+}
 function profileCards(){
   const p = data.profile;
   const input = (id,label,val) => `<label>${label}</label><input id="${id}" inputmode="decimal" value="${val||''}">`;
@@ -257,6 +372,11 @@ function profileCards(){
       <button onclick="saveProfile()">Uložit</button>
       <button onclick="calculate()">Spočítat příjem a makra</button>
       <p class="small">Výpočet je orientační odhad pro zdravé dospělé, bez cílové váhy na udržení váhy (vzorec Mifflin–St Jeor). Sport se přičítá zvlášť podle zápisu.</p></div>
+    <div class="card"><h2>Záloha dat</h2>
+      <p class="small">Stáhne soubor se zápisy, odznaky i profilem. Obnovení přepíše to, co v aplikaci teď je.</p>
+      <button onclick="exportData()">Stáhnout zálohu</button>
+      <button onclick="el('backupfile').click()">Obnovit ze zálohy</button>
+      <input type="file" id="backupfile" accept=".json,application/json" hidden onchange="importData(this)"></div>
     <div class="card"><h2>Soukromí</h2>
       <p class="small">Tvoje zápisy a údaje z profilu se ukládají jen v tomto prohlížeči a aplikace je nikam neodesílá.</p>
       <p class="small">Při hledání podle čárového kódu se kód posílá službě Open Food Facts, která při tom vidí i běžné technické údaje, například IP adresu.</p>
@@ -606,7 +726,7 @@ const round = n => Math.round(n*10)/10;
 const num = s => Number(String(s).replace(',','.'));
 
 function blank(){
-  return {ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
+  return {badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
 }
 function load(){
   let d;
@@ -700,7 +820,8 @@ function page(x){
           `<div class="food row"><span>${nice(k)}<br><span class="small">${Math.round(sum(k,'kcal'))} kcal · pití ${data.days[k].water} ml</span></span>
             <button onclick="openDay('${k}')">Otevřít</button></div>`).join('')
           : '<p class="small">Zatím žádné záznamy.</p>'}
-      </div>`;
+      </div>${badgeCard()}`;
+    save();
   }
   else {
     a.innerHTML = `<h1>${data.profile.nick ? esc(data.profile.nick) : 'Profil'}</h1>${profileCards()}
