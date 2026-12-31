@@ -85,6 +85,9 @@
   .marks .small{color:#cfe3f7}
   .marks .badge i{border-color:#ffffff33;background:#ffffff14;color:#cfe3f7}
   .marks .badge.got i{background:var(--light);border-color:var(--light);color:#102a43}
+  .chip{padding:7px 11px;font-size:14px}
+  label.check{display:flex;align-items:center;gap:8px}
+  label.check input{width:auto;margin:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -268,9 +271,13 @@ function badgeCard(){
   const all = articles.filter(a => a.quiz).length;
   const list = [['Série 3 dny',row,3],['Série 7 dní',row,7],['Série 30 dní',row,30],['Pití 5 dní',drink,5],['Pití 20 dní',drink,20],
     ['Sport 5×',sport,5],['Sport 20×',sport,20],['3 kvízy',q,3],['Všechny kvízy',q,all],['Ovoce a zelenina 10×',veg,10]];
+  if(data.trackW && data.goal && data.profile.age>=18){
+    if(data.goal.type==='keep') [14,28,56].forEach(n => list.push([`Váha drží ${n/7} ${n/7<5?'týdny':'týdnů'}`,keptDays(),n]));
+    else [25,50,75,100].forEach(n => list.push([n===100?'Cílová váha':`Cíl váhy ${n} %`,goalPercent(),n]));
+  }
   // jednou získaný odznak zůstane
   list.forEach(([n,v,need]) => { if(v>=need && !data.badges.includes(n)) data.badges.push(n); });
-  return `<div class="card marks"><b>Odznaky</b> <span class="small">${data.badges.length} z ${list.length}</span>
+  return `<div class="card marks"><b>Odznaky</b> <span class="small">${list.filter(b => data.badges.includes(b[0])).length} z ${list.length}</span>
     <div class="badges">${list.map(([n,v,need]) => {
       const got = data.badges.includes(n);
       return `<div class="badge${got?' got':''}"><i>${need}</i><span>${n}</span><span class="small">${got?'Získáno':Math.min(v,need)+'/'+need}</span></div>`;
@@ -306,7 +313,7 @@ function sportCard(){
     <div id="other" hidden><input id="sportName" placeholder="Jaký sport nebo aktivita?"></div>
     <input id="minutes" inputmode="numeric" placeholder="Kolik minut?">
     <input id="burnt" inputmode="numeric" placeholder="Spálené kcal (volitelné, např. z hodinek)">
-    <p class="small">Když kalorie nevyplníš, spočítají se odhadem z minut a váhy. U „Jiné“ je vyplň. Z hodinek opiš aktivní kalorie.</p>
+    <p class="small">Kalorie vyplňovat nemusíš, appka je odhadne z délky sportu a tvé váhy v Profilu. Jen u volby „Jiné“ je zadej. Pokud máš hodinky, použij z nich údaj o aktivních kaloriích.</p>
     <button onclick="addSport()">Přidat sport</button>
     ${list.map((x,i) => `<div class="food row"><span>${esc(x.name)}${x.min ? ' · '+x.min+' min' : ''} · ${x.own?'':'asi '}${x.kcal} kcal</span>
       <button onclick="delSport(${i})">Smazat</button></div>`).join('')}</div>`;
@@ -385,6 +392,7 @@ function profileCards(){
       <button onclick="saveProfile()">Uložit</button>
       <button onclick="calculate()">Spočítat příjem a makra</button>
       <p class="small">Výpočet je orientační odhad pro zdravé dospělé, bez cílové váhy na udržení váhy (vzorec Mifflin–St Jeor). Sport se přičítá zvlášť podle zápisu.</p></div>
+    ${weightSettings()}
     <div class="card"><h2>Záloha dat</h2>
       <p class="small">Stáhne soubor se zápisy, odznaky i profilem. Obnovení přepíše to, co v aplikaci teď je.</p>
       <button onclick="exportData()">Stáhnout zálohu</button>
@@ -393,7 +401,7 @@ function profileCards(){
     <div class="card"><h2>Soukromí</h2>
       <p class="small">Tvoje zápisy a údaje z profilu se ukládají jen v tomto prohlížeči a aplikace je nikam neodesílá.</p>
       <p class="small">Při hledání podle čárového kódu se kód posílá službě Open Food Facts, která při tom vidí i běžné technické údaje, například IP adresu.</p>
-      <p class="small">Kamera a fotky slouží jen k přečtení kódu přímo v zařízení. Všechno smažeš tlačítkem „Vymazat všechna data“.</p></div>
+      <p class="small">Kamera a fotky slouží jen k přečtení kódu a tabulky hodnot přímo v zařízení. Pro čtení tabulky se při prvním použití stáhne program z cdn.jsdelivr.net, fotka se nikam neposílá. Všechno smažeš tlačítkem „Vymazat všechna data“.</p></div>
     <div class="card"><h2>Registrace</h2><p class="small">Připravujeme. Zatím se nic nikam neodesílá.</p>
       <input type="email" placeholder="E-mail" disabled><button disabled>Zaregistrovat</button></div>`;
 }
@@ -415,7 +423,8 @@ function calculate(){
   const keep = (10*p.weight + 6.25*p.height - 5*p.age + (p.sex==='m'?5:-161)) * 1.2;
   // bez cílové váhy (nebo do 1 kg rozdílu) se váha udržuje
   let kcal = keep, plan = 'udržení váhy';
-  if(p.goalw && p.goalw <= p.weight-1){
+  if(data.goal && data.goal.type==='keep'){ /* zvolené držení váhy */ }
+  else if(p.goalw && p.goalw <= p.weight-1){
     const minW = 18.5*(p.height/100)**2;
     if(p.goalw < minW){ save(); alert('Tahle cílová váha je pod zdravým rozmezím pro tvou výšku, proto pro ni příjem nespočítám. Poraď se s lékařem nebo nutričním terapeutem.'); return; }
     // mírný deficit: 15 %, nejvýš 500 kcal, a ne pod bezpečné minimum
@@ -739,7 +748,7 @@ const round = n => Math.round(n*10)/10;
 const num = s => Number(String(s).replace(',','.'));
 
 function blank(){
-  return {badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
+  return {meals:[],weights:{},trackW:false,goal:null,badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
 }
 function load(){
   let d;
@@ -801,7 +810,7 @@ function page(x){
       </div>${burned(current) ? `<p class="small">Cíl kalorií zahrnuje +${burned(current)} kcal za sport.</p>` : ''}`+
       parts.map((part,i) => {
         const list = d.foods.map((f,idx) => [f,idx]).filter(([f]) => f.part===part);
-        return `<div class="card">
+        return `<div class="card" id="meal-${i}">
           <div class="row"><b>${part}</b>
             <button onclick="toggleForm(${i})">${openForm===i ? 'Zavřít' : '+ Přidat potravinu'}</button></div>
           ${openForm===i ? form(i) : ''}
@@ -809,6 +818,8 @@ function page(x){
             `<div class="food row"><span>${esc(f.name)}${f.grams ? ' · '+f.grams+' g' : ''} · ${Math.round(f.kcal)} kcal</span>
               <button onclick="del(${idx})">Smazat</button></div>`).join('')
             : '<p class="small">Nic zatím není zapsáno.</p>'}
+          ${!list.length && yesterday(i).length ? `<button onclick="copyYesterday(${i})">Zkopírovat ze včerejška (${Math.round(yesterday(i).reduce((a,f)=>a+(+f.kcal||0),0))} kcal)</button>` : ''}
+          ${list.length>1 ? `<button onclick="saveMeal(${i})">Uložit jako moje jídlo</button>` : ''}
         </div>`;
       }).join('') +
       `<div class="card sum macros"><div class="grid">`+
@@ -827,7 +838,7 @@ function page(x){
   else if(x === 'pro'){
     const dates = Object.keys(data.days).filter(k => data.days[k].foods.length || data.days[k].water).sort().reverse();
     a.innerHTML = `<h1>Pokrok</h1>
-      ${chart()}${sportWeek()}
+      ${weightCard()}${chart()}${sportWeek()}
       <div class="card"><b>Historie</b>
         ${dates.length ? dates.slice(0,30).map(k =>
           `<div class="food row"><span>${nice(k)}<br><span class="small">${Math.round(sum(k,'kcal'))} kcal · pití ${data.days[k].water} ml</span></span>
@@ -852,16 +863,19 @@ function page(x){
 
 function form(i){
   return `<div class="form">
+    ${myMeals(i)}
     <label>Hledat potravinu nebo čárový kód</label>
     <input id="q" placeholder="název, nebo čísla čárového kódu" autocomplete="off" oninput="local()" onkeydown="if(event.key==='Enter')search()">
     <button onclick="search()">Najít podle čárového kódu</button>
     <button onclick="scan()">Skenovat kamerou</button>
-    <label class="filebtn">Načíst z fotky<input type="file" accept="image/*" capture="environment" onchange="photo(this)" hidden></label>
+    <label class="filebtn">Čárový kód z fotky<input type="file" accept="image/*" capture="environment" onchange="photo(this)" hidden></label>
+    <label class="filebtn">Vyfotit tabulku hodnot<input type="file" accept="image/*" capture="environment" onchange="labelPhoto(this)" hidden></label>
     <div id="reader"></div>
     <button id="stop" onclick="stopScan()" hidden>Zastavit kameru</button>
     <div id="results"></div>
-    <label>Název</label><input id="name" autocomplete="off">
+    <label>Název</label><input id="name" autocomplete="off" oninput="portions()">
     <label>Snědené množství (g)</label><input id="grams" inputmode="decimal" oninput="preview()">
+    <div id="portions"></div>
     <p class="small">Hodnoty na 100 g (vyplní se výběrem, jdou i přepsat):</p>
     ${fields.map(k => `<label>${labels[k]}</label><input id="${k}" inputmode="decimal" oninput="preview()">`).join('')}
     <p id="preview"></p>
@@ -899,6 +913,205 @@ async function scan(){
     show([],'Kameru se nepodařilo spustit. Povol ji v prohlížeči, nebo použij Načíst z fotky.');
   }
 }
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// orientační váha jednoho kusu / porce v gramech
+const units = {};
+[['ks',{Banán:120,Jablko:150,Pomeranč:150,Mandarinka:70,Hruška:160,Broskev:150,Nektarinka:140,Meruňky:40,Švestky:30,Kiwi:75,Rajče:120,Okurka:350,Mrkev:80,Cibule:100,
+    'Paprika červená':150,'Paprika zelená':150,'Paprika žlutá':150,'Brambory vařené':90,Vejce:55,'Vejce vařené':50,'Vaječný bílek':33,'Žloutek':17,
+    Rohlík:43,Houska:60,Croissant:60,'Tortilla pšeničná':60,'Knäckebrot':10,'Rýžové chlebíčky':9,'Párek':50,'Sušenky máslové':10}],
+ ['plátek',{'Chléb pšeničný':50,'Chléb žitný':50,'Chléb celozrnný':50,'Toastový chléb':30,'Šunka vepřová':20,'Šunka kuřecí':20,'Salám':10,'Salám vysočina':8,
+    Edam:20,'Eidam 30 %':20,Gouda:20,'Ementál':20}],
+ ['lžíce',{'Olivový olej':13,'Řepkový olej':13,'Slunečnicový olej':13,'Med':21,'Džem':20,'Arašídové máslo':16,'Ovesné vločky':10,Nutella:18}],
+ ['lžička',{Cukr:5,'Máslo':5}],
+ ['sklenice',{'Mléko polotučné':250,'Mléko plnotučné':250,'Mléko nízkotučné 1 %':250,Cola:250,'Pomerančový džus':250,'Jablečný džus':250,'Sójový nápoj':250,Kefír:250}],
+ ['kelímek',{'Jogurt bílý':150,'Jogurt bílý nízkotučný':150,'Řecký jogurt bílý':140,'Skyr bílý':140,'Cottage sýr':150}],
+ ['půllitr',{'Pivo světlé':500}],['sklenka',{'Víno bílé':150,'Víno červené':150}],['panák',{Vodka:40}],['odměrka',{'Proteinový prášek':30}]
+].forEach(([label,list]) => Object.entries(list).forEach(([name,g]) => units[plain(name)] = [label,g]));
+function portions(){
+  const key = plain(el('name').value.trim()), u = units[key];
+  const last = (data.own||[]).find(f => plain(f.name)===key);
+  let out = u ? [0.5,1,2,3].map(n => `<button type="button" class="chip" onclick="setGrams(${round(u[1]*n)})">${n===0.5?'½':n} ${u[0]}</button>`).join('')
+    + `<p class="small">1 ${u[0]} = asi ${u[1]} g</p>` : '';
+  if(last && last.g) out += `<button type="button" class="chip" onclick="setGrams(${+last.g})">Naposledy ${+last.g} g</button>`;
+  el('portions').innerHTML = out;
+}
+function setGrams(g){ el('grams').value = g; preview(); }
+
+// ---------- vlastní jídla a kopírování ze včerejška ----------
+const copyOf = f => Object.assign({}, f);
+function addItems(i,items){
+  change(d => items.forEach(f => d.foods.push(Object.assign(copyOf(f),{part:parts[i]}))));
+  openForm = null;
+  page('log');
+  el('meal-'+i).scrollIntoView({block:'start'});
+}
+const yesterday = i => day(shift(current,-1)).foods.filter(f => f.part===parts[i]);
+function copyYesterday(i){ addItems(i, yesterday(i)); }
+function saveMeal(i){
+  const items = day(current).foods.filter(f => f.part===parts[i]);
+  const name = (prompt('Jak se má jídlo jmenovat? (např. Ovesná kaše)')||'').trim().slice(0,40);
+  if(!name) return;
+  data.meals = data.meals.filter(m => plain(m.name)!==plain(name));
+  data.meals.unshift({name, items:items.map(copyOf)});
+  save(); alert('Uloženo. Najdeš ho po klepnutí na „+ Přidat potravinu“.'); page('log');
+}
+function addMeal(i,n){ addItems(i, data.meals[n].items); }
+function delMeal(n){ if(confirm('Smazat vlastní jídlo „'+data.meals[n].name+'“?')){ data.meals.splice(n,1); save(); page('log'); } }
+function myMeals(i){
+  if(!data.meals.length) return '';
+  return `<p><b>Moje jídla</b></p>`+data.meals.map((m,n) => `<div class="food row"><span>${esc(m.name)}<br><span class="small">${Math.round(m.items.reduce((a,f)=>a+(+f.kcal||0),0))} kcal · položek: ${m.items.length}</span></span>
+    <span><button onclick="addMeal(${i},${n})">Přidat</button><button onclick="delMeal(${n})">Smazat</button></span></div>`).join('');
+}
+
+// ---------- sledování váhy ----------
+const goalNames = {lose:'Hubnout', keep:'Držet váhu', gain:'Přibrat'};
+const weighDates = () => Object.keys(data.weights).sort();
+const lastWeight = () => { const d = weighDates(); return d.length ? data.weights[d[d.length-1]] : 0; };
+const bmi = (w,h) => w/(h/100)**2;
+function toggleWeight(on){ data.trackW = on; save(); page('profile'); }
+function setGoal(){
+  if(!readProfile()) return;
+  const p = data.profile, type = el('goaltype').value;
+  if(!type){ data.goal = null; save(); alert('Cíl zrušen.'); page('profile'); return; }
+  if(!(p.age>=18 && p.height && p.weight)){ save(); alert('Cíl váhy je jen pro dospělé (18+). Vyplň váhu, výšku a věk.'); return; }
+  const target = type==='keep' ? (p.goalw||p.weight) : p.goalw;
+  if(type==='lose' && !(target && target<=p.weight-1)){ save(); alert('Pro hubnutí vyplň cílovou váhu aspoň o 1 kg nižší, než máš teď.'); return; }
+  if(type==='gain' && !(target>=p.weight+1)){ save(); alert('Pro přibírání vyplň cílovou váhu aspoň o 1 kg vyšší, než máš teď.'); return; }
+  if(type!=='gain' && bmi(target,p.height)<18.5){ save(); alert('Tahle cílová váha je pod zdravým rozmezím pro tvou výšku. Poraď se s lékařem nebo nutričním terapeutem.'); return; }
+  data.goal = {type, start:p.weight, target};
+  if(!data.weights[today()]) data.weights[today()] = p.weight;
+  save(); alert('Cíl uložen.'); page('profile');
+}
+function addWeight(){
+  const w = round(num(el('neww').value));
+  if(!(w>=30 && w<=300)){ alert('Zadej váhu 30–300 kg.'); return; }
+  data.weights[today()] = w; data.profile.weight = w; save(); page('pro');
+}
+function delWeight(){
+  const d = weighDates(); if(!d.length || !confirm('Smazat poslední zápis váhy?')) return;
+  delete data.weights[d[d.length-1]];
+  if(lastWeight()) data.profile.weight = lastWeight();
+  save(); page('pro');
+}
+// jak daleko je člověk od startu k cíli (0–100 %)
+function goalPercent(){
+  const g = data.goal, w = lastWeight();
+  if(!g || g.type==='keep' || !w) return 0;
+  return Math.max(0, Math.min(100, Math.floor((g.start-w)/(g.start-g.target)*100)));
+}
+// kolik dní v řadě se váha drží do 1 kg od cíle
+function keptDays(){
+  const g = data.goal; if(!g || g.type!=='keep') return 0;
+  const d = weighDates(); let first = null, n = 0;
+  for(let i=d.length-1;i>=0 && Math.abs(data.weights[d[i]]-g.target)<=1;i--){ first = d[i]; n++; }
+  if(!first) return 0;
+  const span = Math.round((Date.parse(d[d.length-1])-Date.parse(first))/864e5);
+  return Math.min(span, n*10); // pár zápisů daleko od sebe nestačí
+}
+function weightChart(){
+  const d = weighDates().slice(-8), vals = d.map(k => data.weights[k]), g = data.goal;
+  const all = g ? vals.concat(g.target) : vals;
+  const lo = Math.min(...all)-1, hi = Math.max(...all)+1;
+  const x = i => d.length===1 ? 170 : 25+i*(290/(d.length-1)), y = v => 145-(v-lo)/(hi-lo)*120;
+  let out = g ? `<line x1="8" x2="332" y1="${y(g.target)}" y2="${y(g.target)}" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 5"/>` : '';
+  if(d.length>1) out += `<polyline fill="none" stroke="#1f4e79" stroke-width="3" stroke-linejoin="round" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+  out += vals.map((v,i) => { const [a,m,dd] = d[i].split('-').map(Number);
+    return `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#1f4e79"/><text x="${x(i)}" y="${y(v)-10}" text-anchor="middle" fill="#102a43">${v}</text><text x="${x(i)}" y="172" text-anchor="middle">${dd}.${m}.</text>`; }).join('');
+  return `<svg class="line" viewBox="0 0 340 180">${out}</svg>`;
+}
+function weightCard(){
+  if(!data.trackW) return '';
+  const g = data.goal, w = lastWeight(), h = data.profile.height;
+  let info = '';
+  if(g) info = `<p class="small">Cíl: ${goalNames[g.type].toLowerCase()} · ${g.target} kg (čárkovaná čára)${g.type!=='keep' ? ' · '+goalPercent()+' % cesty' : ''}</p>`;
+  const d = weighDates(), old = d.find(k => Date.parse(d[d.length-1])-Date.parse(k) <= 28*864e5);
+  const span = old ? (Date.parse(d[d.length-1])-Date.parse(old))/864e5 : 0;
+  if(span>=14 && (data.weights[old]-w)/(span/7) > 1) info += '<p class="small">Váha klesá rychleji než asi 1 kg týdně. Zpomal a poraď se s lékařem nebo nutričním terapeutem.</p>';
+  if(w && h && data.profile.age>=18 && bmi(w,h)<18.5) info += '<p class="small">Váha je pod zdravým rozmezím pro tvou výšku. Poraď se s lékařem.</p>';
+  return `<div class="card"><b>Váha</b>${d.length ? weightChart() : '<p class="small">Zatím žádný zápis váhy.</p>'}${info}
+    <label>Dnešní váha (kg)</label><input id="neww" inputmode="decimal">
+    <button onclick="addWeight()">Zapsat váhu</button>${d.length ? '<button onclick="delWeight()">Smazat poslední</button>' : ''}</div>`;
+}
+function weightSettings(){
+  const g = data.goal;
+  return `<div class="card"><h2>Váha a cíl</h2>
+    <label class="check"><input type="checkbox" ${data.trackW?'checked':''} onchange="toggleWeight(this.checked)"> Chci sledovat váhu</label>
+    ${data.trackW ? `<label>Můj cíl</label><select id="goaltype"><option value="">Bez cíle</option>
+      ${Object.entries(goalNames).map(([k,n]) => `<option value="${k}"${g&&g.type===k?' selected':''}>${n}</option>`).join('')}</select>
+      <button onclick="setGoal()">Uložit cíl</button>
+      <p class="small">Bere váhu a cílovou váhu z části „O mně“. Váhu pak zapisuješ v záložce Pokrok. Cíle jsou jen pro dospělé.</p>`
+    : '<p class="small">Po zapnutí se v Pokroku objeví zápis váhy a graf.</p>'}</div>`;
+}
+
+// čtení tabulky výživových hodnot (Tesseract.js, Apache-2.0), stahuje se až při prvním použití
+let ocrLoad = null;
+function loadOcr(){
+  return ocrLoad || (ocrLoad = new Promise((ok,fail) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    sc.onload = ok;
+    sc.onerror = () => { ocrLoad = null; sc.remove(); fail(); };
+    document.head.appendChild(sc);
+  }));
+}
+// zmenšit / zvětšit a převést do šedé, čte se to pak lépe
+async function prepare(file){
+  const img = await createImageBitmap(file);
+  const k = Math.min(3, 1800/Math.max(img.width,img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+  const g = c.getContext('2d');
+  g.filter = 'grayscale(1) contrast(1.3)';
+  g.drawImage(img,0,0,c.width,c.height);
+  return c;
+}
+function parseLabel(text){
+  const lines = text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split('\n');
+  const out = {};
+  const energy = lines.join(' ');
+  let m = energy.match(/(\d+(?:[.,]\d+)?)\s*k ?cal/);
+  if(m) out.kcal = num(m[1]);
+  else if((m = energy.match(/(\d+)\s*k ?j\b/))) out.kcal = Math.round(num(m[1])/4.184);
+  if(!(out.kcal>=0 && out.kcal<=900)) delete out.kcal;
+  const names = {f:/^\W*(?:\w\W+)?tuk/, c:/sacharid/, v:/vlaknin/, p:/bilkovin/};
+  lines.forEach(line => Object.entries(names).forEach(([k,re]) => {
+    if(k in out) return;
+    const at = line.match(re);
+    if(!at) return;
+    const n = line.slice(at.index+at[0].length).match(/(\d+(?:\s?[.,]\s?\d+)?)\s*(g)?/);
+    if(!n) return;
+    let t = n[1].replace(/\s/g,'').replace(',','.');
+    // písmeno g se občas přečte jako číslice 9
+    if(!n[2] && (/\.\d9$/.test(t) || (+t>100 && t.endsWith('9')))) t = t.slice(0,-1);
+    if(+t>=0 && +t<=100) out[k] = +t;
+  }));
+  return out;
+}
+async function labelPhoto(input){
+  const file = input.files[0];
+  input.value = '';
+  if(!file) return;
+  await stopScan();
+  const box = el('q');
+  show([],'Čtu tabulku… poprvé to může trvat i minutu.');
+  let worker;
+  try {
+    await loadOcr();
+    worker = await Tesseract.createWorker('ces');
+    const {data:r} = await worker.recognize(await prepare(file));
+    if(el('q') !== box) return;
+    const got = parseLabel(r.text);
+    if(!Object.keys(got).length){ show([],'Z fotky se nic nepodařilo přečíst. Zkus ji ostřejší, zblízka a rovně, nebo vyplň hodnoty ručně.'); return; }
+    fields.forEach(k => el(k).value = k in got ? got[k] : '');
+    preview();
+    const missing = fields.filter(k => !(k in got)).map(k => labels[k]);
+    show([],'Vyplněno z fotky. Zkontroluj čísla podle obalu (musí být na 100 g), doplň název a gramy.'+(missing.length ? ' Nepřečetlo se: '+missing.join(', ')+'.' : ''));
+  } catch(e){
+    if(el('q') === box) show([],'Čtení se nepodařilo. Poprvé je potřeba internet.');
+  } finally {
+    if(worker) worker.terminate();
+  }
+}
 async function photo(input){
   const file = input.files[0];
   input.value = '';
@@ -925,7 +1138,6 @@ function show(list,message){
     list.map((f,i) => `<button class="result" onclick="choose(${i})">${esc(f.name)}
       <span class="small">${f.kcal==='' ? 'kalorie chybí' : f.kcal+' kcal/100 g'}${f.src ? ' · '+f.src : ''}</span></button>`).join('');
 }
-const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function localMatches(q){
   const all = (data.own||[]).concat(basics.map(b => ({name:b[0],kcal:b[1],p:b[2],c:b[3],f:b[4],v:b[5],src:b[6]?'USDA':'orientačně'})));
   const seen = new Set();
@@ -966,6 +1178,7 @@ function choose(i){
   const f = found[i];
   el('name').value = f.name;
   fields.forEach(k => el(k).value = f[k]);
+  portions();
   preview();
   el('grams').focus();
 }
@@ -979,7 +1192,7 @@ function addFood(i){
   if(!name || !(grams > 0) || el('kcal').value.trim() === ''){
     alert('Vyplň název, gramy a kalorie na 100 g.'); return;
   }
-  const values = {}, per100 = {name};
+  const values = {}, per100 = {name, g:grams};
   for(const k of fields){
     const v = num(el(k).value || 0);
     if(!(v >= 0)){ alert('Zadej platné nezáporné hodnoty.'); return; }
@@ -990,6 +1203,8 @@ function addFood(i){
   change(d => d.foods.push(Object.assign({part:parts[i],name,grams}, values)));
   openForm = null;
   page('log');
+  // zůstat u jídla, kam se právě zapsalo
+  el('meal-'+i).scrollIntoView({block:'start'});
 }
 function toggleForm(i){ openForm = openForm===i ? null : i; page('log'); }
 function del(i){
