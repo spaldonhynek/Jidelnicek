@@ -86,8 +86,19 @@
   .marks .badge i{border-color:#ffffff33;background:#ffffff14;color:#cfe3f7}
   .marks .badge.got i{background:var(--light);border-color:var(--light);color:#102a43}
   .chip{padding:7px 11px;font-size:14px}
+  .favs{display:flex;flex-wrap:wrap;gap:6px}
+  .favs button{margin:0}
+  .ranges{display:flex;gap:6px;margin-top:8px}
+  .ranges button{flex:1;margin:0;background:#eef3f8;color:#1f4e79}
+  .ranges button.on{background:#1f4e79;color:#fff}
   label.check{display:flex;align-items:center;gap:8px}
   label.check input{width:auto;margin:0}
+  .cat{margin:10px 0}
+  .cat summary{background:white;border-radius:14px;padding:14px 16px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;gap:8px;list-style:none;box-shadow:0 2px 8px #0000001a}
+  .cat summary::-webkit-details-marker{display:none}
+  .cat summary::after{content:'▾';margin-left:4px}
+  .cat[open] summary::after{content:'▴'}
+  .cat summary span{margin-left:auto;font-weight:normal}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -112,49 +123,1875 @@ const KEY = 'nutriapp';
 // ČLÁNKY: text se doplní do "text". Odemyká se úrovní (level) nebo počtem zápisů (count + need).
 const articles = [
   {id:'hydratace', title:"Hydratace a sportovní výkon", level: 1,
-   text:"Spousta lidí nebere v potaz jak důležitá je hydratace pro sportovní výkon, v dnešním článku se proto na toto téma zaměříme. Důležité je i to v jakém stavu (hydratovaném) do aktivity vstupujeme. Studie poukazují na to, že dokonce hyperhydratace může podpořit náš výkon. Konkrétně tak, že dokáže napomáhat k udržovaní hladiny nižšího srdečního tepu. Problém nastává v tom, že u mnoha lidí ve studiích se u hyperhydratace objevily zažívací potíže.\n\nDalší studie na hydrataci a výkon porovnávala dvě strategie pití vody. Obě strategie začínaly aktivitu v normálním hydratovaném stavu. Jedna ze strategií vedla k úrovni dehydratace, považované za dostatečnou k narušení výkonu, avšak bylo zjištěno, že obě strategie mají podobný vliv na 1-2 hodinový cyklistický nebo běžecký výkon se střední až vysokou intenzitou a za mírných až teplých okolních podmínek. Ovšem ani tohle neznamená závěr, že při aktivitě se dostaneme do stavu dehydratace a podáme stejný výkon jako ve stavu hydratovaném.\n\nJiná studie zase poukazovala na to, že při dehydrataci se využívá více glykogenu a sacharidů (speciálně v teplém prostředí), tento účinek se neukazoval při normálních teplotách. Výsledky naznačují, že dehydratace není jediným faktorem ovlivňujícím využívání sacharidů a glykogenu, ale může k němu přispívat, zejména v teplém prostředí. Dehydratace může při vytrvalostním cvičení zvýšit využívání sacharidů a svalového glykogenu, což by teoreticky mohlo vést k rychlejšímu vyčerpávání těchto zásob. Nelze však z této studie samotné říct, že právě kvůli tomu dehydratovaní sportovci podají horší výkon.\n\nDalší otázka je, stačí nám při aktivitách pouze voda? V jedné ze studií zkoumali, jaké mají jednotlivé typy iontových nápojů vliv na změnu plazmatického objemu (dPV) jako ukazatel centrální hydratace během kontinuálního cvičení. Hypotonický nápoj vedl k největší změně sledovaného ukazatele. Toto ovšem neznamená, že je nejlepší pro výkon, protože studie se zaměřila pouze na vliv na změnu plazmatického objemu.\n\nDůležitá je i hydratace po tréninku. Na toto byla zaměřená studie a ta zjistila, že sacharidovo-elektrolytové nápoje mohou být při rehydrataci po cvičení účinnější než samotná voda. Hlavně ty co obsahují 4-9% sacharidů nebo 0-3,9%, obě rozmezí mohou být účinná, přičemž výraznější potenciál byl pozorován u 4–9 % sacharidů. Nemůžeme ale udělat závěr, že tyto nápoje jsou vždy lepší než voda. Jejich přínos může záviset například na délce a intenzitě tréninku nebo na dostupnosti sacharidových zásob.\n\nPoslední otázkou tedy je, kolik toho vlastně vypít. Na tuto otázku neexistuje jedno množství, které by bylo vhodné pro každého sportovce. Potřeba tekutin závisí především na rychlosti pocení, délce a intenzitě výkonu a okolních podmínkách. U sportovců může být užitečné zjistit si přibližnou rychlost pocení, porovnáním tělesné hmotnosti před a po tréninku a zohledněním množství vypitých tekutin. Díky tomu můžeme získat představu o tom, kolik tekutin během konkrétní aktivity ztrácíme, a podle toho přizpůsobit svůj příjem tekutin. Cílem by nemělo být za každou cenu nahradit každou kapku potu během výkonu. Při vyšší rychlosti pocení nemusí být úplná náhrada ztracených tekutin během cvičení ani praktická, protože větší množství tekutin může způsobovat zažívací diskomfort. Naopak při nižších ztrátách tekutin může být jejich průběžné doplňování jednodušší. Proto je vhodnější brát potřebu tekutin individuálně a přizpůsobit ji konkrétnímu sportovci a podmínkám, než se řídit jedním univerzálním množstvím.",
+   text:"Voda má na výkon větší vliv, než se zdá. Záleží na tom, kolik piješ během sportu, ale i na tom, jestli už na něj přicházíš dobře napitý.\n\nPít víc dopředu\nNěkteré studie zkoušely tzv. hyperhydrataci, tedy napít se před výkonem víc než obvykle. Mohlo to pomoct udržet nižší tep, řada lidí ale měla zažívací potíže.\n\nVadí mírná dehydratace?\nJedna studie porovnala dva způsoby pití při 1 až 2 hodinách běhu nebo jízdy na kole ve vyšší intenzitě. Výkon vyšel podobně, i když jeden způsob vedl k takové dehydrataci, která se považuje za škodlivou. Neznamená to ale, že na pití nezáleží.\n\nTeplo a zásoby energie\nV horku může dehydratace vést k tomu, že tělo rychleji spotřebovává sacharidy uložené ve svalech (glykogen). Za normálních teplot se to neukázalo. Samo o sobě to ještě nedokazuje, že výkon bude horší.\n\nVoda, nebo iontový nápoj?\nNa krátký a lehký trénink obvykle stačí voda. Při souvislém pohybu držely hypotonické nápoje (méně rozpuštěných látek než krev) objem tekutiny v krvi lépe než izotonické i voda. Po delším nebo náročném výkonu může nápoj se sacharidy a minerály pomoct s doplněním tekutin lépe, hlavně při obsahu sacharidů kolem 4 až 9 %. Vždycky lepší než voda ale není.\n\nKolik vypít\nJedno číslo pro všechny není. Záleží na tom, jak moc se potíš, jak dlouho a tvrdě sportuješ a jaké je počasí. Zkus se zvážit před tréninkem a po něm a přičti, co jsi vypil. Rozdíl ukáže, kolik jsi přibližně ztratil. Nemusíš ale během sportu nahradit každou kapku, od velkého množství vody může být špatně.",
    note:"Nepij přes míru: velké množství vody v krátké době může být nebezpečné.",
-   quiz:[["Na čem hlavně závisí potřeba tekutin?", "Na pocení, délce a intenzitě výkonu a podmínkách", "Jen na věku", "Pro všechny je stejná"], ["Jaké potíže se u hyperhydratace ve studiích často objevily?", "Zažívací", "Se zrakem", "Se sluchem"], ["Jak se dá odhadnout rychlost pocení?", "Porovnáním váhy před a po tréninku a vypitého množství", "Podle barvy dresu", "Podle počtu kroků"], ["Které nápoje mohou být po cvičení při rehydrataci účinnější než voda?", "Sacharidovo-elektrolytové", "Alkoholické", "Žádné, voda je vždy nejlepší"], ["Musíme během výkonu nahradit každou kapku potu?", "Ne, může to způsobit zažívací potíže", "Ano, vždy", "Ano, a ještě jednou tolik"]]},
+   sources:[["Typy nápojů", "https://pubmed.ncbi.nlm.nih.gov/34716905/"], ["Hyperhydratace", "https://pubmed.ncbi.nlm.nih.gov/37490269/"], ["Teplo a glykogen", "https://pubmed.ncbi.nlm.nih.gov/40835807/"], ["Rehydratace", "https://pubmed.ncbi.nlm.nih.gov/38116803/"], ["Využití sacharidů", "https://pubmed.ncbi.nlm.nih.gov/33362573/"], ["Strategie pití", "https://pubmed.ncbi.nlm.nih.gov/30659500/"], ["Tekutiny při výkonu", "https://pubmed.ncbi.nlm.nih.gov/8504845/"]], quiz:[["Na čem hlavně závisí potřeba tekutin?", "Na pocení, délce a intenzitě výkonu a podmínkách", "Jen na věku", "Pro všechny je stejná"], ["Jaké potíže se u hyperhydratace ve studiích často objevily?", "Zažívací", "Se zrakem", "Se sluchem"], ["Jak se dá odhadnout rychlost pocení?", "Porovnáním váhy před a po tréninku a vypitého množství", "Podle barvy dresu", "Podle počtu kroků"], ["Které nápoje mohou být po cvičení při rehydrataci účinnější než voda?", "Sacharidovo-elektrolytové", "Alkoholické", "Žádné, voda je vždy nejlepší"], ["Musíme během výkonu nahradit každou kapku potu?", "Ne, může to způsobit zažívací potíže", "Ano, vždy", "Ano, a ještě jednou tolik"]]},
   {id:'sacharidy', title:"Sacharidy", level: 2,
-   text:"Sacharidy jsou jedna ze 3 základních makroživin, jsou důležité, protože našemu tělu dodávají energii. Energii dodávají hlavně při náročné fyzické aktivitě např. fotbal, florbal, rychlé běhy atd. Sacharidy můžeme podle jejich struktury rozdělit na monosacharidy, disacharidy a polysacharidy. Mezi monosacharidy patří například glukóza a fruktóza, mezi disacharidy sacharóza a laktóza a mezi polysacharidy například škrob a glykogen.\n\nJednoduché sacharidy, například glukóza a sacharóza, se během trávení vstřebávají a následně mohou být využity jako zdroj energie. Ovšem další druhy sacharidů se hlavně ukládají do jater a svalů ve formě glykogenu, a když tělo potřebuje energii, tak si tenhle glykogen ze zásob vezme. Proto je nezbytné před fyzicky náročnou aktivitou doplnit zásoby glykogenu - přijmout dostatek sacharidů. Pokud nepřijmeme dostatek sacharidů, tak náš výkon nemusí být tak dobrý, jak ve skutečnosti mohl být.\n\nU aktivních jedinců se doporučuje 5-8 g/kg sacharidů za den. Při zápasech se udává dokonce i 10-12 g na kg, ale tohle jsou už extrémní dávky. Pokud ale sportuješ hlavně aerobně - jogging, pohodová jízda na kole, tak je lepší zdroj energie v podobě tuků, ano tohle se často říká, ale má to háček. Při nižší intenzitě se více využívají tuky, ale sacharidy se využívají i při aerobní aktivitě. S rostoucí intenzitou jejich význam obecně roste. Anaerobní práh představuje intenzitu, při které se při zvyšující se zátěži výrazně zvyšuje rychlost tvorby laktátu. Jeho hodnota se mezi jednotlivými lidmi liší například podle trénovanosti.\n\nSacharidy nejsou důležité jen před tréninkem, i po tréninku je vhodné aby měly své místo v jídelníčku. Jak už jsem zmínil, doplnění glykogenových zásob je důležité, navíc pomůžou s rychlejší regenerací.",
+   text:"Sacharidy jsou jedna ze tří základních makroživin a hlavní palivo pro náročný pohyb, třeba fotbal, florbal nebo rychlý běh.\n\nJaké druhy jsou\nMonosacharidy jsou nejmenší, patří sem glukóza a fruktóza. Disacharidy se skládají ze dvou částí, například sacharóza (běžný cukr) a laktóza (mléčný cukr). Polysacharidy jsou dlouhé řetězce, třeba škrob v bramborách nebo glykogen v těle.\n\nKam se ukládají\nSacharidy tělo rozloží a buď je hned použije, nebo si je uloží jako glykogen do svalů a jater. Když při sportu potřebuje energii, sáhne do této zásoby. Proto se před náročným výkonem vyplatí najíst. S prázdnými zásobami nemusíš podat to nejlepší.\n\nKolik jich jíst\nAktivním lidem se doporučuje zhruba 5 až 8 g na kilogram váhy denně. Dávky 10 až 12 g na kilogram se používají jen krátce, den nebo dva před dlouhým vytrvalostním závodem. Pro běžný trénink to není potřeba.\n\nA co tuky?\nŘíká se, že při lehkém pohybu, jako je klus nebo pohodové kolo, běží tělo na tuky. Při nižší intenzitě je opravdu využívá víc, ale sacharidy spotřebovává také. Čím tvrdší je zátěž, tím důležitější sacharidy jsou.\n\nGlykemický index\nUkazuje, jak rychle jídlo zvedne cukr v krvi. Strava s nižším indexem může velmi mírně snížit BMI, tělesný tuk a hladinu cukru. Rozdíly jsou malé.\n\nAnaerobní práh\nJe to intenzita, od které v těle výrazně rychleji vzniká laktát. U trénovaných lidí přichází později.\n\nPo tréninku\nSacharidy doplní glykogen a pomůžou s regenerací, takže do jídla po sportu patří.",
    note:"",
-   quiz:[["Který z nich je monosacharid?", "Glukóza", "Laktóza", "Škrob"], ["Kam se v těle ukládá glykogen?", "Do jater a svalů", "Do kostí", "Do vlasů"], ["Co se děje s významem sacharidů při rostoucí intenzitě?", "Obecně roste", "Mizí", "Nemění se"], ["Kolik sacharidů se v článku uvádí pro aktivní jedince?", "5–8 g/kg za den", "50 g/kg za den", "0,1 g/kg za den"], ["Proč jsou vhodné po tréninku?", "Doplní glykogen a pomůžou s regenerací", "Nahradí spánek", "Sníží potřebu pití"]]},
-  {id:'tuky', title:"Tuky", level: 3,
-   text:"Tuky jsou 3. a poslední makroživina. Obsahují nejvíc energie z makroživin a to 9 kcal na 1 g. Tuky jsou důležité, protože slouží ke vstřebávání vitamínů A, D, E, K. Tuky se dělí na nasycené a nenasycené (nenasycené se dělí na mononenasycené a polynenasycené). Tuky jsou důležité pro tvorbu hormonů. Výsledky studií nejsou jednoznačné. Novější metaanalýza nenašla významný rozdíl v hladinách sledovaných pohlavních hormonů mezi nízkotučnou a vysokotučnou dietou, zatímco některé dřívější studie a metaanalýzy našly při nízkotučné dietě pokles testosteronu.\n\nTuky ale nejsou jen prospěšné, můžou nám i škodit. Největší pozornost bychom měli věnovat nasyceným tukům a trans-mastným kyselinám, při jejich sníženém příjmu můžeme snížit riziko kardiovaskulárních onemocnění. Přínos se objevil u lidí bez kardiovaskulárního onemocnění, ale i u lidí s již existujícím onemocněním. Nasycené tuky můžeme nahradit polynenasycenými tuky.\n\nU kardiovaskulárních onemocnění je také důležitý příjem omega-3, protože omega-3 mohou mírně snižovat riziko onemocnění, zajímavostí je, že EPA více než EPA+DHA. Vyšší dávka omega-3 byla spojena s větším účinkem u některých sledovaných kardiovaskulárních výsledků.\n\nDoporučený denní příjem tuků se pohybuje od 20-30 % z energie denního příjmu. Nasycených by mělo být kolem 10 %.\n\nZávěr: Je důležité, jaké zdroje tuků konzumujeme a v jaké míře.",
+   sources:[["Glykemický index, 10 studií", "https://pubmed.ncbi.nlm.nih.gov/37345841/"]], quiz:[["Který z nich je monosacharid?", "Glukóza", "Laktóza", "Škrob"], ["Kam se v těle ukládá glykogen?", "Do jater a svalů", "Do kostí", "Do vlasů"], ["Co se děje s významem sacharidů při rostoucí intenzitě?", "Obecně roste", "Mizí", "Nemění se"], ["Kolik sacharidů se v článku uvádí pro aktivní jedince?", "5–8 g/kg za den", "50 g/kg za den", "0,1 g/kg za den"], ["Proč jsou vhodné po tréninku?", "Doplní glykogen a pomůžou s regenerací", "Nahradí spánek", "Sníží potřebu pití"]]},
+  {id:'tuky', title:"Tuky", level: 4,
+   text:"Tuky jsou třetí makroživina a mají ze všech nejvíc energie, 9 kcal na gram. Pomáhají vstřebávat vitaminy A, D, E a K a tělo je potřebuje i pro tvorbu hormonů.\n\nDělení\nTuky jsou nasycené a nenasycené. Nenasycené se dál dělí na mononenasycené (například v olivovém oleji) a polynenasycené (například v rybách, ořeších a semínkách).\n\nTuky a hormony\nTady se studie neshodují. Novější souhrnná analýza nenašla u pohlavních hormonů velký rozdíl mezi nízkotučnou a vysokotučnou dietou. Některé starší práce ale při nízkotučné dietě zaznamenaly pokles testosteronu.\n\nKdy tuky škodí\nNejvětší pozornost patří nasyceným tukům a trans tukům. Když jich jíš méně, můžeš snížit riziko nemocí srdce a cév, a to i tehdy, když už nějakou máš. Nasycené tuky je vhodné nahrazovat polynenasycenými.\n\nOmega-3\nMohou riziko nemocí srdce mírně snižovat. U některých výsledků vycházela samotná EPA lépe než kombinace EPA a DHA a vyšší dávka měla větší účinek. Víc se dočteš v článku o omega-3.\n\nKolik tuků\nPřibližně 20 až 30 % denní energie, z toho nasycených nejvýš kolem 10 %. Při 2000 kcal je to zhruba 45 až 65 g tuku, z toho nasycených do 22 g.\n\nCo si odnést\nZáleží na tom, z čeho tuky bereš a kolik jich je.",
    note:"",
    quiz:[["Kolik energie má 1 g tuku?", "9 kcal", "4 kcal", "1 kcal"], ["Které vitamíny pomáhají tuky vstřebávat?", "A, D, E, K", "B a C", "Žádné"], ["Které tuky bychom měli hlídat nejvíc?", "Nasycené a trans", "Polynenasycené", "Omega-3"], ["Čím je vhodné nahrazovat nasycené tuky?", "Polynenasycenými", "Trans tuky", "Cukrem"], ["Na čem u tuků záleží?", "Na zdroji i množství", "Jen na barvě", "Na ničem"]]},
   {id:'bilkoviny', title:"Proč jsou pro nás důležité bílkoviny", count:'bilkoviny', need:10, hint:'Zapiš 10 zdrojů bílkovin (aspoň 10 g bílkovin na 100 g)',
-   text:"Bílkoviny jsou jedna ze 3 základních makroživin. Dělí se na esenciální a neesenciální, esenciální musíme přijímat stravou, protože si je tělo neumí vyrobit (neesenciální umí tělo syntetizovat). Dále se dělí na plnohodnotné a neplnohodnotné. Plnohodnotné obsahují všechny esenciální aminokyseliny (látka, z které se skládají bílkoviny) v dostatečném množství, plnohodnotné bílkoviny jsou často živočišného původu, neplnohodnotné bývají z rostlinných zdrojů. U některých rostlinných zdrojů je vhodné kombinovat různé zdroje bílkovin, abychom pokryli potřebu všech esenciálních aminokyselin, výjimku tvoří sója, která je plnohodnotná. Bílkoviny jsou základní stavební kámen našeho organismu, svalů, kloubů, kůže a vnitřních orgánů.\n\nOvšem není to jen složka našeho organismu, tato makroživina má význam i na náš fyzický výkon. Přiměřený příjem bílkovin se u každého liší podle hmotnosti, tréninku apod., u neaktivních dospělých jedinců se udává příjem zhruba 1 g na 1 kg. Sportovci (ne siloví) cca 1,3-1,7 g, každý člověk je jiný, proto někomu bude vyhovovat více a někomu zase méně. Největší příjem by měli mít dospívající sportovci, hodnota bílkovin u nich se pohybuje až kolem 2 g na kg. Pokud pokryjeme tyhle hodnoty stravou, tak je zbytečné zařazovat do stravy proteinové suplementy, přijímat více bílkovin ve většině případů nemá další benefity. Proteinový suplement tedy není sám o sobě nutností. Je především praktickým způsobem, jak zvýšit příjem bílkovin v případě, že je obtížné pokrýt potřebu běžnou stravou. Na stranu druhou konzumovat málo bílkovin se také nevyplácí, protože bílkoviny mají pozitivní vliv na nárůst svalové hmoty a síly. Bílkoviny také mají mírně pozitivní vliv na vytrvalostní výkon, společně se sacharidy nám můžou opravdu pomoci.\n\nČastá otázka je, co jíst po tréninku, vhodné je zkombinovat sacharidy společně s bílkovinami, sacharidy doplní zásoby glykogenu a bílkoviny se postarají o růst a regeneraci svalů. Příjem bílkovin po tréninku je praktický způsob, jak zajistit dostatečný příjem bílkovin v období kolem tréninku.\n\nZávěr: Dostatečný příjem bílkovin je nesmírně důležitý, ovšem dá se zvládnout i bez suplementace.",
+   text:"Bílkoviny jsou stavební materiál pro svaly, kůži, klouby i vnitřní orgány. Skládají se z menších dílků, aminokyselin.\n\nEsenciální a neesenciální\nNeesenciální aminokyseliny si tělo vyrobí samo. Esenciální neumí, takže je musíš dostat z jídla.\n\nPlnohodnotné a neplnohodnotné\nPlnohodnotná bílkovina obsahuje všechny esenciální aminokyseliny v dostatečném množství. Většinou je to živočišná, například maso, vejce nebo mléčné výrobky. Rostlinným často některá chybí, proto je dobré je kombinovat, třeba luštěniny s obilovinami. Sója je výjimka, ta je plnohodnotná.\n\nKolik jich potřebuješ\nDospělému, který nesportuje, obvykle stačí zhruba 1 g na kilogram váhy denně. Pro vytrvalce se uvádí asi 1,3 až 1,7 g. Kdo sportuje a buduje svaly, se pohybuje zhruba mezi 1,4 a 2 g. U dospívajících sportovců se uvádí horní hranice kolem 2 g. Každý je trochu jiný. Víc než potřebuješ ti obvykle nic dalšího nepřinese.\n\nProč na nich záleží\nPomáhají budovat svaly a sílu a společně se sacharidy mohou mírně pomoct i vytrvalosti.\n\nPotřebuješ protein v prášku?\nNemusíš. Je to jen pohodlný způsob, jak bílkoviny doplnit, když je z jídla nedáš dohromady.\n\nPo tréninku\nDobře funguje kombinace sacharidů a bílkovin, třeba skyr s banánem nebo rýže s masem. Sacharidy doplní energii a bílkoviny pomůžou s regenerací a růstem svalů.",
    note:"",
    quiz:[["Co jsou esenciální aminokyseliny?", "Ty, které musíme přijímat stravou", "Ty, které si tělo vyrobí samo", "Ty, které jsou jen v ovoci"], ["Která rostlinná bílkovina je plnohodnotná?", "Sója", "Rýže", "Jablko"], ["Kolik bílkovin se uvádí pro neaktivní dospělé?", "Zhruba 1 g na kg", "Zhruba 10 g na kg", "Žádné"], ["Je proteinový doplněk nutný?", "Ne, je to jen praktická pomoc", "Ano, pro každého", "Ano, pro každého, kdo pije vodu"], ["Co je vhodné jíst po tréninku?", "Bílkoviny se sacharidy", "Jen sůl", "Nic až do druhého dne"]]},
-  {id:'kreatin', title:"Kreatin", level: 7,
-   text:"Kreatin patří mezi nejlépe prozkoumané sportovní doplňky. Ve stravě se nachází hlavně v mase, ovšem je obtížné přijmout množství používané v suplementačních protokolech pouze ze stravy. A k čemu vlastně kreatin slouží? Kreatin podle studií mírně podporuje nárůst svalové hmoty (samozřejmě k tomu musí být vyvinuta i potřebná fyzická aktivita, kreatin sám o sobě svaly nezvětší), dále také může zlepšovat sílu.\n\nNo a proč se teda na hodně informačních zdrojích uvádí, že je vhodný pro všechny, i když nechtějí podpořit tvorbu svalů. Je to kvůli tomu, že podle nejnovějších studií může mít kreatin pozitivní vliv i na kognitivní funkce (hlavně ty krátkodobé). V jedné ze studií vědci přišli na to, že mozek může mít více energie, díky tomu, že kreatin zvyšuje kapacitu tvorby energie v mitochondriích (tato energie samozřejmě pomáhá celému tělu, ale dost také mozku). Tento vztah mezi tvorbou energie a funkcí mozku může být jedním z důvodů, proč má kreatin potenciál pozitivně ovlivňovat kognitivní funkce. Dosavadní studie naznačují, že kreatin může pozitivně ovlivňovat některé kognitivní funkce, především krátkodobou paměť, pozornost a rychlost zpracování informací. Výsledky jsou slibné, ale k definitivnímu potvrzení jsou potřeba další studie.\n\nNa závěr je důležité zmínit, že studie při suplementaci kreatinem nepoukazují na poškození ledvin. Při hodnocení vlivu kreatinu na ledviny se sleduje například eGFR (odhadovaná glomerulární filtrace), která slouží jako ukazatel funkce ledvin. Novější metaanalýzy nezjistily významné změny eGFR po suplementaci kreatinu, přestože se hladina kreatininu může mírně zvýšit.\n\nA kolik kreatinu vlastně brát? V běžně používaných protokolech se po případné nasycovací fázi používá přibližně 3–5 g denně. Existuje také nasycovací fáze, při které se nejčastěji dávají dávky cca 20 g po dobu 5-7 dní, poté se přechází na tzv. udržovací fázi a to jsou již zmíněné 3-5 g.",
+  {id:'kreatin', title:"Kreatin", level: 13,
+   text:"Kreatin patří mezi nejlépe prozkoumané sportovní doplňky. Přirozeně je hlavně v mase a rybách, ale množství používané v doplňcích se z jídla dostává těžko.\n\nJak funguje\nVe svalech se z něj tvoří fosfokreatin. To je rychlá zásoba energie pro krátké a intenzivní výkony, například sprint nebo těžkou sérii v posilovně.\n\nSvaly a síla\nKreatin může zlepšit sílu a mírně podpořit růst svalů. Jen spolu s tréninkem, sám svaly nezvětší.\n\nMozek\nFosfokreatin slouží jako zásoba energie i v mozku. Novější studie naznačují, že kreatin může pomoct hlavně krátkodobé paměti, pozornosti a rychlosti zpracování informací. Výsledky jsou slibné, ale potřebují potvrdit.\n\nLedviny\nStudie u zdravých lidí poškození ledvin neukazují. Po kreatinu se může mírně zvednout hladina kreatininu v krvi, ale ukazatel funkce ledvin (eGFR) se podle novějších souhrnných analýz významně nemění. Kdo má nemocné ledviny, ho bez lékaře brát nemá.\n\nDávkování\nBěžně se bere přibližně 3 až 5 g denně. Někdy se začíná nasycovací fází, asi 20 g denně rozdělených do několika dávek po dobu 5 až 7 dnů, a pak se přejde na 3 až 5 g. Nasycovací fáze není nutná, bez ní se zásoby jen naplní pomaleji.\n\nČastý vedlejší účinek\nNa začátku se může o něco zvýšit váha, hlavně kvůli vodě.",
    note:"Doplňky se před 18. rokem, při onemocnění ledvin, v těhotenství nebo při užívání léků neberou bez porady s lékařem.",
    quiz:[["Kde se kreatin ve stravě nachází hlavně?", "V mase", "V ovoci", "V rostlinných olejích"], ["Co platí o kreatinu a svalech?", "Mírně podporuje nárůst, ale jen spolu s pohybem", "Zvětší svaly i bez pohybu", "Na svaly nemá žádný vliv"], ["Jaká denní dávka se běžně používá po případné nasycovací fázi?", "Přibližně 3–5 g", "Přibližně 50 g", "Přibližně 100 g"], ["Co ukazuje eGFR?", "Funkci ledvin", "Množství svalů", "Hydrataci kůže"], ["Jak jisté jsou účinky na kognitivní funkce?", "Slibné, ale potřebují další studie", "Definitivně potvrzené", "Byly vyvráceny"]]},
-  {id:'omega3', title:"Omega-3", level: 9,
-   text:"Omega-3 jsou jeden z druhů tuku, konkrétně patří do skupiny polynenasycených tuků (společně s omega-6), mezi nejznámější omega-3 mastné kyseliny patří EPA a DHA. Omega-3 se nejčastěji nachází v mořských živočiších. A k čemu omegy vlastně slouží?\n\nOmega-3 můžou snižovat riziko aterosklerotických onemocnění, celkově můžou podporovat zdraví srdce a celého kardiovaskulárního systému. Část jejich účinku souvisí například se snižováním hladiny triglyceridů a u některých skupin také s krevním tlakem.\n\nMají pozitivní vliv také na funkci mozku. Některé studie u starších lidí naznačují souvislost mezi vyšším příjmem omega-3 a nižším rizikem kognitivního poklesu a demence. Můžou mít také přínos pro kognitivní funkce a to hlavně u lidí, kteří mají nějaký problém s kognitivními funkcemi. Zajímavostí je, že samotná DHA měla mírně větší účinek než EPA+DHA.\n\nOvšem omegy se nám můžou hodit i při tvorbě svalů. Některé studie naznačují, že omega-3 mohou podporovat některé procesy spojené s regenerací po náročném tréninku. Zda to vede přímo k většímu růstu svalové hmoty, však není tak jednoznačné.\n\nV různých studiích se používaly velmi rozdílné dávky omega-3, od stovek miligramů až po několik gramů EPA+DHA denně. Proto není možné stanovit jednu univerzální dávku pro všechny účely. V běžných doplňcích se často setkáme s dávkami přibližně 500–1500 mg EPA+DHA denně. Konkrétní potřebné množství se ale může lišit podle jídelníčku a účelu suplementace.",
+  {id:'omega3', title:"Omega-3", level: 17,
+   text:"Omega-3 jsou druh polynenasycených tuků. Nejznámější jsou EPA a DHA, které najdeš hlavně v rybách a dalších mořských živočiších. Další omega-3 jsou i ve lněném semínku a vlašských ořeších, tělo si z nich ale EPA a DHA vyrobí jen málo.\n\nSrdce a cévy\nOmega-3 mohou snižovat riziko aterosklerózy, tedy ukládání tuku v cévách. Část účinku souvisí s tím, že snižují triglyceridy (jeden z tuků v krvi), u některých lidí i krevní tlak. Pokles triglyceridů byl tím větší, čím vyšší byla dávka.\n\nMozek\nU starších lidí studie naznačují, že kdo má vyšší příjem, má nižší riziko zhoršování paměti a demence. Přínos se ukazuje hlavně u lidí, kteří už nějaké potíže mají. Jde hlavně o pozorování, ne o důkaz, že doplněk nemoci zabrání. V některých výsledcích vycházela samotná DHA o něco lépe než kombinace EPA a DHA.\n\nSvaly\nMohou podporovat regeneraci po náročném tréninku. Jestli díky nim opravdu vyroste víc svalů, jasné není. Nejlépe vycházely dávky od 2 g EPA a DHA denně.\n\nKolik\nStudie používaly od stovek miligramů po několik gramů denně, jedna správná dávka pro všechno tedy není. V běžných doplňcích bývá asi 500 až 1500 mg EPA a DHA. Dobrým základem je zařadit do jídelníčku ryby, ideálně i tučné.",
    note:"Vyšší dávky doplňků konzultuj s lékařem, hlavně když bereš léky na ředění krve nebo máš potíže se srdečním rytmem.",
-   quiz:[["Do jaké skupiny tuků omega-3 patří?", "Polynenasycené", "Nasycené", "Trans tuky"], ["Které omega-3 jsou nejznámější?", "EPA a DHA", "A a D", "B6 a B12"], ["Kde se nejčastěji nachází?", "V mořských živočiších", "V bílém cukru", "V bílé rýži"], ["S čím souvisí část jejich účinku na srdce?", "Se snižováním triglyceridů", "Se zvyšováním cholesterolu", "Se zvýšením tepu"], ["Existuje jedna univerzální dávka pro všechny účely?", "Ne", "Ano, 10 g", "Ano, 100 mg"]]},
-  {id:'zelezo', title:"Železo", level: 11,
-   text:"Železo je jeden z důležitých minerálů pro naše tělo. Je potřebný nejen pro sportovní výkon, ale také pro celkové zdraví a správné fungování imunity. V tomhle textu si rozebereme jaké může mít železo účinky. Ženy mají vyšší riziko nedostatku železa, mimo jiné kvůli ztrátám krve při menstruaci. Je nesmírně důležité při těhotenství, jak pro zdraví matky tak i plodu.\n\nNež se přesuneme na vliv železa na sportovní výkon, pojďme se podívat jestli železo může mít vliv na riziko kardiovaskulárních onemocnění. U pacientů se srdečním selháním studie naznačují, že intravenózní podávání železa snižuje riziko HHF, ale zda je to spojeno se snížením kardiovaskulární nebo celkové mortality, zůstává nejednoznačné.\n\nŽelezo je důležité u sportovců, protože jeho nedostatek může snižovat výkon, suplementace může pomoci především sportovcům s nedostatkem železa. Železo mělo účinek u sportovců, kteří měli hladinu ferritinu pod 20 mikrogramů/l, u sportovců nad 20 µg/L nemělo takový účinek. Podle některých studií může napomáhat zvyšovat VO2 max a aerobní výkon, ovšem toto není jednoznačné a jsou zapotřebí další studie.\n\nV jednotlivých studiích se používaly různé dávky železa, přibližně od 16 do 100 mg denně. Nelze z toho ale vyvozovat univerzální doporučené dávkování, protože potřeba suplementace závisí na výchozím stavu železa a konkrétní situaci.",
+   sources:[["Tuky v krvi, 90 pokusů", "https://pubmed.ncbi.nlm.nih.gov/37264945/"], ["Demence", "https://pubmed.ncbi.nlm.nih.gov/37028557/"], ["Krevní tlak", "https://pubmed.ncbi.nlm.nih.gov/41687665/"], ["Paměť od 40 let", "https://pubmed.ncbi.nlm.nih.gov/41010527/"], ["Svaly", "https://pubmed.ncbi.nlm.nih.gov/41901084/"], ["Regenerace, 41 pokusů", "https://pubmed.ncbi.nlm.nih.gov/41891174/"]], quiz:[["Do jaké skupiny tuků omega-3 patří?", "Polynenasycené", "Nasycené", "Trans tuky"], ["Které omega-3 jsou nejznámější?", "EPA a DHA", "A a D", "B6 a B12"], ["Kde se nejčastěji nachází?", "V mořských živočiších", "V bílém cukru", "V bílé rýži"], ["S čím souvisí část jejich účinku na srdce?", "Se snižováním triglyceridů", "Se zvyšováním cholesterolu", "Se zvýšením tepu"], ["Existuje jedna univerzální dávka pro všechny účely?", "Ne", "Ano, 10 g", "Ano, 100 mg"]]},
+  {id:'zelezo', title:"Železo", level: 26,
+   text:"Železo je minerál, který tělo potřebuje pro přenos kyslíku, imunitu i sportovní výkon.\n\nKdo si ho má hlídat\nŽeny mají vyšší riziko nedostatku, mimo jiné kvůli ztrátám krve při menstruaci. Velmi důležité je v těhotenství, pro matku i dítě.\n\nŽelezo a sport\nNedostatek železa může snižovat výkon, u sportovkyň v jednom přehledu o 3 až 4 % ve vytrvalosti. Doplnění pomáhá hlavně sportovcům, kterým opravdu chybí. Ve studiích se účinek ukázal u lidí s ferritinem (ukazatel zásob železa v krvi) pod 20 µg/l, nad touto hodnotou ne. Některé práce naznačují i zlepšení vytrvalosti a VO2 max, tedy kolik kyslíku tělo zvládne využít. Jisté to zatím není.\n\nSrdce\nU lidí se srdečním selháním může železo podané do žíly snížit počet hospitalizací. Jestli snižuje i úmrtnost, se neví. Na zdravé lidi se to přenášet nedá.\n\nDávkování\nStudie používaly asi 16 až 100 mg denně. Univerzální dávka z toho neplyne, záleží na tom, kolik železa už v těle máš. Proto nejdřív krevní test, potom porada s lékařem.\n\nZ jídla\nMaso, luštěniny, ořechy, semínka a sušené ovoce. Vitamin C vstřebávání pomáhá, čaj a káva u jídla ho zhoršují.",
    note:"Železo neber naslepo. Nejdřív krevní test a porada s lékařem, nadbytek škodí. Bezpečný denní příjem pro dospělé je podle EFSA kolem 40 mg.",
-   quiz:[["Kdo má vyšší riziko nedostatku železa?", "Ženy", "Muži", "Všichni úplně stejně"], ["Proč je to mimo jiné?", "Kvůli ztrátám krve při menstruaci", "Kvůli delším vlasům", "Kvůli menší spotřebě vody"], ["Komu suplementace pomáhá hlavně?", "Sportovcům s nedostatkem železa", "Každému bez rozdílu", "Jen lidem, kteří nesportují"], ["Pod jakou hladinou ferritinu se ve studiích projevil účinek?", "Pod 20 µg/l", "Pod 500 µg/l", "Na hladině nezáleželo"], ["Na čem závisí potřeba suplementace?", "Na výchozím stavu železa a situaci", "Na ročním období", "Na velikosti bot"]]},
-  {id:'vlaknina', title:'Proč je pro nás důležitá vláknina', count:'vlaknina', need:10, hint:'Zapiš 10 zdrojů vlákniny (aspoň 5 g vlákniny na 100 g)', text:''},
-  {id:'zelenina', title:'Proč jíst ovoce a zeleninu', count:'zelenina', need:10, hint:'Zapiš 10× ovoce nebo zeleninu', text:''}
+   sources:[["Sportovkyně, 23 studií", "https://pubmed.ncbi.nlm.nih.gov/39536912/"], ["Těhotenství", "https://pubmed.ncbi.nlm.nih.gov/35893877/"], ["Srdeční selhání", "https://pubmed.ncbi.nlm.nih.gov/36823953/"], ["Srdce, 14 pokusů", "https://pubmed.ncbi.nlm.nih.gov/38965691/"], ["Děti a výkon", "https://pubmed.ncbi.nlm.nih.gov/17277426/"], ["Sport a ferritin", "https://pubmed.ncbi.nlm.nih.gov/29792778/"], ["VO2 max", "https://pubmed.ncbi.nlm.nih.gov/38407751/"]], quiz:[["Kdo má vyšší riziko nedostatku železa?", "Ženy", "Muži", "Všichni úplně stejně"], ["Proč je to mimo jiné?", "Kvůli ztrátám krve při menstruaci", "Kvůli delším vlasům", "Kvůli menší spotřebě vody"], ["Komu suplementace pomáhá hlavně?", "Sportovcům s nedostatkem železa", "Každému bez rozdílu", "Jen lidem, kteří nesportují"], ["Pod jakou hladinou ferritinu se ve studiích projevil účinek?", "Pod 20 µg/l", "Pod 500 µg/l", "Na hladině nezáleželo"], ["Na čem závisí potřeba suplementace?", "Na výchozím stavu železa a situaci", "Na ročním období", "Na velikosti bot"]]},
+  {id:'vlaknina', title:'Proč je pro nás důležitá vláknina', count:'vlaknina', need:10, hint:'Zapiš 10 zdrojů vlákniny (aspoň 5 g vlákniny na 100 g)', text:"O tom, co vláknina je, se píše v Základech. Tady se podíváme, jak ji dostat do jídelníčku v praxi.\n\nDva typy\nRozpustná vláknina (ovesné vločky, luštěniny, jablka) vytváří gel, zpomaluje trávení a může pomáhat snižovat LDL cholesterol. Nerozpustná (celozrnné výrobky, slupky, zelenina) zvětšuje objem stolice a podporuje pravidelnost.\n\nProč na ní záleží\nLidé, kteří jí víc vlákniny, mají nižší riziko nemocí srdce, cukrovky 2. typu a rakoviny tlustého střeva. Dospělý by měl mít aspoň 25 g denně.\n\nKolik je kde (přibližně)\n• 100 g vařené čočky: asi 8 g\n• 50 g ovesných vloček: asi 5 g\n• 2 krajíce celozrnného chleba: asi 6 g\n• 1 jablko se slupkou: asi 4 g\n• 30 g mandlí: asi 4 g\n\nBakterie ve střevě\nVláknina ovlivňuje složení střevních bakterií. Některé druhy (frukto- a galaktooligosacharidy) zvyšují počet bifidobakterií, nejvíc u lidí, kteří jich mají na začátku málo.\n\nJak přidávat\nPomalu, během několika týdnů, a pij dost tekutin. Jinak může nafukovat. Některé střevní nemoci vyžadují naopak opatrnost, tam se řiď lékařem.", sources:[["Mikrobiota, 64 studií", "https://pubmed.ncbi.nlm.nih.gov/29757343/"], ["Mastné kyseliny, 44 studií", "https://pubmed.ncbi.nlm.nih.gov/35807739/"], ["Dávky a bakterie", "https://pubmed.ncbi.nlm.nih.gov/15585783/"]], quiz:[["Co dělá rozpustná vláknina?", "Vytváří gel a zpomaluje trávení", "Rozpouští kosti", "Dodává vitamin C"], ["Kolik vlákniny denně aspoň?", "25 g", "5 g", "200 g"], ["Co má ze zmíněných porcí nejvíc vlákniny?", "100 g vařené čočky", "1 jablko", "30 g mandlí"], ["Jak vlákninu přidávat?", "Postupně a s dostatkem tekutin", "Najednou co nejvíc", "Bez pití"], ["Která vláknina může pomáhat snižovat LDL cholesterol?", "Rozpustná", "Nerozpustná", "Žádná potravina s vlákninou"]]},
+  {id:'zelenina', title:'Proč jíst ovoce a zeleninu', count:'zelenina', need:10, hint:'Zapiš 10× ovoce nebo zeleninu', text:"Ovoce a zelenina dávají vitaminy, minerály, vlákninu a hodně objemu za málo energie, takže zasytí.\n\nKolik\nDoporučuje se aspoň 400 g denně, to je zhruba pět porcí. Porce je asi tolik, kolik se vejde do dlaně. Víc zeleniny než ovoce je dobré rozdělení.\n\nProč na nich záleží\nLidé, kteří jich jedí dost, mají nižší riziko nemocí srdce, mrtvice a některých nádorů.\n\nBarvy\nKaždá barva nese trochu jiné látky, proto se vyplatí střídat: rajčata a papriku, mrkev, listovou zeleninu, borůvky.\n\nČerstvé, mražené, nebo konzervované?\nMražená zelenina a ovoce jsou výborná volba, zamrazují se brzy po sklizni. U konzerv sleduj sůl a přidaný cukr.\n\nOvoce a cukr\nCukr v celém ovoci není problém jako cukr v limonádě, protože přichází s vlákninou. Džus se za celé ovoce počítat nedá, stačí jedna malá sklenice denně.\n\nJednoduché kroky\nPřidej zeleninu ke každému hlavnímu jídlu, dej si ovoce k svačině a měj doma mraženou zásobu.", quiz:[["Kolik ovoce a zeleniny denně aspoň?", "400 g", "50 g", "3 kg"], ["Co platí o mražené zelenině?", "Je to výborná volba", "Nemá žádné živiny", "Nedá se vařit"], ["Proč střídat barvy?", "Nesou různé látky", "Kvůli vzhledu talíře a ničemu dalšímu", "Aby jídlo mělo víc cukru"], ["Nahradí džus celé ovoce?", "Ne, chybí mu většina vlákniny", "Ano, úplně", "Ano, když je ho litr"], ["Na co se dívat u konzerv?", "Na sůl a přidaný cukr", "Na barvu etikety", "Na tvar plechovky"]]}
 ];
+// články pro začátečníky, jsou otevřené hned
+articles.push(...[
+ {
+  "id": "zaklad1",
+  "title": "Co jsou kalorie",
+  "basic": true,
+  "text": "Kalorie, přesněji kilokalorie (kcal), udávají, kolik energie jídlo obsahuje. Na obalech najdeš i kilojouly (kJ). Jedna kcal je přibližně 4,2 kJ.\n\nEnergii potřebuješ pořád, i když celý den ležíš. Srdce bije, plíce dýchají, mozek pracuje a tělo si drží teplotu. Tomu se říká klidový výdej a u většiny lidí tvoří největší část spotřebované energie. K němu se přidává pohyb, a to nejen sport, ale i chůze, schody nebo úklid. Malou část spotřebuje samotné trávení.\n\nKdyž dlouhodobě přijímáš víc energie, než vydáš, tělo přebytek ukládá a váha obvykle roste. Když přijímáš méně, váha obvykle klesá. Jeden den nic nerozhodne, důležité jsou týdny a měsíce. Váha navíc během dne i mezi dny kolísá hlavně kvůli vodě a obsahu trávicího ústrojí.\n\nKolik energie potřebuješ, záleží na věku, pohlaví, výšce, váze a pohybu. Každý výpočet, i ten v aplikaci, je jen odhad. Sleduj několik týdnů, jak se cítíš a co dělá váha, a podle toho ho uprav.\n\nVelmi nízký příjem není zkratka. Přináší únavu, hlad, horší soustředění a úbytek svalů a dlouho se vydržet nedá.",
+  "note": "",
+  "quiz": [
+   [
+    "Co udávají kalorie?",
+    "energii v jídle",
+    "váhu jídla",
+    "množství cukru"
+   ],
+   [
+    "Kdy tělo spotřebovává energii?",
+    "pořád, i v klidu",
+    "jen při sportu",
+    "jen po jídle"
+   ],
+   [
+    "Kolik kJ je přibližně 1 kcal?",
+    "4,2",
+    "1",
+    "100"
+   ],
+   [
+    "Jeden den jsi snědl víc než obvykle. Co to znamená?",
+    "o moc nejde, rozhoduje dlouhodobý příjem",
+    "druhý den musíš hladovět",
+    "přibral jsi kilo tuku"
+   ],
+   [
+    "Co platí o velmi nízkém příjmu?",
+    "může způsobit únavu a úbytek svalů",
+    "je to nejlepší cesta k hubnutí",
+    "nemá žádné nevýhody"
+   ]
+  ],
+  "sources": [
+   [
+    "WHO, Healthy diet",
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad2",
+  "title": "Makroživiny",
+  "basic": true,
+  "text": "Makroživiny jsou živiny, které jíš ve větším množství. Dodávají energii a každá má v těle jinou práci. Patří k nim bílkoviny, sacharidy a tuky.\n\nBílkoviny mají asi 4 kcal na gram. Jsou stavebním materiálem pro svaly, kůži i vlasy a tvoří enzymy a protilátky. Najdeš je v mase, rybách, vejcích, mléčných výrobcích, luštěninách, tofu a ořeších. Dobře zasytí, proto se hodí do každého většího jídla.\n\nSacharidy mají také asi 4 kcal na gram. Jsou hlavním zdrojem energie pro mozek a pro svaly při námaze. Jsou v pečivu, rýži, těstovinách, bramborách, ovoci i sladkostech. Liší se tím, co s sebou přinášejí: celozrnný chléb, čočka nebo jablko dodají i vlákninu a vitaminy, bonbony skoro nic dalšího.\n\nTuky mají asi 9 kcal na gram, tedy víc než dvojnásobek. Potřebuješ je pro hormony, buněčné stěny a vstřebávání některých vitaminů.\n\nSvětová zdravotnická organizace uvádí pro dospělé orientačně 45 až 75 % energie ze sacharidů, 10 až 15 % z bílkovin a nejvýš 30 % z tuků, přičemž alespoň 15 % by tuky tvořit měly. Sportovci nebo starší lidé mohou potřebovat jiné rozložení.",
+  "note": "",
+  "quiz": [
+   [
+    "Která živina má nejvíc energie na gram?",
+    "tuky",
+    "bílkoviny",
+    "sacharidy"
+   ],
+   [
+    "Co je hlavní stavební materiál pro svaly?",
+    "bílkoviny",
+    "sacharidy",
+    "vitaminy"
+   ],
+   [
+    "Co je hlavní zdroj energie pro mozek?",
+    "sacharidy",
+    "voda",
+    "vláknina"
+   ],
+   [
+    "Čeká tě dlouhý běh. Co ti dá nejspíš rychlou energii?",
+    "banán",
+    "máslo",
+    "tvrdý sýr"
+   ],
+   [
+    "Která potravina dodá kromě sacharidů i vlákninu?",
+    "čočka",
+    "bonbony",
+    "slazený nápoj"
+   ]
+  ],
+  "sources": [
+   [
+    "WHO, Healthy diet",
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad3",
+  "title": "Tuky",
+  "basic": true,
+  "text": "Tuky mají špatnou pověst, ale bez nich to nejde. Jsou zásobárnou energie, součástí každé buňky a pomáhají vstřebat vitaminy A, D, E a K. Protože mají hodně energie, stačí jich menší množství: lžíce oleje má zhruba 120 kcal.\n\nNejde jen o to, kolik tuku sníš, ale i jaký. Nenasycené tuky najdeš v olivovém a řepkovém oleji, ořeších, semínkách, avokádu a rybách. Ty by měly převažovat. Tučné ryby jako losos nebo makrela navíc obsahují omega-3 mastné kyseliny.\n\nNasycené tuky jsou hlavně v másle, sádle, tučném mase, uzeninách, sýrech, smetaně a také v kokosovém a palmovém tuku. Není třeba je vyřadit, ale vysoký příjem zvyšuje LDL cholesterol. Světová zdravotnická organizace doporučuje, aby tvořily nejvýš 10 % energie.\n\nTrans tuky vznikají hlavně při průmyslovém ztužování olejů a jsou pro srdce nejhorší. Mají tvořit co nejmenší část jídelníčku, nejvýš 1 % energie. Pozor na slovní spojení „částečně ztužený tuk“ ve složení.",
+  "note": "",
+  "quiz": [
+   [
+    "K čemu tuky pomáhají?",
+    "ke vstřebání některých vitaminů",
+    "k ničemu",
+    "jen k přibírání"
+   ],
+   [
+    "Kde najdeš hlavně nenasycené tuky?",
+    "v ořeších a řepkovém oleji",
+    "v sádle",
+    "v salámu"
+   ],
+   [
+    "Který rostlinný tuk má hodně nasycených tuků?",
+    "kokosový tuk",
+    "olivový olej",
+    "řepkový olej"
+   ],
+   [
+    "Co zvyšuje vysoký příjem nasycených tuků?",
+    "LDL cholesterol",
+    "množství vlákniny",
+    "hladinu vitaminu C"
+   ],
+   [
+    "Kterých tuků má být co nejméně?",
+    "trans tuků",
+    "nenasycených",
+    "omega-3"
+   ]
+  ],
+  "sources": [
+   [
+    "WHO, Healthy diet",
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad4",
+  "title": "Cukry a sůl",
+  "basic": true,
+  "text": "Cukr a sůl se do jídelníčku dostávají hlavně z hotových výrobků, takže si jich často ani nevšimneš.\n\nZa volné cukry se považuje cukr přidaný do jídla a pití a také cukry v medu, sirupech a džusech. Cukr v celém ovoci nebo v mléce se mezi ně nepočítá. Světová zdravotnická organizace doporučuje, aby volné cukry tvořily méně než 10 % energie, při 2000 kcal asi 50 g. Ještě nižší příjem, pod 5 %, může přinést další výhody.\n\nNejčastější zdroje jsou slazené nápoje, sladkosti, sušenky, slazené jogurty a cereálie. Pití je zrádné, protože moc nezasytí.\n\nSoli by dospělý neměl mít víc než 5 g denně, to je přibližně jedna čajová lžička. Počítá se všechna, i ta v chlebu, sýrech, uzeninách, instantních polévkách a slaných pochutinách. Vysoký příjem zvyšuje krevní tlak. Pomůže ochutnat před dosolením, používat bylinky a koření a porovnávat výrobky. Když solíš, sáhni po soli s jódem.",
+  "note": "",
+  "quiz": [
+   [
+    "Který cukr se mezi volné cukry nepočítá?",
+    "cukr v celém ovoci",
+    "med",
+    "cukr v limonádě"
+   ],
+   [
+    "Kolik soli denně by dospělý neměl překročit?",
+    "5 g",
+    "15 g",
+    "1 kg"
+   ],
+   [
+    "Co z toho bývá velkým skrytým zdrojem soli?",
+    "uzeniny",
+    "jablko",
+    "neslazený čaj"
+   ],
+   [
+    "Co zvyšuje vysoký příjem soli?",
+    "krevní tlak",
+    "množství vlákniny",
+    "tělesnou výšku"
+   ],
+   [
+    "Proč jsou slazené nápoje zrádné?",
+    "mají hodně cukru a málo zasytí",
+    "nemají žádnou energii",
+    "obsahují hodně bílkovin"
+   ]
+  ],
+  "sources": [
+   [
+    "WHO, Healthy diet",
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad5",
+  "title": "Vláknina",
+  "basic": true,
+  "text": "Vláknina je část rostlinné potravy, kterou tělo neumí strávit tak jako škrob nebo cukr. Projde do tlustého střeva, a přesto je velmi užitečná.\n\nČást vlákniny se rozpouští ve vodě a vytváří gel. Najdeš ji třeba v ovesných vločkách, luštěninách a jablkách. Zpomaluje trávení a může pomáhat snižovat cholesterol. Druhá část se nerozpouští, je hlavně v celozrnných výrobcích a slupkách a podporuje pravidelnou stolici. Bakterie ve střevě některé druhy vlákniny kvasí a živí se jimi.\n\nVláknina také pomáhá zasytit. Dostatek vlákniny souvisí s nižším rizikem srdečních onemocnění a cukrovky 2. typu. Dospělý by jí měl mít aspoň 25 g denně.\n\nPřidávej ji postupně a dostatečně pij. Když ji zvýšíš ze dne na den, může tě nafouknout. Jednoduché kroky: vyměň bílé pečivo za celozrnné, přidej luštěniny do polévky a jez ovoce celé místo džusu.",
+  "note": "",
+  "quiz": [
+   [
+    "Kde je vláknina?",
+    "v rostlinných potravinách",
+    "v mase",
+    "v oleji"
+   ],
+   [
+    "Kolik vlákniny denně by měl mít dospělý aspoň?",
+    "25 g",
+    "2 g",
+    "250 g"
+   ],
+   [
+    "Co má víc vlákniny?",
+    "celý pomeranč",
+    "pomerančový džus",
+    "bílý rohlík"
+   ],
+   [
+    "Jak vlákninu přidávat?",
+    "postupně a s dostatkem tekutin",
+    "najednou co nejvíc",
+    "jen večer"
+   ],
+   [
+    "S čím souvisí dostatek vlákniny?",
+    "s nižším rizikem srdečních onemocnění",
+    "s vyšším tlakem",
+    "s nedostatkem energie"
+   ]
+  ],
+  "sources": [
+   [
+    "WHO, Healthy diet",
+    "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad6",
+  "title": "Vitaminy",
+  "basic": true,
+  "text": "Vitaminy jsou látky, které tělo potřebuje v malém množství, aby správně fungovalo. Nedávají energii a většinu z nich si neumí vyrobit v dostatečném množství, proto je musí získat z jídla.\n\nRozpustné v tucích jsou A, D, E a K. Tělo si je ukládá, takže dlouhodobě vysoké dávky z doplňků mohou uškodit. Lépe se vstřebávají, když je v jídle trochu tuku.\n\nRozpustné ve vodě jsou vitamin C a skupina B, kam patří i kyselina listová a B12. Většinu z nich tělo ve velké zásobě nedrží, takže je potřebuješ pravidelně. B12 je výjimka, jeho zásoba v játrech vydrží dlouho.\n\nKde je najdeš:\n\n• vitamin A: játra, vejce, mrkev a tmavě zelená zelenina (jako beta-karoten)\n• vitaminy B: celozrnné výrobky, maso, vejce, mléčné výrobky, luštěniny\n• vitamin C: paprika, rybíz, jahody, citrusy, brokolice\n• vitamin E: rostlinné oleje, ořechy, semínka\n• vitamin K: listová zelenina\n\nVitamin B12 přirozeně obsahují hlavně živočišné potraviny. Kdo jí čistě rostlinně, potřebuje obohacené potraviny nebo doplněk.\n\nVitamin D vzniká v kůži ze slunce. Od podzimu do jara ho v našich podmínkách vzniká málo a v jídle ho moc není, hlavně v tučných rybách a žloutku. Britská zdravotní služba NHS doporučuje na podzim a v zimě zvážit doplněk 10 mikrogramů denně. Víc neznamená lépe, o vyšších dávkách se poraď s lékařem.",
+  "note": "",
+  "quiz": [
+   [
+    "Které vitaminy jsou rozpustné v tucích?",
+    "A, D, E a K",
+    "C a B",
+    "jen C"
+   ],
+   [
+    "Kolik energie dávají vitaminy?",
+    "žádnou",
+    "stejně jako cukr",
+    "stejně jako tuk"
+   ],
+   [
+    "Co má hodně vitaminu C?",
+    "paprika",
+    "máslo",
+    "bílá rýže"
+   ],
+   [
+    "Kdo si musí zvlášť hlídat vitamin B12?",
+    "kdo jí čistě rostlinně",
+    "kdo jí hodně masa",
+    "nikdo"
+   ],
+   [
+    "Kdy vzniká v kůži málo vitaminu D?",
+    "v zimě",
+    "v červenci",
+    "v poledne v létě"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, Vitamins and minerals",
+    "https://www.nhs.uk/conditions/vitamins-and-minerals/"
+   ],
+   [
+    "NHS, Vitamin D",
+    "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad7",
+  "title": "Minerální látky",
+  "basic": true,
+  "text": "Minerální látky jsou prvky, které tělo potřebuje pro kosti, krev, svaly i nervy. Ani ony nedávají energii.\n\nVápník tvoří hlavně kosti a zuby a je potřeba pro práci svalů. Najdeš ho v mléce, jogurtech a sýrech, v máku, brokolici, kapustě a obohacených rostlinných nápojích.\n\nŽelezo je součástí červených krvinek, které přenášejí kyslík. Jeho nedostatek se může projevit únavou. Zdroje jsou maso, játra (v těhotenství se jim vyhni), luštěniny, ořechy a sušené ovoce. Železo z rostlin se vstřebává hůř, pomůže k němu přidat něco s vitaminem C. Černý čaj a káva u jídla vstřebávání snižují.\n\nJód potřebuje štítná žláza. Je v mořských rybách, mléčných výrobcích a jodované soli.\n\nHořčík pomáhá svalům a nervům a je v celozrnných výrobcích, ořeších a luštěninách. Zinek podporuje imunitu a hojení, najdeš ho v mase, sýrech a semínkách. Draslík pomáhá udržovat krevní tlak a je v zelenině, ovoci, bramborách a luštěninách.\n\nDoplňky ber jen tehdy, když je k tomu důvod. Třeba vysoké dávky železa mohou způsobit potíže a pro malé děti jsou nebezpečné. Když si myslíš, že ti něco chybí, ověří to lékař vyšetřením.",
+  "note": "",
+  "quiz": [
+   [
+    "K čemu slouží železo?",
+    "pomáhá přenášet kyslík",
+    "dává sladkou chuť",
+    "nahrazuje vodu"
+   ],
+   [
+    "Co přidáš k čočce, aby se z ní lépe vstřebalo železo?",
+    "papriku",
+    "černý čaj",
+    "kávu"
+   ],
+   [
+    "Který minerál potřebuje hlavně štítná žláza?",
+    "jód",
+    "vápník",
+    "draslík"
+   ],
+   [
+    "Co z toho obsahuje vápník?",
+    "mák",
+    "olej",
+    "cukr"
+   ],
+   [
+    "Co dělat, když máš podezření na nedostatek železa?",
+    "nechat se vyšetřit u lékaře",
+    "brát vysoké dávky naslepo",
+    "přestat jíst luštěniny"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, Vitamins and minerals",
+    "https://www.nhs.uk/conditions/vitamins-and-minerals/"
+   ],
+   [
+    "NHS, Iron",
+    "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad8",
+  "title": "Pitný režim",
+  "basic": true,
+  "text": "Voda tvoří velkou část těla. Pomáhá udržovat teplotu, přenášet živiny a odvádět odpadní látky. Ztrácíš ji močí, potem i dýcháním, takže ji musíš průběžně doplňovat.\n\nDospělému obvykle stačí zhruba 1,5 až 2 litry nápojů denně, tedy asi 6 až 8 sklenic. Další voda přijde z jídla. Je to jen vodítko: v horku, při sportu, nemoci, v těhotenství a při kojení potřebuješ víc. Pij během celého dne, ne všechno najednou večer.\n\nZákladem je voda a neslazený čaj. Počítá se i mléko a káva v rozumném množství. Slazené nápoje obsahují hodně cukru a moc nezasytí. Džusu stačí jedna malá sklenice denně, ideálně k jídlu. Alkohol jako zdroj tekutin neber.\n\nDobrým vodítkem je žízeň a barva moči, světle žlutá je většinou v pořádku. Přehnat se dá i voda. Pokud máš nemoc srdce nebo ledvin, řiď se pokyny lékaře.",
+  "note": "",
+  "quiz": [
+   [
+    "Co je nejlepší základ pití?",
+    "voda",
+    "limonáda",
+    "energetický nápoj"
+   ],
+   [
+    "Kdy potřebuješ pít víc?",
+    "v horku a při sportu",
+    "jen ráno",
+    "při sledování filmu"
+   ],
+   [
+    "Jaká moč většinou značí dobrý příjem tekutin?",
+    "světle žlutá",
+    "tmavě hnědá",
+    "oranžová"
+   ],
+   [
+    "Proč nepít hlavně slazené nápoje?",
+    "mají hodně cukru a málo zasytí",
+    "neobsahují vodu",
+    "jsou vždy zkažené"
+   ],
+   [
+    "Může být vody i moc?",
+    "ano",
+    "ne",
+    "jen v zimě"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, Water, drinks and hydration",
+    "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad9",
+  "title": "Jak číst etiketu",
+  "basic": true,
+  "text": "Na přední straně obalu je hlavně reklama. Nápisy jako „fit“ nebo „protein“ něco napoví, ale celý obraz dá až zadní strana.\n\nTabulka výživových hodnot uvádí energii, tuky (z toho nasycené), sacharidy (z toho cukry), bílkoviny a sůl. Vlákninu někteří výrobci přidávají navíc. Hodnoty najdeš na 100 g nebo 100 ml, takže dva výrobky porovnáš spravedlivě. Porci si volí výrobce a bývá menší, než opravdu sníš. U 250g balení vynásob hodnoty na 100 g číslem 2,5.\n\nSložky jsou seřazené od nejvíce zastoupené. Když má ovocný jogurt na začátku mléko a cukr a ovoce až dál, víš, na čem jsi. Cukr se může skrývat pod názvy glukózový sirup, dextróza nebo fruktóza. Alergeny jsou ve složení zvýrazněné. Éčka jsou schválené přídatné látky, E300 je třeba vitamin C.\n\n„Spotřebujte do“ znamená, že po tomto dni potravinu nejez. Po datu „minimální trvanlivosti“ bývá často ještě v pořádku, pokud byla správně skladovaná a obal je neporušený.",
+  "note": "",
+  "quiz": [
+   [
+    "Jak nejlépe porovnat dva jogurty?",
+    "na 100 g",
+    "na balení",
+    "podle obalu"
+   ],
+   [
+    "Cukr je ve složení první. Co to znamená?",
+    "je ho tam nejvíc",
+    "je ho tam nejméně",
+    "je zdravější"
+   ],
+   [
+    "Balení má 250 g a 200 kcal na 100 g. Kolik kcal má celé?",
+    "500",
+    "200",
+    "250"
+   ],
+   [
+    "Po kterém datu potravinu nejíst?",
+    "spotřebujte do",
+    "minimální trvanlivost",
+    "datum výroby"
+   ],
+   [
+    "Co je dextróza?",
+    "druh cukru",
+    "druh tuku",
+    "vitamin"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, How to read food labels",
+    "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/"
+   ],
+   [
+    "EU, Food labelling rules",
+    "https://europa.eu/youreurope/business/product-rules-compliance/food/labelling-rules/index_en.htm"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad10",
+  "title": "Jak poskládat talíř",
+  "basic": true,
+  "text": "Nemusíš vážit každé sousto, pomůže jednoduchý vzor. Zeleninu a ovoce dej zhruba na třetinu až polovinu talíře. Podobně velkou nebo o něco menší část tvoří přílohy: brambory, rýže, těstoviny nebo pečivo, ideálně celozrnné. Zbytek patří bílkovinám, třeba masu, rybě, vejcím, tofu nebo luštěninám.\n\nK tomu se hodí mléčný výrobek nebo jeho obohacená rostlinná náhrada a trochu kvalitního tuku, například lžíce oleje nebo hrst ořechů. Sladkosti a slané pochutiny nemusíš vyřadit, jen ať nejsou základem.\n\nJe to orientační pomůcka, ne pravidlo. Kdo hodně sportuje, obvykle potřebuje větší přílohu. Nemusí to vyjít v každém jídle, důležitý je celý den a týden.",
+  "note": "",
+  "quiz": [
+   [
+    "Co má tvořit velkou část talíře?",
+    "zelenina a ovoce",
+    "sladkosti",
+    "olej"
+   ],
+   [
+    "Co patří mezi bílkovinné potraviny?",
+    "tofu",
+    "okurka",
+    "olej"
+   ],
+   [
+    "Která příloha má víc vlákniny?",
+    "celozrnný chléb",
+    "bílý rohlík",
+    "bílá rýže"
+   ],
+   [
+    "Kdo nejspíš potřebuje větší přílohu?",
+    "kdo hodně sportuje",
+    "kdo celý den sedí",
+    "nikdo"
+   ],
+   [
+    "Snědl jsi zákusek. Co platí?",
+    "rozhoduje, co jíš dlouhodobě",
+    "celý den je zkažený",
+    "musíš vynechat večeři"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, The Eatwell Guide",
+    "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+   ]
+  ]
+ }
+]);
+articles.push(...[
+ {
+  "id": "zaklad11",
+  "title": "Jak funguje hubnutí",
+  "basic": true,
+  "text": "Hubnutí nastává, když tělo dlouhodobě vydává víc energie, než přijímá. Chybějící energii si bere ze zásob. Žádná potravina ani hodina jídla tohle pravidlo neobchází.\n\nJak rychle\nRozumné tempo pro dospělé je nejvýš asi 0,5 až 1 kg týdně. Při rychlejším hubnutí častěji ubývají i svaly a hůř se to udržuje.\n\nProč váha skáče\nBěhem pár dní se mění hlavně voda a obsah střev. Po slaném jídle můžeš být o kilo těžší, aniž bys přibral tuk. Sleduj trend za několik týdnů.\n\nCo pomáhá\nJídla s bílkovinami a vlákninou, která zasytí. Hodně zeleniny. Voda místo slazených nápojů. Pohyb, ideálně i posilování, aby tělo neztrácelo svaly. Dostatek spánku. Změny po jedné, které vydržíš.\n\nCo nepomáhá\nHladovky a zakázané seznamy. Často končí přejídáním a váha se vrátí.\n\nKdy zpozornět\nKdo dospívá, je těhotná nebo má zdravotní potíže, neměl by hubnout bez lékaře. Pokud ti přemýšlení o jídle a váze bere klid, řekni to někomu, komu věříš, nebo lékaři.",
+  "note": "",
+  "quiz": [
+   [
+    "Kdy tělo bere energii ze zásob?",
+    "Když dlouhodobě vydá víc, než přijme",
+    "Když jí po šesté večer",
+    "Když pije kávu"
+   ],
+   [
+    "Rozumné tempo hubnutí pro dospělé je nejvýš asi",
+    "0,5 až 1 kg týdně",
+    "5 kg týdně",
+    "1 kg denně"
+   ],
+   [
+    "Váha je po slaném jídle o kilo vyšší. Co je nejpravděpodobnější?",
+    "Zadržená voda",
+    "Kilo nového tuku",
+    "Nové svaly"
+   ],
+   [
+    "Co pomáhá udržet svaly?",
+    "Posilování a dost bílkovin",
+    "Hladovka",
+    "Méně spánku"
+   ],
+   [
+    "Kdo by neměl hubnout bez lékaře?",
+    "Dospívající",
+    "Nikdo nemusí k lékaři",
+    "Jen sportovci"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, Tips to help you lose weight",
+    "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad12",
+  "title": "Jak funguje přibírání a růst svalů",
+  "basic": true,
+  "text": "Přibíráš, když dlouhodobě přijímáš víc energie, než vydáš. Jestli z toho budou spíš svaly, nebo tuk, záleží hlavně na tréninku, bílkovinách a rychlosti přibírání.\n\nKolik přidat\nDospělému se obvykle doporučuje začít asi o 300 až 500 kcal denně navíc a sledovat, co dělá váha.\n\nSvaly potřebují podnět\nBez posilování se přebytek ukládá hlavně jako tuk. Trénuj pravidelně, postupně přidávej zátěž a dopřej svalům odpočinek.\n\nJídlo\nJez častěji, i když nemáš velký hlad. Pomohou ořechy, semínka, sýr, mléčné nápoje, vejce, luštěniny a maso. Stavět přibírání na sladkostech se nevyplatí.\n\nTrpělivost\nSvaly rostou pomalu, počítej na měsíce. Rychlý nárůst váhy bývá z velké části tuk a voda.\n\nKdy k lékaři\nKdyž hubneš bez zjevného důvodu nebo se ti dlouho nedaří přibrat.",
+  "note": "",
+  "quiz": [
+   [
+    "Kdy přibíráš?",
+    "Když přijímáš dlouhodobě víc, než vydáš",
+    "Když piješ hodně vody",
+    "Když spíš méně"
+   ],
+   [
+    "O kolik kcal denně se obvykle začíná?",
+    "300 až 500",
+    "3000",
+    "10"
+   ],
+   [
+    "Co potřebují svaly, aby rostly?",
+    "Trénink, bílkoviny a odpočinek",
+    "Jen sladkosti",
+    "Jen protein v prášku"
+   ],
+   [
+    "Jak rychle rostou svaly?",
+    "Pomalu, během měsíců",
+    "Za jeden den",
+    "Nerostou"
+   ],
+   [
+    "Kdy jít k lékaři?",
+    "Když hubneš bez zjevného důvodu",
+    "Po každém tréninku",
+    "Když máš hlad"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, Healthy ways to gain weight",
+    "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad13",
+  "title": "Spánek a jídlo",
+  "basic": true,
+  "text": "Spánek je stejně důležitá součást zdraví jako jídlo a pohyb. Tělo při něm regeneruje a mozek si třídí, co ses naučil.\n\nKolik spát\nVětšině dospělých stačí 7 až 9 hodin. Děti a dospívající potřebují víc.\n\nSpánek a chuť k jídlu\nPo krátké noci bývá člověk hladovější, má větší chuť na sladké a tučné a hůř se mu chce hýbat.\n\nCo pomáhá\nChodit spát a vstávat přibližně ve stejnou dobu. Tma, ticho a rozumná teplota v ložnici. Telefon odložit před spaním. Kofein vynechat aspoň 6 hodin před spaním, alkohol spánek zhoršuje. Těžké jídlo těsně před spaním také nepomáhá.\n\nKdyž to nejde\nPokud špatně spíš několik týdnů a přes den tě to omezuje, zajdi k lékaři.",
+  "note": "",
+  "quiz": [
+   [
+    "Kolik spánku obvykle potřebuje dospělý?",
+    "7 až 9 hodin",
+    "3 hodiny",
+    "14 hodin"
+   ],
+   [
+    "Co se často stává po krátké noci?",
+    "Větší hlad a chuť na sladké",
+    "Menší únava",
+    "Lepší soustředění"
+   ],
+   [
+    "Kdo potřebuje víc spánku než dospělí?",
+    "Děti a dospívající",
+    "Nikdo",
+    "Jen sportovci po čtyřicítce"
+   ],
+   [
+    "Kdy naposledy kofein?",
+    "Aspoň 6 hodin před spaním",
+    "Těsně před spaním",
+    "Je to jedno"
+   ],
+   [
+    "Co spánku pomáhá?",
+    "Pravidelný čas usínání",
+    "Telefon v posteli",
+    "Těžká večeře"
+   ]
+  ],
+  "sources": [
+   [
+    "NHS, Sleep",
+    "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
+   ]
+  ]
+ },
+ {
+  "id": "zaklad14",
+  "title": "Kofein",
+  "basic": true,
+  "text": "Kofein najdeš v kávě, čaji, kole, energetických nápojích i čokoládě. Zahání únavu a může zlepšit soustředění a sportovní výkon.\n\nKolik je kde (přibližně)\nŠálek kávy má zhruba 60 až 100 mg, hrnek černého čaje kolem 40 až 50 mg a malá plechovka energetického nápoje asi 80 mg. Záleží na přípravě a velikosti.\n\nKolik je bezpečné\nPodle evropského úřadu EFSA je pro zdravého dospělého bezpečné do 400 mg denně a do 200 mg najednou. V těhotenství a při kojení nejvýš 200 mg denně. U dětí a dospívajících se za bezpečné považují asi 3 mg na kilogram váhy denně.\n\nNa co dát pozor\nI 100 mg večer může některým lidem zhoršit spánek. Mezi vedlejší účinky patří bušení srdce, nervozita nebo třes. Energetické nápoje často obsahují hodně cukru a s alkoholem se nemíchají. Dětem vhodné nejsou.",
+  "note": "",
+  "quiz": [
+   [
+    "Kolik kofeinu denně je pro zdravého dospělého bezpečné?",
+    "Do 400 mg",
+    "Do 4000 mg",
+    "Neomezeně"
+   ],
+   [
+    "A v těhotenství?",
+    "Nejvýš 200 mg",
+    "Nejvýš 800 mg",
+    "Stejně jako cokoli"
+   ],
+   [
+    "Co může kofein večer způsobit?",
+    "Horší spánek",
+    "Lepší spánek",
+    "Růst kostí"
+   ],
+   [
+    "Co z toho obsahuje kofein?",
+    "Černý čaj",
+    "Jablečný džus",
+    "Mléko"
+   ],
+   [
+    "Co platí o energetických nápojích?",
+    "Často mají hodně cukru a dětem vhodné nejsou",
+    "Nahradí spánek",
+    "Jsou nejlepší na žízeň"
+   ]
+  ],
+  "sources": [
+   [
+    "EFSA, Caffeine",
+    "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+   ]
+  ]
+ }
+]);
+// článek z autorova rozboru studií
+articles.push({
+ "id": "snidane",
+ "title": "Musíš snídat?",
+ "level": 9,
+ "text": "Snídaně má pověst nejdůležitějšího jídla dne. Výzkum ukazuje, že odpověď je o něco složitější.\n\nCo ukazují pozorovací studie\nLidé, kteří snídani vynechávají, mají častěji nadváhu nebo obezitu. Ukázala to analýza 45 studií. Neznamená to ale, že za to může samotná snídaně. Často se liší i celkový jídelníček, pohyb, spánek nebo denní režim.\n\nCo ukazují pokusy\nV 7 studiích se 425 lidmi byli účastníci náhodně rozděleni na snídající a nesnídající. Po zhruba 9 týdnech vážili ti bez snídaně v průměru o 0,5 kg méně. Zároveň se jim ale zvýšil „špatný“ LDL cholesterol (asi o 0,24 mmol/l, podle 3 studií). Dlouhodobé účinky z toho neznáme.\n\nDospívající\nU lidí od 10 do 19 let souvisí vynechávání snídaně s vyšším množstvím tělesného tuku, horšími tuky v krvi a vyšším tlakem. Důkazy jsou ale slabé.\n\nDalší možné souvislosti\nPřehled 66 studií zmiňuje také střevní mikrobiom, záněty, náladu, soustředění a sportovní výkon. Autoři uvádějí i možnou souvislost s rakovinou. Jde o náznaky, ne o prokázané následky, a někteří lidé vynechání snídaně snášejí bez potíží nebo jim prospívá.\n\nCo si odnést\nDůležitější než jedno jídlo je, co a kolik sníš za celý den. Když ti snídaně dělá dobře, dej si ji, ideálně s bílkovinou a vlákninou. Když dospíváš, sportuješ ráno nebo máš zdravotní potíže, vynechávání raději nezkoušej bez porady s odborníkem.",
+ "note": "",
+ "quiz": [
+  [
+   "Studie zjistí, že nesnídající mají častěji obezitu. Co z toho plyne?",
+   "Obě věci spolu souvisí, příčina může být i jinde",
+   "Snídaně zabraňuje obezitě",
+   "Obezita nesouvisí s jídlem"
+  ],
+  [
+   "Jak dopadla váha nesnídajících v randomizovaných pokusech?",
+   "Mírně klesla oproti snídajícím",
+   "Výrazně stoupla",
+   "Klesla o několik kilogramů"
+  ],
+  [
+   "Co se v těch pokusech zhoršilo?",
+   "LDL cholesterol",
+   "Vitamin C",
+   "Hustota vlasů"
+  ],
+  [
+   "Proč neznáme dlouhodobé účinky z těchto pokusů?",
+   "Trvaly jen několik týdnů",
+   "Nikdo snídani nezkoumal",
+   "Dělali je jen na dětech"
+  ],
+  [
+   "„Vynechám snídani a určitě zhubnu.“ Co je nejpřesnější?",
+   "Rozdíl v pokusech byl malý, rozhoduje celý jídelníček",
+   "Ano, funguje to každému",
+   "Ne, vždycky přibereš"
+  ]
+ ],
+ "sources": [
+  [
+   "Přehled 66 studií",
+   "https://pubmed.ncbi.nlm.nih.gov/40845418/"
+  ],
+  [
+   "Metaanalýza 45 pozorovacích studií",
+   "https://pubmed.ncbi.nlm.nih.gov/31918985/"
+  ],
+  [
+   "Metaanalýza 7 pokusů",
+   "https://pubmed.ncbi.nlm.nih.gov/32304359/"
+  ],
+  [
+   "Přehled o dospívajících",
+   "https://pubmed.ncbi.nlm.nih.gov/34932697/"
+  ]
+ ]
+});
+// další články z autorova rozboru studií
+articles.push(...[
+ {
+  "id": "kofein",
+  "title": "Kofein a sportovní výkon",
+  "level": 5,
+  "text": "Základy o kofeinu a bezpečných dávkách najdeš v článku Kofein. Tady jde o to, co ukazují studie u sportu.\n\nVytrvalost a běh\nKofein může oddálit vyčerpání a pomoct běžet o něco rychleji, a to u rekreačních i trénovaných běžců. Jedna analýza 46 studií uvádí průměrné zlepšení vytrvalostního výkonu asi o 3 % a času v časovce asi o 2 %. To je malý, ale znatelný přínos.\n\nSíla\nPřehled 21 metaanalýz naznačuje, že kofein může pomoct i se silou a výdrží svalů. U aerobní zátěže je účinek nejspíš větší než u anaerobní.\n\nDávky ve studiích\nNejčastěji 3 až 6 mg na kilogram váhy, někdy až 9 mg. U 70 kg to dělá 210 až 420 mg, horní část tedy už překračuje hranici 200 mg najednou, kterou EFSA považuje za bezpečnou.\n\nCo si odnést\nVíc neznamená líp. Reakce je u každého jiná a kofein večer umí pokazit spánek, který výkon potřebuje víc.",
+  "note": "Dětem, těhotným a lidem s potížemi se srdcem se sportovní dávky kofeinu nedoporučují.",
+  "quiz": [
+   [
+    "O kolik se v analýze zlepšil vytrvalostní výkon?",
+    "Asi o 3 %",
+    "Asi o 30 %",
+    "O polovinu"
+   ],
+   [
+    "U jaké zátěže je účinek nejspíš větší?",
+    "U aerobní",
+    "U anaerobní",
+    "U žádné"
+   ],
+   [
+    "Jaké dávky se ve studiích používaly nejčastěji?",
+    "3 až 6 mg na kg",
+    "30 až 60 mg na kg",
+    "1 g na kg"
+   ],
+   [
+    "Kolik najednou považuje EFSA za bezpečné?",
+    "Do 200 mg",
+    "Do 600 mg",
+    "Do 1000 mg"
+   ],
+   [
+    "Co platí o kofeinu večer?",
+    "Může zhoršit spánek",
+    "Zlepšuje spánek",
+    "Nemá žádný vliv"
+   ]
+  ],
+  "sources": [
+   [
+    "Běh, 21 pokusů",
+    "https://pubmed.ncbi.nlm.nih.gov/36615805/"
+   ],
+   [
+    "Přehled 21 metaanalýz",
+    "https://pubmed.ncbi.nlm.nih.gov/30926628/"
+   ],
+   [
+    "Metaanalýza 46 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/29876876/"
+   ]
+  ]
+ },
+ {
+  "id": "nitraty",
+  "title": "Nitráty a červená řepa",
+  "level": 21,
+  "text": "Nitráty (dusičnany) jsou přirozeně v zelenině, hlavně v červené řepě, rukole a špenátu. V těle z nich vzniká oxid dusnatý, který pomáhá rozšiřovat cévy.\n\nCo umí\nVelký přehled z roku 2025 ukazuje, že doplňování nitrátů může oddálit vyčerpání, prodloužit uraženou vzdálenost a podpořit svalovou vytrvalost. Účinky jsou malé až střední.\n\nCo neumí\nV časovkách, na VO2 max ani na maximální síle se zlepšení neprokázalo.\n\nDávka ve studiích\nÚčinek se objevoval od 6 mmol, to je asi 372 mg nitrátů denně. Delší užívání (víc než 3 dny) vycházelo u vytrvalosti lépe než jednorázové.\n\nCo si odnést\nJe to spíš drobný bonus pro vytrvalostní sport než zázrak. Zelenina se do jídelníčku hodí tak jako tak.",
+  "note": "Kdo má nízký tlak, nemoc ledvin nebo bere léky na tlak či srdce, ať se před doplňky s nitráty poradí s lékařem.",
+  "quiz": [
+   [
+    "Kde najdeš nitráty hlavně?",
+    "V červené řepě a listové zelenině",
+    "V mase",
+    "V oleji"
+   ],
+   [
+    "Od jaké dávky se účinek objevoval?",
+    "Asi 372 mg denně",
+    "Asi 372 g denně",
+    "Asi 4 mg denně"
+   ],
+   [
+    "Co se mohlo zlepšit?",
+    "Doba do vyčerpání",
+    "Výška",
+    "Zrak"
+   ],
+   [
+    "Co se neprokázalo?",
+    "Zlepšení VO2 max",
+    "Jakýkoli účinek",
+    "Delší vzdálenost"
+   ],
+   [
+    "Co vycházelo u vytrvalosti lépe?",
+    "Užívání déle než 3 dny",
+    "Jedna dávka ročně",
+    "Užívání po výkonu"
+   ]
+  ],
+  "sources": [
+   [
+    "Přehled přehledů, 2025",
+    "https://pubmed.ncbi.nlm.nih.gov/40085422/"
+   ]
+  ]
+ },
+ {
+  "id": "vitamind",
+  "title": "Vitamin D",
+  "level": 23,
+  "text": "Vitamin D si tělo vyrábí v kůži ze slunce. V zimě ho u nás na slunci skoro nevznikne. V jídle je hlavně v tučných rybách, vejcích a obohacených potravinách.\n\nZdraví\nAnalýza 52 studií se 75 454 lidmi zjistila o 16 % nižší riziko úmrtí na rakovinu. Forma D3 vycházela u srdce lépe než D2, to ale potřebuje potvrdit. Jiný velký přehled, založený na genetice, našel nejsilnější souvislost u roztroušené sklerózy. O doplňcích samotných ale nic neříká.\n\nNálada\nD3 může mírnit příznaky deprese, víc u lidí, kteří depresi mají. Účinek v analýze rostl s dávkou až do 8000 IU denně. To je ale dvojnásobek bezpečné horní hranice, takže to není návod.\n\nSvaly\nU sportovců mohl D3 podpořit sílu, D2 ne. Velká analýza 54 studií ale ani u lidí s nízkou hladinou nenašla rozdíl proti placebu. U regenerace po tréninku jasný závěr není. Menší studie naznačují, že může zmírnit svalové potíže u lidí, kteří berou statiny a mají vitaminu D málo.\n\nCo si odnést\nNejvíc dává smysl doplnit ho tomu, komu chybí. Hladinu zjistí krevní test.",
+  "note": "Bezpečná horní hranice pro dospělé je podle EFSA 4000 IU (100 µg) denně. Vyšší dávky jen pod dohledem lékaře.",
+  "quiz": [
+   [
+    "Kde si tělo vitamin D vyrábí?",
+    "V kůži ze slunce",
+    "V žaludku z vody",
+    "Ve vlasech"
+   ],
+   [
+    "Která forma vycházela u síly lépe?",
+    "D3",
+    "D2",
+    "Obě stejně špatně"
+   ],
+   [
+    "O kolik nižší bylo riziko úmrtí na rakovinu v analýze?",
+    "O 16 %",
+    "O 90 %",
+    "O 0 %"
+   ],
+   [
+    "Co platí o dávce 8000 IU denně?",
+    "Je nad bezpečnou hranicí a není to návod",
+    "Je doporučená všem",
+    "Je minimální dávka"
+   ],
+   [
+    "Jak zjistíš, jestli ti chybí?",
+    "Krevním testem",
+    "Podle barvy očí",
+    "Zvážením"
+   ]
+  ],
+  "sources": [
+   [
+    "Úmrtnost, 52 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/31405892/"
+   ],
+   [
+    "Genetické studie",
+    "https://pubmed.ncbi.nlm.nih.gov/38214845/"
+   ],
+   [
+    "Deprese",
+    "https://pubmed.ncbi.nlm.nih.gov/39552387/"
+   ],
+   [
+    "Síla sportovců",
+    "https://pubmed.ncbi.nlm.nih.gov/27379960/"
+   ],
+   [
+    "Svaly, 54 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/34405916/"
+   ],
+   [
+    "Statiny",
+    "https://pubmed.ncbi.nlm.nih.gov/35768686/"
+   ],
+   [
+    "Regenerace",
+    "https://pubmed.ncbi.nlm.nih.gov/34836268/"
+   ]
+  ]
+ },
+ {
+  "id": "probiotika",
+  "title": "Probiotika a prebiotika",
+  "level": 7,
+  "text": "V tlustém střevě žije obrovské množství bakterií, kterým se říká mikrobiota.\n\nCo je co\nProbiotika jsou živé bakterie v doplňcích a některých potravinách. Prebiotika jsou jídlo pro bakterie, hlavně některé druhy vlákniny. Synbiotika obsahují obojí.\n\nCo se mění\nAnalýza 32 studií ukázala, že počet bifidobakterií zvyšovala prebiotika a synbiotika, samotná probiotika ne. Probiotika ale zvyšovala množství kmene, který obsahovala.\n\nStřevní záněty\nU ulcerózní kolitidy mohou probiotika pomoct potíže zmírnit a udržet klid nemoci. Léky od lékaře nenahrazují.\n\nAntibiotika\nProbiotika mohou snížit riziko závažného průjmu, který způsobuje bakterie C. difficile. V průměru se zabránilo jednomu případu na 65 lidí. Přínos byl hlavně tam, kde bylo riziko vysoké. U lidí s nízkým rizikem rozdíl skoro nebyl.\n\nCo si odnést\nZáleží na konkrétním kmeni a na tom, proč ho bereš. Univerzální probiotikum na všechno není.",
+  "note": "Lidé s oslabenou imunitou nebo vážnou nemocí se mají před užíváním probiotik poradit s lékařem.",
+  "quiz": [
+   [
+    "Co jsou prebiotika?",
+    "Jídlo pro střevní bakterie",
+    "Živé bakterie",
+    "Antibiotika"
+   ],
+   [
+    "Co zvyšovalo počet bifidobakterií?",
+    "Prebiotika a synbiotika",
+    "Jen probiotika",
+    "Sůl"
+   ],
+   [
+    "Kdy byl přínos proti C. difficile hlavně?",
+    "Když bylo riziko vysoké",
+    "Vždy stejný",
+    "Nikdy"
+   ],
+   [
+    "Nahrazují probiotika léky u střevních zánětů?",
+    "Ne",
+    "Ano, vždy",
+    "Ano, v létě"
+   ],
+   [
+    "Na čem u probiotik záleží?",
+    "Na kmeni a účelu",
+    "Na barvě obalu",
+    "Na ničem"
+   ]
+  ],
+  "sources": [
+   [
+    "Mikrobiom, 32 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/37667870/"
+   ],
+   [
+    "Střevní záněty",
+    "https://pubmed.ncbi.nlm.nih.gov/33555375/"
+   ],
+   [
+    "C. difficile",
+    "https://pubmed.ncbi.nlm.nih.gov/40931979/"
+   ]
+  ]
+ },
+ {
+  "id": "sladidla",
+  "title": "Umělá sladidla",
+  "level": 15,
+  "text": "Sladidla dodají sladkou chuť skoro bez energie. Najdeš je hlavně v „light“ a „zero“ nápojích.\n\nCukr a inzulin hned po vypití\nAnalýza 36 studií se 472 lidmi ukázala, že nápoje se sladidly nemají okamžitý vliv na glykemii ani inzulin, chovají se podobně jako voda.\n\nLidé s cukrovkou\nU lidí s cukrovkou 1. nebo 2. typu jsou důkazy velmi nejisté. Neukázal se jasný přínos ani škoda pro dlouhodobou hladinu cukru nebo váhu.\n\nDlouhodobé zdraví\nLidé, kteří pijí hodně slazených nápojů, ať s cukrem, nebo se sladidly, mají častěji cukrovku 2. typu a nemoci srdce. U sladidel jde jen o souvislost. Může to být i obráceně: po sladidlech sahají lidé, kteří už riziko mají.\n\nA myši?\nU myší některá sladidla zhoršovala zpracování cukru. Na lidi to přímo přenést nejde.\n\nCo si odnést\nJako náhrada cukrové limonády mohou pomoct ubrat energii. Nejlepší běžný nápoj je ale voda.",
+  "note": "",
+  "quiz": [
+   [
+    "Jaký mají nápoje se sladidly okamžitý vliv na inzulin?",
+    "Podobný jako voda, tedy žádný výrazný",
+    "Obrovský",
+    "Stejný jako cukr"
+   ],
+   [
+    "Co platí o důkazech u lidí s cukrovkou?",
+    "Jsou velmi nejisté",
+    "Jsou naprosto jisté",
+    "Neexistuje žádná studie"
+   ],
+   [
+    "Proč souvislost s nemocemi nedokazuje příčinu?",
+    "Sladidla často volí lidé, kteří už riziko mají",
+    "Studie byly jen o vodě",
+    "Nemoci neexistují"
+   ],
+   [
+    "Platí výsledky z myší přímo pro lidi?",
+    "Ne",
+    "Ano, vždy",
+    "Jen v noci"
+   ],
+   [
+    "Jaký je nejlepší běžný nápoj?",
+    "Voda",
+    "Limonáda",
+    "Energetický nápoj"
+   ]
+  ],
+  "sources": [
+   [
+    "Okamžitý účinek, 36 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/36839408/"
+   ],
+   [
+    "Zdravotní výsledky, 56 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/30602577/"
+   ],
+   [
+    "Cukrovka, 9 pokusů",
+    "https://pubmed.ncbi.nlm.nih.gov/32449201/"
+   ],
+   [
+    "Dlouhodobé souvislosti",
+    "https://pubmed.ncbi.nlm.nih.gov/34444794/"
+   ],
+   [
+    "Studie na myších",
+    "https://pubmed.ncbi.nlm.nih.gov/41780154/"
+   ]
+  ]
+ },
+ {
+  "id": "sul",
+  "title": "Sůl a krevní tlak",
+  "level": 3,
+  "text": "Sůl potřebujeme, jenže většina lidí jí mnohem víc, než je nutné. Nejvíc jí není ze slánky, ale z pečiva, uzenin, sýrů a hotových jídel.\n\nMoc soli\nVyšší příjem je spojený s vyšším krevním tlakem a vyšším rizikem nemocí srdce a cév. Nižší příjem tlak i riziko snižuje.\n\nNáhrady soli\nČást sodíku jde nahradit draslíkem (tzv. solné náhražky). Analýzy ukazují, že to může snížit tlak, nemoci srdce i úmrtnost, hlavně u starších lidí s vyšším rizikem. Většina studií ale proběhla v Číně a na Tchaj-wanu, takže na všechny to přenést nemusí jít.\n\nKolik\nWHO doporučuje dospělým méně než 5 g soli denně, to je asi jedna zarovnaná lžička, a to včetně soli už schované v potravinách.\n\nJak ubrat\nSleduj sůl na etiketě, ochucuj bylinkami a citronem a ubírej postupně, chuť si zvykne.",
+  "note": "Solné náhražky s draslíkem nejsou pro lidi s nemocí ledvin nebo pro ty, kdo berou léky zadržující draslík.",
+  "quiz": [
+   [
+    "Kolik soli denně nejvýš doporučuje WHO?",
+    "Méně než 5 g",
+    "50 g",
+    "Aspoň 15 g"
+   ],
+   [
+    "Odkud je většina soli?",
+    "Z hotových potravin a pečiva",
+    "Z vody",
+    "Z ovoce"
+   ],
+   [
+    "Co obsahují solné náhražky místo části sodíku?",
+    "Draslík",
+    "Cukr",
+    "Kofein"
+   ],
+   [
+    "Kde proběhla většina studií o náhražkách?",
+    "V Číně a na Tchaj-wanu",
+    "V Antarktidě",
+    "Jen v Česku"
+   ],
+   [
+    "Co dělá vyšší příjem soli s tlakem?",
+    "Zvyšuje ho",
+    "Snižuje ho",
+    "Nic"
+   ]
+  ],
+  "sources": [
+   [
+    "Náhrady soli, 16 pokusů",
+    "https://pubmed.ncbi.nlm.nih.gov/38588546/"
+   ],
+   [
+    "Přehled 21 metaanalýz",
+    "https://pubmed.ncbi.nlm.nih.gov/41243115/"
+   ],
+   [
+    "Náhrady soli, 23 pokusů",
+    "https://pubmed.ncbi.nlm.nih.gov/36196475/"
+   ]
+  ]
+ },
+ {
+  "id": "nacasovani",
+  "title": "Kdy jíst, když chceš hubnout",
+  "level": 19,
+  "text": "Rozhoduje hlavně kolik sníš. Studie ale zkoumají, jestli záleží i na tom, kdy.\n\nVíc jídla dřív během dne\nKdyž lidé snědli větší část energie v první polovině dne, zhubli o něco víc. Rozdíl byl v průměru kolem 1,2 až 1,8 kg.\n\nMéně jídel a časové okno\nNižší počet jídel denně byl spojený s úbytkem asi o 1,85 kg. Časově omezené stravování (jíst jen v určitém okně) s úbytkem asi o 1,37 kg.\n\nNa co si dát pozor\nNení jasné, jestli to dělá samotné načasování, nebo to, že lidé při těchto režimech prostě sní méně. Rozdíly jsou malé a kvalita studií kolísá.\n\nCo si odnést\nNačasování může někomu pomoct, ale k hubnutí nutné není. Nejlepší režim je ten, který dokážeš dlouhodobě dodržet.",
+  "note": "Kdo má cukrovku, je těhotný nebo měl potíže s příjmem jídla, ať režim jídel neupravuje bez odborníka.",
+  "quiz": [
+   [
+    "Co při hubnutí rozhoduje nejvíc?",
+    "Kolik celkem sníš",
+    "Barva talíře",
+    "Den v týdnu"
+   ],
+   [
+    "Kdy bylo výhodnější sníst víc energie?",
+    "Dřív během dne",
+    "Pozdě v noci",
+    "Na čase vůbec nic nezkoumali"
+   ],
+   [
+    "Jak velké byly rozdíly?",
+    "Malé, kolem 1 až 2 kg",
+    "Desítky kilogramů",
+    "Žádné číslo se nezkoumalo"
+   ],
+   [
+    "Je časové okno pro hubnutí nutné?",
+    "Ne",
+    "Ano, vždy",
+    "Ano, po třicítce"
+   ],
+   [
+    "Proč závěry nejsou jisté?",
+    "Lidé mohli prostě sníst méně",
+    "Nikdo se nevážil",
+    "Studie neexistují"
+   ]
+  ],
+  "sources": [
+   [
+    "Dopolední příjem",
+    "https://pubmed.ncbi.nlm.nih.gov/36530130/"
+   ],
+   [
+    "Metaanalýza 29 pokusů",
+    "https://pubmed.ncbi.nlm.nih.gov/39485353/"
+   ],
+   [
+    "Přehled načasování",
+    "https://pubmed.ncbi.nlm.nih.gov/39789963/"
+   ]
+  ]
+ },
+ {
+  "id": "upf",
+  "title": "Ultrazpracované potraviny",
+  "level": 30,
+  "text": "Ultrazpracované potraviny jsou průmyslové výrobky, které mají dlouhý seznam složek a často hodně cukru, soli a nasycených tuků a málo vlákniny. Typicky limonády, sladkosti, chipsy nebo instantní jídla.\n\nObezita a srdce\nVětšina studií naznačuje častější obezitu. U nemocí srdce jsou výsledky méně jasné, ukazuje se ale vyšší riziko vysokého tlaku, cukrovky a poruch krevních tuků.\n\nRakovina a psychika\nPozorovací studie spojují vyšší příjem s vyšším rizikem rakoviny a s častějšími příznaky deprese a úzkosti.\n\nProč opatrně se závěry\nJde hlavně o pozorovací studie, které neprokazují příčinu. Navíc každá studie řadí potraviny do této skupiny trochu jinak.\n\nCo si odnést\nNemusíš je vyřadit úplně. Pomáhá, když základ jídelníčku tvoří obyčejné potraviny a tyhle výrobky jen doplňují.",
+  "note": "",
+  "quiz": [
+   [
+    "Co je typické pro ultrazpracované potraviny?",
+    "Často hodně cukru, soli a tuku a málo vlákniny",
+    "Vždy hodně vlákniny",
+    "Neobsahují energii"
+   ],
+   [
+    "Co ukazuje většina studií?",
+    "Častější obezitu",
+    "Lepší zrak",
+    "Žádnou souvislost s ničím"
+   ],
+   [
+    "Prokazují pozorovací studie příčinu?",
+    "Ne",
+    "Ano, vždy",
+    "Jen u limonád"
+   ],
+   [
+    "Proč se studie těžko porovnávají?",
+    "Řadí potraviny různě",
+    "Jsou v různých barvách",
+    "Žádné nejsou"
+   ],
+   [
+    "Co je rozumný přístup?",
+    "Stavět na obyčejných potravinách",
+    "Jíst jen chipsy",
+    "Přestat jíst"
+   ]
+  ],
+  "sources": [
+   [
+    "Rakovina",
+    "https://pubmed.ncbi.nlm.nih.gov/37087831/"
+   ],
+   [
+    "Obezita",
+    "https://pubmed.ncbi.nlm.nih.gov/33319568/"
+   ],
+   [
+    "Psychika, 17 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/35807749/"
+   ],
+   [
+    "Obezita a srdce",
+    "https://pubmed.ncbi.nlm.nih.gov/37299546/"
+   ]
+  ]
+ },
+ {
+  "id": "alkohol",
+  "title": "Alkohol, svaly a spánek",
+  "level": 11,
+  "text": "Alkohol má energii (7 kcal na gram) a ovlivňuje i regeneraci a spánek.\n\nSvaly\nAlkohol brzdí tvorbu svalových bílkovin, a to i po tréninku nebo po jídle s bílkovinami. Dlouhodobě to může přispívat k úbytku svalů a síly.\n\nUsínání\nPo alkoholu můžeš usnout rychleji, hlavně po vyšší dávce. To ale neznamená lepší spánek.\n\nREM spánek\nREM je fáze spojená se sny a pamětí. Alkohol ji oddaluje a zkracuje. V analýze 27 studií se to ukazovalo už asi od dvou standardních nápojů a s dávkou se to zhoršovalo.\n\nCo si odnést\nČím méně, tím lépe. „Na dobré spaní“ alkohol nefunguje.",
+  "note": "Alkohol nepatří do rukou dětem a dospívajícím, v těhotenství ani k řízení.",
+  "quiz": [
+   [
+    "Kolik energie má 1 g alkoholu?",
+    "7 kcal",
+    "0 kcal",
+    "100 kcal"
+   ],
+   [
+    "Co dělá alkohol s tvorbou svalových bílkovin?",
+    "Brzdí ji",
+    "Zdvojnásobí ji",
+    "Nic"
+   ],
+   [
+    "Která fáze spánku se zkracuje?",
+    "REM",
+    "Žádná",
+    "Bdění"
+   ],
+   [
+    "Od jaké dávky se to ukazovalo?",
+    "Asi od dvou nápojů",
+    "Až od dvaceti",
+    "Nikdy"
+   ],
+   [
+    "Znamená rychlejší usnutí lepší spánek?",
+    "Ne",
+    "Ano",
+    "Vždy jen po víně"
+   ]
+  ],
+  "sources": [
+   [
+    "Svaly, přehled",
+    "https://pubmed.ncbi.nlm.nih.gov/25759394/"
+   ],
+   [
+    "Bílkoviny ve svalech",
+    "https://pubmed.ncbi.nlm.nih.gov/30130465/"
+   ],
+   [
+    "Spánek, 27 studií",
+    "https://pubmed.ncbi.nlm.nih.gov/39631226/"
+   ],
+   [
+    "Alkohol a spánek",
+    "https://pubmed.ncbi.nlm.nih.gov/23347102/"
+   ]
+  ]
+ }
+]);
+// články z autorových zápisků o trávení
+articles.push(...[
+ {
+  "id": "traveni",
+  "title": "Cesta jídla tělem",
+  "level": 6,
+  "note": "Dlouhodobé potíže s trávením, krev ve stolici nebo nechtěné hubnutí patří k lékaři.",
+  "sources": [
+   [
+    "NIDDK: jak funguje trávení",
+    "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+   ]
+  ],
+  "text": "Trávení rozkládá jídlo na malé částice, které tělo umí vstřebat a využít.\n\nÚsta\nZuby jídlo rozmělní a jazyk ho promíchá se slinami. Sliny obsahují enzym amylázu, který začíná štěpit škroby už tady.\n\nHltan a jícen\nSousto polkneš a jícen ho posune do žaludku svalovými vlnami, kterým se říká peristaltika.\n\nŽaludek\nPromíchává jídlo se žaludeční šťávou na kašovitou tráveninu. Kyselina chlorovodíková a enzym pepsin štěpí hlavně bílkoviny. Vrstva hlenu chrání stěnu žaludku před jeho vlastní kyselinou.\n\nTenké střevo\nTady se dotráví nejvíc a vstřebá se většina živin. Má tři části: dvanáctník, lačník a kyčelník, a měří několik metrů. Povrch zvětšují drobné výběžky zvané klky. Do dvanáctníku přitékají šťávy ze slinivky a žluč.\n\nTlusté střevo\nVstřebává vodu a ze zbytků tvoří stolici. Žijí tu bakterie, které zpracovávají část toho, co jsme nestrávili, třeba vlákninu, a vyrábějí některé vitaminy, například vitamin K.\n\nCo si odnést\nDůkladné žvýkání a dost vlákniny a tekutin trávení pomáhají.",
+  "quiz": [
+   [
+    "Kde začíná štěpení škrobů?",
+    "V ústech",
+    "V tlustém střevě",
+    "V jícnu"
+   ],
+   [
+    "Co v žaludku štěpí hlavně bílkoviny?",
+    "Kyselina a pepsin",
+    "Sliny",
+    "Žluč"
+   ],
+   [
+    "Kde se vstřebá většina živin?",
+    "V tenkém střevě",
+    "V žaludku",
+    "V jícnu"
+   ],
+   [
+    "Co dělá hlavně tlusté střevo?",
+    "Vstřebává vodu",
+    "Drtí potravu",
+    "Vyrábí žluč"
+   ],
+   [
+    "Co je peristaltika?",
+    "Svalové pohyby, které posouvají potravu",
+    "Druh enzymu",
+    "Nemoc žaludku"
+   ]
+  ]
+ },
+ {
+  "id": "pomocnici",
+  "title": "Slinivka, játra a žlučník",
+  "level": 8,
+  "note": "",
+  "sources": [
+   [
+    "NIDDK: jak funguje trávení",
+    "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+   ]
+  ],
+  "text": "Těmito orgány jídlo neprochází, ale bez nich by se pořádně nestrávilo.\n\nSlinivka břišní\nPosílá do tenkého střeva šťávu s enzymy: amyláza štěpí sacharidy, lipáza tuky a trypsin bílkoviny. Šťáva zároveň neutralizuje kyselinu ze žaludku.\nVytváří také hormony, které řídí hladinu cukru v krvi. Vznikají v Langerhansových ostrůvcích. Inzulin hladinu cukru snižuje, glukagon ji zvyšuje.\n\nJátra\nZpracovávají živiny, které se vstřebaly ve střevě. Ukládají cukr do zásoby jako glykogen, vyrábějí cholesterol a bílkoviny krve, například albumin, a odbourávají škodlivé látky. Z dusíku z bílkovin tvoří močovinu. Když je sacharidů málo, vyrábějí z tuků ketolátky. Vytvářejí také žluč. Dlouhodobý nadbytek energie nebo alkohol může vést ke ztučnění jater.\n\nŽlučník\nMalý váček, který žluč skladuje a zahušťuje. Po jídle, hlavně tučném, ji vypustí do dvanáctníku.\n\nK čemu je žluč\nRozdělí tuk na drobné kapky, aby se na něj enzymy lépe dostaly. Říká se tomu emulgace. Když se žluč ve žlučníku sráží, mohou vzniknout žlučové kameny.",
+  "quiz": [
+   [
+    "Který enzym štěpí tuky?",
+    "Lipáza",
+    "Amyláza",
+    "Trypsin"
+   ],
+   [
+    "Co dělá inzulin?",
+    "Snižuje hladinu cukru v krvi",
+    "Zvyšuje hladinu cukru v krvi",
+    "Štěpí tuky ve střevě"
+   ],
+   [
+    "Kde vzniká žluč?",
+    "V játrech",
+    "Ve žlučníku",
+    "Ve slinivce"
+   ],
+   [
+    "Co dělá žlučník?",
+    "Skladuje a zahušťuje žluč",
+    "Vyrábí inzulin",
+    "Vstřebává vodu"
+   ],
+   [
+    "Co znamená emulgace tuků?",
+    "Rozdělení na drobné kapky",
+    "Přeměna na cukr",
+    "Uložení do svalů"
+   ]
+  ]
+ }
+]);
+articles.push(...[
+ {
+  "id": "obaly",
+  "title": "Data a tvrzení na obalu",
+  "level": 10,
+  "note": "",
+  "sources": [
+   [
+    "GOV.UK: data na potravinách",
+    "https://www.gov.uk/understanding-food-labelling/best-before-and-use-by-dates"
+   ],
+   [
+    "Your Europe: označování doplňků",
+    "https://europa.eu/youreurope/business/product-requirements/food-labelling/supplements/index_en.htm"
+   ]
+  ],
+  "text": "Na obalu najdeš dvě různá data a pletou se.\n\nSpotřebujte do\nTýká se bezpečnosti. Bývá na rychle se kazících potravinách, třeba na čerstvém masu nebo hotových salátech. Po tomhle datu jídlo nejez, i když vypadá a voní dobře.\n\nMinimální trvanlivost\nTýká se kvality. Bývá na těstovinách, konzervách nebo mražených potravinách. Po datu může být jídlo pořád v pořádku, jen třeba horší chutí. Zkontroluj obal, vzhled a vůni. Platí to jen, když bylo správně skladované a není poškozené.\n\nSložení\nSuroviny jsou seřazené sestupně podle množství. Co je první, toho je nejvíc.\n\nTvrzení\nNápisy jako „zdroj vlákniny“ nebo „vysoký obsah bílkovin“ mají v EU daná pravidla. Neříkají ale, že je celý výrobek výživově dobrý. Podívej se i na cukr, sůl a nasycené tuky.",
+  "quiz": [
+   [
+    "Co znamená „spotřebujte do“?",
+    "Po datu už jídlo nejíst",
+    "Po datu je jen méně křupavé",
+    "Datum, kdy bylo vyrobeno"
+   ],
+   [
+    "Čeho se týká minimální trvanlivost?",
+    "Hlavně kvality",
+    "Hlavně ceny",
+    "Data výroby"
+   ],
+   [
+    "Jak jsou řazené suroviny ve složení?",
+    "Sestupně podle množství",
+    "Podle abecedy",
+    "Od nejzdravější"
+   ],
+   [
+    "Na čem bývá „spotřebujte do“?",
+    "Na čerstvém masu",
+    "Na suchých těstovinách",
+    "Na konzervě fazolí"
+   ],
+   [
+    "Znamená „vysoký obsah bílkovin“, že je výrobek celkově zdravý?",
+    "Ne, sleduj i cukr, sůl a tuky",
+    "Ano, vždy",
+    "Ano, pokud je v obchodě v sekci fitness"
+   ]
+  ]
+ },
+ {
+  "id": "myty",
+  "title": "Mýty: detox a překyselení",
+  "level": 12,
+  "note": "",
+  "sources": [
+   [
+    "NCCIH: detoxy a očisty",
+    "https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know"
+   ]
+  ],
+  "text": "Některé výživové rady znějí vědecky, ale důkazy za nimi chybí.\n\nDetoxikační kúry\nNeexistují přesvědčivé studie, že detoxy z těla odstraňují toxiny. O to se průběžně starají hlavně játra a ledviny. Studie o detoxech jsou malé a málo kvalitní.\n\nRizika\nDrastické omezení jídla nepřinese trvalé výsledky a můžou v něm chybět živiny. Projímadla vedou k dehydrataci. Pít velké množství vody nebo čaje a dlouho nejíst může nebezpečně rozhodit minerály v krvi.\n\nPřekyselení organismu\nJídlo může změnit kyselost moči, ale pH krve si zdravé tělo drží ve velmi úzkém rozmezí. „Zásadotvorná“ strava ho nepřenastaví. Že v takových jídelníčcích bývá hodně zeleniny, je dobré i bez téhle teorie.\n\nJak poznat mýtus\nSlibuje rychlý výsledek, mluví o „toxinech“ a neřekne kterých, a obvykle k tomu něco prodává.",
+  "quiz": [
+   [
+    "Co říká výzkum o detoxech a toxinech?",
+    "Přesvědčivé důkazy chybí",
+    "Je to spolehlivě ověřené",
+    "Fungují jen s drahými šťávami"
+   ],
+   [
+    "Které orgány tělo průběžně čistí?",
+    "Játra a ledviny",
+    "Svaly a kosti",
+    "Zuby a jazyk"
+   ],
+   [
+    "Změní zásadotvorná strava pH krve?",
+    "Ne, tělo si ho drží samo",
+    "Ano, výrazně",
+    "Ano, ale jen ráno"
+   ],
+   [
+    "Co je rizikem projímadel při očistě?",
+    "Dehydratace",
+    "Nárůst svalů",
+    "Lepší vstřebávání"
+   ],
+   [
+    "Co je typický znak mýtu?",
+    "Slib rychlého výsledku a prodej produktu",
+    "Odkaz na velké studie",
+    "Přiznaná nejistota"
+   ]
+  ]
+ },
+ {
+  "id": "doplnky",
+  "title": "Doplňky stravy nejsou léky",
+  "level": 14,
+  "note": "Doplňky se můžou ovlivňovat s léky. Když nějaké bereš, zeptej se lékaře nebo lékárníka.",
+  "sources": [
+   [
+    "Your Europe: označování doplňků",
+    "https://europa.eu/youreurope/business/product-requirements/food-labelling/supplements/index_en.htm"
+   ]
+  ],
+  "text": "Doplněk stravy je podle pravidel EU potravina, i když vypadá jako prášek na léky.\n\nCo nesmí tvrdit\nObal ani reklama doplňku nesmí říkat, že nějaké nemoci předchází, léčí ji nebo vyléčí. Když to někdo slibuje, je to varovný signál.\n\nRozdíl oproti léku\nU léku se před uvedením na trh hodnotí kvalita, bezpečnost i účinnost. U doplňku se účinnost takhle neprokazuje.\n\nKdy dává smysl\nKdyž ti něco prokazatelně chybí nebo to z jídla těžko dostaneš. Typicky vitamin B12 u veganů, vitamin D v zimě nebo to, co doporučí lékař.\n\nNa co se dívat\nMnožství účinné látky v denní dávce, ne jen hezký název. U víc přípravků najednou pozor, ať stejnou látku nebereš dvakrát.",
+  "quiz": [
+   [
+    "Čím je doplněk stravy podle pravidel EU?",
+    "Potravinou",
+    "Lékem na předpis",
+    "Zdravotnickým přístrojem"
+   ],
+   [
+    "Smí obal doplňku slibovat léčbu nemoci?",
+    "Ne",
+    "Ano",
+    "Jen u bylin"
+   ],
+   [
+    "Kdo často potřebuje doplňovat B12?",
+    "Vegani",
+    "Každý, kdo jí maso",
+    "Nikdo"
+   ],
+   [
+    "Na co si dát pozor u více přípravků?",
+    "Na dvojí dávku stejné látky",
+    "Na barvu tablet",
+    "Na velikost krabičky"
+   ],
+   [
+    "Co udělat, když bereš léky a chceš doplněk?",
+    "Poradit se s lékařem nebo lékárníkem",
+    "Vzít dvojnásobek",
+    "Vysadit léky"
+   ]
+  ]
+ },
+ {
+  "id": "intolerance",
+  "title": "Alergie a intolerance",
+  "level": 16,
+  "note": "Dušnost nebo otok jazyka a hrdla po jídle je akutní stav, volej 155. Bezlepkovou dietu nezačínej před vyšetřením na celiakii, může zkreslit výsledek.",
+  "sources": [
+   [
+    "NIDDK: laktózová intolerance",
+    "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition"
+   ],
+   [
+    "NIDDK: celiakie",
+    "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease"
+   ]
+  ],
+  "text": "Potíže po jídle můžou mít různé příčiny a každá se řeší jinak.\n\nAlergie\nReaguje imunitní systém, a to i na malé množství. Projevem může být kopřivka, otok, zvracení nebo potíže s dýcháním.\n\nIntolerance\nTělo si s něčím neporadí, ale nejde o alergii. Nejznámější je laktózová: chybí dost enzymu laktázy, který štěpí mléčný cukr. Přijde nadýmání, bolest břicha nebo průjem.\n\nLaktóza v praxi\nHodně lidí s intolerancí snese kolem 12 g laktózy, zhruba sklenici mléka, bez potíží nebo jen s mírnými. Když mléčné vyřadíš úplně, hlídej si vápník z jiných zdrojů.\n\nCeliakie\nNení to alergie ani běžná intolerance. Je to autoimunitní onemocnění, při kterém lepek poškozuje tenké střevo. Lepek je v pšenici, ječmeni a žitu a dieta je celoživotní.",
+  "quiz": [
+   [
+    "Co reaguje při potravinové alergii?",
+    "Imunitní systém",
+    "Jen žaludeční kyselina",
+    "Svaly"
+   ],
+   [
+    "Co chybí při laktózové intoleranci?",
+    "Dost enzymu laktázy",
+    "Vitamin C",
+    "Inzulin"
+   ],
+   [
+    "Co je celiakie?",
+    "Autoimunitní onemocnění",
+    "Nedostatek laktázy",
+    "Krátká nevolnost po tuku"
+   ],
+   [
+    "Ve které skupině je všude lepek?",
+    "Pšenice, ječmen, žito",
+    "Rýže, kukuřice, pohanka",
+    "Brambory, maso, vejce"
+   ],
+   [
+    "Kdy nezačínat bezlepkovou dietu?",
+    "Před vyšetřením na celiakii",
+    "Po vyšetření",
+    "V létě"
+   ]
+  ]
+ },
+ {
+  "id": "vapnik",
+  "title": "Vápník a hořčík",
+  "level": 18,
+  "note": "",
+  "sources": [
+   [
+    "NIH: vápník",
+    "https://ods.od.nih.gov/factsheets/calcium-consumer/"
+   ],
+   [
+    "NIH: hořčík",
+    "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"
+   ]
+  ],
+  "text": "Dva minerály, o kterých se hodně mluví.\n\nVápník\nSkoro všechen je v kostech a zubech. Potřebují ho i svaly a nervy. Referenční hodnota na etiketách v EU je 800 mg denně.\nZdroje: mléko, jogurt, sýry, sardinky i s kostičkami, brokolice, kapusta, tofu a obohacené rostlinné nápoje.\nVitamin D pomáhá vápník vstřebat. Z doplňku se lépe vstřebává po menších dávkách, do 500 mg najednou.\n\nHořčík\nÚčastní se stovek reakcí v těle, mimo jiné pro práci svalů a nervů. Referenční hodnota je 375 mg denně.\nZdroje: ořechy, semínka, luštěniny, celozrnné obiloviny a listová zelenina.\n\nKřeče\nNemají vždy příčinu v hořčíku. Když se opakují, nech to zkontrolovat.",
+  "quiz": [
+   [
+    "Kde je v těle skoro všechen vápník?",
+    "V kostech a zubech",
+    "V krvi",
+    "V kůži"
+   ],
+   [
+    "Který vitamin pomáhá vstřebat vápník?",
+    "Vitamin D",
+    "Vitamin C",
+    "Vitamin B12"
+   ],
+   [
+    "Co je dobrý zdroj hořčíku?",
+    "Ořechy a luštěniny",
+    "Slazená limonáda",
+    "Bílý cukr"
+   ],
+   [
+    "Referenční hodnota vápníku na etiketě je",
+    "800 mg denně",
+    "80 mg denně",
+    "8 g denně"
+   ],
+   [
+    "Znamenají křeče vždy málo hořčíku?",
+    "Ne, příčin může být víc",
+    "Ano, vždy",
+    "Ano, pokud jsou v noci"
+   ]
+  ]
+ },
+ {
+  "id": "vitaminy",
+  "title": "Vitaminy v tucích a ve vodě",
+  "level": 20,
+  "note": "",
+  "sources": [
+   [
+    "NIH: vitamin C",
+    "https://ods.od.nih.gov/factsheets/vitaminc-consumer/?print=1"
+   ],
+   [
+    "NIH: vitamin B12",
+    "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+   ]
+  ],
+  "text": "Vitaminy se dělí podle toho, v čem se rozpouštějí.\n\nV tucích: A, D, E, K\nTělo si je umí ukládat. Nemusíš je mít každý den, ale z vysokých dávek v doplňcích se můžou nahromadit a škodit. Ke vstřebání pomáhá trocha tuku v jídle.\n\nVe vodě: C a skupina B\nVětšinu z nich si tělo do velké zásoby neukládá, takže je potřebuješ pravidelně. Výjimka je B12, ten vydrží v játrech i roky.\n\nVitamin C\nPomáhá imunitě, hojení a vstřebávání železa z rostlin. Najdeš ho v paprice, citrusech, jahodách nebo brokolici. Dlouhé vaření ho ničí.\n\nVitamin A\nDůležitý pro zrak. Je v játrech, vejcích a mléčných výrobcích. Oranžová a tmavě zelená zelenina obsahuje betakaroten, ze kterého si ho tělo vyrobí.",
+  "quiz": [
+   [
+    "Které vitaminy se rozpouštějí v tucích?",
+    "A, D, E, K",
+    "B a C",
+    "C, D, B12"
+   ],
+   [
+    "Který vitamin ve vodě vydrží v zásobě roky?",
+    "B12",
+    "C",
+    "B1"
+   ],
+   [
+    "S čím pomáhá vitamin C u rostlinné stravy?",
+    "Se vstřebáním železa",
+    "Se vstřebáním tuku",
+    "S tvorbou inzulinu"
+   ],
+   [
+    "Co ničí vitamin C?",
+    "Dlouhé vaření",
+    "Chlad",
+    "Krájení chleba"
+   ],
+   [
+    "Proč opatrně s vysokými dávkami A a D?",
+    "Můžou se v těle hromadit",
+    "Hned se vyloučí",
+    "Obsahují cukr"
+   ]
+  ]
+ },
+ {
+  "id": "tukykuchyne",
+  "title": "Tuky v kuchyni",
+  "level": 22,
+  "note": "",
+  "sources": [
+   [
+    "NHS: druhy tuků",
+    "https://www.nhs.uk/live-well/eat-well/food-types/different-fats-nutrition/"
+   ]
+  ],
+  "text": "Nezáleží jen na tom, kolik tuku jíš, ale i jaký.\n\nNasycené tuky\nMáslo, sádlo, tučné maso, ale i kokosový a palmový olej. Ve větším množství zvyšují LDL cholesterol.\n\nNenasycené tuky\nOlivový a řepkový olej, ořechy, avokádo a tučné ryby. Vyplatí se jimi nasycené tuky nahrazovat.\n\nTrans tuky\nVznikají hlavně při částečném ztužování olejů. Je dobré jich jíst co nejméně.\n\nLisovaný a rafinovaný olej\nPanenský olej je méně upravený a má výraznější chuť. Rafinovaný je neutrální a obvykle snese vyšší teplotu.\n\nPři vaření\nNenech olej kouřit. Přepálený tuk vyhoď a fritovací olej nepoužívej pořád dokola. Lžíce kteréhokoli oleje má kolem 100 kcal nebo víc, takže ji zapiš.",
+  "quiz": [
+   [
+    "Který olej patří mezi převážně nasycené tuky?",
+    "Kokosový",
+    "Řepkový",
+    "Olivový"
+   ],
+   [
+    "Čím je dobré nasycené tuky nahrazovat?",
+    "Nenasycenými",
+    "Trans tuky",
+    "Cukrem"
+   ],
+   [
+    "Kde hlavně vznikají trans tuky?",
+    "Při částečném ztužování olejů",
+    "Při lisování za studena",
+    "V syrové zelenině"
+   ],
+   [
+    "Co udělat s přepáleným olejem?",
+    "Vyhodit",
+    "Použít znovu",
+    "Nechat na salát"
+   ],
+   [
+    "Kolik energie má zhruba lžíce oleje?",
+    "Kolem 100 kcal nebo víc",
+    "Asi 10 kcal",
+    "Skoro nic"
+   ]
+  ]
+ },
+ {
+  "id": "paleni",
+  "title": "Pálení žáhy",
+  "level": 24,
+  "note": "Časté pálení, potíže s polykáním, zvracení krve, černá stolice nebo hubnutí bez důvodu patří k lékaři. Bolest na hrudi řeš hned, může jít o srdce.",
+  "sources": [
+   [
+    "NIDDK: reflux a strava",
+    "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition"
+   ]
+  ],
+  "text": "Pálení žáhy vzniká, když se žaludeční obsah vrací do jícnu.\n\nČasté spouštěče\nAlkohol, káva a kofein, čokoláda, tučná jídla, pikantní jídla, máta a kyselé potraviny jako citrusy nebo rajčata. Každému ale vadí něco jiného.\n\nCo může pomoct\nPoslední jídlo aspoň 3 hodiny před ulehnutím. U nadváhy pomáhá zhubnout. Omez to, co ti potíže prokazatelně dělá.\n\nJak najít svůj spouštěč\nPár týdnů si zapisuj, co jíš a kdy potíže přišly. Appka na jídlo se na to hodí. Nevyřazuj zbytečně půlku jídelníčku najednou.",
+  "quiz": [
+   [
+    "Co se děje při pálení žáhy?",
+    "Obsah žaludku se vrací do jícnu",
+    "Žluč odchází do krve",
+    "Střevo se zastaví"
+   ],
+   [
+    "Jak dlouho před ulehnutím dojíst?",
+    "Aspoň 3 hodiny",
+    "5 minut",
+    "Těsně před spaním"
+   ],
+   [
+    "Co patří mezi časté spouštěče?",
+    "Alkohol a tučná jídla",
+    "Vařená rýže",
+    "Čistá voda"
+   ],
+   [
+    "Vadí všem stejné potraviny?",
+    "Ne, liší se to",
+    "Ano",
+    "Jen u mužů"
+   ],
+   [
+    "Co pomáhá lidem s nadváhou?",
+    "Zhubnout",
+    "Jíst na noc",
+    "Víc kávy"
+   ]
+  ]
+ },
+ {
+  "id": "cukrovka",
+  "title": "Cukrovka 2. typu a prevence",
+  "level": 27,
+  "note": "Žízeň, časté močení, únava nebo hubnutí bez důvodu: nech si změřit cukr.",
+  "sources": [
+   [
+    "NIDDK: prevence cukrovky 2. typu",
+    "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes"
+   ]
+  ],
+  "text": "Cukr z jídla jde do krve a inzulin ho pomáhá dostat do buněk.\n\nCo je cukrovka\nHladina cukru v krvi je dlouhodobě vysoká. U 1. typu tělo inzulin skoro nevyrábí. U 2. typu na něj buňky reagují špatně a časem ho bývá i málo.\n\nRiziko 2. typu\nZvyšuje ho nadváha, hlavně v oblasti břicha, málo pohybu, věk a výskyt v rodině.\n\nCo pomáhá\nLidem s vysokým rizikem a nadváhou pomáhá cukrovku oddálit nebo jí předejít, když zhubnou 5 až 7 % váhy a hýbou se aspoň 150 minut týdně.\n\nMetabolický syndrom\nJe to souběh několika rizik: velký obvod pasu, vyšší tlak, cukr a triglyceridy a nízký HDL cholesterol. Zjistí ho lékař.",
+  "quiz": [
+   [
+    "Co dělá inzulin?",
+    "Pomáhá dostat cukr do buněk",
+    "Štěpí tuky",
+    "Tvoří kosti"
+   ],
+   [
+    "Jak se liší 1. typ?",
+    "Tělo inzulin skoro nevyrábí",
+    "Vzniká jen ze sladkého",
+    "Nevyžaduje léčbu"
+   ],
+   [
+    "Kolik pohybu týdně se uvádí v prevenci?",
+    "Aspoň 150 minut",
+    "15 minut",
+    "Aspoň 20 hodin"
+   ],
+   [
+    "Kolik zhubnutí pomohlo rizikovým lidem?",
+    "5 až 7 % váhy",
+    "0,5 % váhy",
+    "Nejméně 40 % váhy"
+   ],
+   [
+    "Co patří k metabolickému syndromu?",
+    "Velký obvod pasu a vyšší tlak",
+    "Nízký tlak",
+    "Vysoký HDL cholesterol"
+   ]
+  ]
+ },
+ {
+  "id": "vegan",
+  "title": "Vegetariánská a veganská strava",
+  "level": 28,
+  "note": "U dětí, v těhotenství a při kojení naplánuj takovou stravu s odborníkem.",
+  "sources": [
+   [
+    "NIH: vitamin B12",
+    "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+   ],
+   [
+    "NIH: vápník",
+    "https://ods.od.nih.gov/factsheets/calcium-consumer/"
+   ]
+  ],
+  "text": "Vegetariáni nejedí maso, často ale jedí vejce a mléčné výrobky. Vegani nejedí nic živočišného.\n\nDobře sestavená strava\nMůže pokrýt potřeby dospělého člověka, ale nevznikne sama tím, že vyškrtneš maso.\n\nNa co myslet\nVitamin B12: přirozeně je v živočišných potravinách, vegani ho potřebují z doplňku nebo obohacených potravin.\nŽelezo: luštěniny, semínka a celozrnné potraviny, spolu se zdrojem vitaminu C.\nVápník: tofu, listová zelenina, obohacené nápoje.\nOmega-3: lněné a chia semínko, vlašské ořechy, případně olej z řas.\nVitamin D, jód a zinek si taky pohlídej.\n\nBílkoviny\nStřídej luštěniny, sóju, obiloviny, ořechy a semínka. Nemusí být všechno v jednom jídle, stačí pestrost během dne.",
+  "quiz": [
+   [
+    "Který vitamin musí vegani doplňovat?",
+    "B12",
+    "C",
+    "K"
+   ],
+   [
+    "Co pomáhá vstřebat železo z rostlin?",
+    "Vitamin C",
+    "Káva",
+    "Černý čaj"
+   ],
+   [
+    "Co je rostlinný zdroj omega-3?",
+    "Lněné semínko",
+    "Bílá mouka",
+    "Okurka"
+   ],
+   [
+    "Musí se bílkoviny kombinovat v jednom jídle?",
+    "Ne, stačí pestrost během dne",
+    "Ano, vždy",
+    "Ano, jinak se nevstřebají"
+   ],
+   [
+    "Co nejedí vegani?",
+    "Nic živočišného",
+    "Jen červené maso",
+    "Jen ryby"
+   ]
+  ]
+ },
+ {
+  "id": "nutriscore",
+  "title": "Nutri-Score",
+  "level": 32,
+  "note": "",
+  "sources": [
+   [
+    "Santé publique France: Nutri-Score",
+    "https://www.santepubliquefrance.fr/en/Nutri-Score"
+   ]
+  ],
+  "text": "Nutri-Score je barevná škála od A (tmavě zelená) po E (tmavě oranžová) na přední straně obalu.\n\nJak se počítá\nVždy na 100 g nebo 100 ml. Zhoršuje ho energie, nasycené tuky, cukry, sůl a u nápojů i sladidla. Zlepšuje ho vláknina, bílkoviny, ovoce, zelenina a luštěniny.\n\nK čemu je dobrý\nRychle porovnáš podobné výrobky, třeba dva jogurty nebo dvoje müsli.\n\nNa co pozor\nNeřekne, jak velkou porci sníš, ani jestli je potravina pro tebe vhodná. A neznamená, že E nesmíš nikdy. Značka je dobrovolná, takže ji na všech výrobcích nenajdeš. Pravidla výpočtu se v posledních letech zpřísnila.",
+  "quiz": [
+   [
+    "Které písmeno je nejlepší?",
+    "A",
+    "E",
+    "C"
+   ],
+   [
+    "Na jaké množství se počítá?",
+    "Na 100 g nebo 100 ml",
+    "Na jednu porci",
+    "Na celé balení"
+   ],
+   [
+    "Co skóre zlepšuje?",
+    "Vláknina",
+    "Sůl",
+    "Cukr"
+   ],
+   [
+    "K čemu se hodí nejvíc?",
+    "Porovnat podobné výrobky",
+    "Spočítat denní kalorie",
+    "Zjistit alergeny"
+   ],
+   [
+    "Je Nutri-Score na všech výrobcích povinný?",
+    "Ne, je dobrovolný",
+    "Ano",
+    "Jen u zeleniny"
+   ]
+  ]
+ }
+]);
+articles.push(...[{"id": "proteiny", "title": "Proteinové prášky", "level": 25, "note": "", "sources": [["Meta-analýza: sója a hormony u mužů", "https://pubmed.ncbi.nlm.nih.gov/33383165/"]], "text": "Protein v prášku je hlavně pohodlný způsob, jak doplnit bílkoviny. Když jich máš dost z jídla, nepotřebuješ ho.\n\nSyrovátka\nVzniká z mléka při výrobě sýra. Koncentrát má víc laktózy a tuku, izolát je čistší a laktózy má málo. Při alergii na mléčnou bílkovinu se nehodí ani izolát.\n\nRostlinné proteiny\nSójový, hrachový, konopný a další. Hodí se pro vegany nebo když ti nesedí mléko.\n\nSója a testosteron\nČasto se říká, že sója mužům snižuje testosteron. Velká analýza klinických studií žádný vliv na testosteron ani estrogeny nenašla.\n\nGainer\nSměs sacharidů a bílkovin s hodně energií. Pomůže, když nezvládáš sníst dost. Při hubnutí většinou smysl nedává.\n\nNa co se dívat\nKolik gramů bílkovin je v jedné dávce, kolik cukru a jestli výrobce nechává testovat čistotu.", "quiz": [["Kdy protein v prášku nepotřebuješ?", "Když máš dost bílkovin z jídla", "Když cvičíš", "Když je ti přes 18"], ["Co má obvykle méně laktózy?", "Syrovátkový izolát", "Syrovátkový koncentrát", "Obě stejně"], ["Snižuje sója mužům testosteron?", "Analýza studií vliv nenašla", "Ano, výrazně", "Ano, ale jen v prášku"], ["Co je gainer?", "Směs sacharidů a bílkovin", "Čistý tuk", "Druh vitaminu"], ["Na co se dívat na obalu?", "Bílkoviny a cukr v dávce", "Barva krabice", "Velikost odměrky na obrázku"]]}, {"id": "klouby", "title": "Kolagen a výživa kloubů", "level": 29, "note": "Bolest nebo otok kloubu, který nepřechází, patří k lékaři. Bereš warfarin? Glukosamin a chondroitin nejdřív prober s lékařem.", "sources": [["NCCIH: glukosamin a chondroitin", "https://www.nccih.nih.gov/health/chondroitin"], ["Harvard Nutrition Source: kolagen", "https://nutritionsource.hsph.harvard.edu/collagen/"]], "text": "Na klouby se prodává hlavně kolagen, glukosamin a chondroitin. Důkazy jsou slabší než reklama.\n\nKolagen\nJe to bílkovina, která je ve šlachách, kůži, kostech a chrupavce. Z doplňku se v trávení rozloží na aminokyseliny a tělo je použije, kde potřebuje. Některé studie našly zlepšení kůže nebo kloubů, ale většinu platil průmysl nebo s ním byli autoři spojení.\n\nZ čeho si ho tělo tvoří\nZ bílkovin v jídle a potřebuje k tomu i vitamin C a zinek.\n\nGlukosamin a chondroitin\nU artrózy kolene vycházejí studie rozporně a odborná doporučení se neshodnou. U kyčle glukosamin v kvalitní studii nepomohl víc než placebo.\n\nBezpečnost\nVelké potíže se ve studiích neobjevily. Glukosamin může u někoho zvýšit krevní cukr a s warfarinem roste riziko krvácení.", "quiz": [["Co se stane s kolagenem z doplňku?", "Rozloží se na aminokyseliny", "Putuje celý rovnou do kloubu", "Promění se v sval"], ["Proč je u studií kolagenu potřeba opatrnost?", "Většinu financoval nebo ovlivnil průmysl", "Žádné studie neexistují", "Všechny byly na rybách"], ["Který vitamin tělo potřebuje k tvorbě kolagenu?", "Vitamin C", "Vitamin K", "Vitamin B12"], ["Jaké jsou důkazy u glukosaminu na artrózu kolene?", "Rozporné", "Jasně potvrzené", "Dokazují úplné vyléčení"], ["S jakým lékem je u glukosaminu riziko?", "Warfarin", "Nosní kapky", "Zubní pasta"]]}, {"id": "bylinyleky", "title": "Byliny a léky", "level": 31, "note": "Bereš jakékoliv léky nebo tě čeká operace? Řekni lékaři nebo lékárníkovi o všech doplňcích a bylinných čajích. Léky sám nevysazuj.", "sources": [["NCCIH: interakce bylin a léků", "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science"]], "text": "Přírodní neznamená neškodné. Některé byliny mění, jak léky působí.\n\nTřezalka\nPatří k nejrizikovějším. Může oslabit hormonální antikoncepci, warfarin, léky po transplantaci a další. S některými antidepresivy může vyvolat vážnou reakci.\n\nGinkgo\nS léky na ředění krve může zvýšit riziko krvácení.\n\nČesnek v doplňcích\nMůže zvýšit riziko krvácení a oslabit některé léky na HIV. Česnek v běžném jídle je něco jiného než koncentrát v kapsli.\n\nŽenšen\nMůže ovlivnit některé léky na tlak, na cholesterol a antidepresiva.\n\nCo s tím\nNež začneš doplněk brát, zkontroluj ho s lékárníkem. Je to zadarmo a trvá to chvíli.", "quiz": [["Která bylina může oslabit antikoncepci?", "Třezalka", "Heřmánek v salátu", "Petržel"], ["Co hrozí u ginkga s léky na ředění krve?", "Krvácení", "Ztráta chuti", "Nárůst svalů"], ["Znamená „přírodní“ automaticky bezpečné?", "Ne", "Ano", "Ano, pokud je to čaj"], ["Komu říct o doplňcích, když bereš léky?", "Lékaři nebo lékárníkovi", "Nikomu", "Jen trenérovi"], ["Mám lék vysadit, abych mohl brát bylinu?", "Ne, sám léky nevysazuj", "Ano, hned", "Ano, na víkend"]]}, {"id": "spalovace", "title": "Spalovače tuku a stimulanty", "level": 33, "note": "Bušení srdce, bolest na hrudi, mdloby nebo zmatenost po stimulantu: volej 155. Stimulanty nekombinuj a do 18 let se jim vyhni.", "sources": [["NIH ODS: doplňky na hubnutí", "https://ods.od.nih.gov/factsheets/WeightLoss/"]], "text": "„Spalovač“ zní jako zkratka. Účinek bývá malý a rizika někdy velká.\n\nEfedrin\nSilný stimulant. Je spojovaný s vysokým tlakem, mrtvicí a infarktem a ve sportu patří mezi zakázané látky.\n\nYohimbin\nMůže být nebezpečný. Bezpečná dávka není stanovená a skutečný obsah v doplňcích se od etikety často hodně liší. Neber ho.\n\nSynefrin z hořkého pomeranče\nBývá prodávaný jako neškodná náhrada efedrinu. Důkazy o hubnutí jsou slabé a u směsí s ním byly hlášené i vážné srdeční potíže.\n\nGarcinie, chitosan a CLA\nVe studiích vychází účinek malý nebo nejistý. U garcinie byly hlášené i potíže s játry.\n\nCo funguje spíš\nMírný energetický deficit, dost bílkovin, pohyb a spánek.", "quiz": [["Jaký bývá účinek spalovačů?", "Malý nebo nejistý", "Obrovský a ověřený", "Stejný jako měsíc cvičení"], ["Co víme o bezpečné dávce yohimbinu?", "Není stanovená", "Je neomezená", "Platí, čím víc, tím líp"], ["Je synefrin jistě neškodný?", "Ne, u směsí byly hlášené vážné potíže", "Ano, vždy", "Ano, když se bere před tréninkem"], ["Co dělat při bolesti na hrudi po stimulantu?", "Volat 155", "Dát si druhou dávku", "Jít si zaběhat"], ["Co funguje na hubnutí spíš?", "Mírný deficit, pohyb a spánek", "Víc stimulantů", "Vynechat vodu"]]}, {"id": "antidoping", "title": "Doping v doplňcích", "level": 34, "note": "Závodíš? Každý doplněk řeš předem s trenérem a lékařem. Za látku v těle odpovídá sportovec, i když o ní nevěděl.", "sources": [["Přehled: zakázané látky v doplňcích", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5691710/"], ["WADA", "https://www.wada-ama.org/"]], "text": "Doplněk může obsahovat i to, co na etiketě není.\n\nJak často se to stává\nStudie našly zakázané látky přibližně u 12 až 58 % zkoumaných doplňků. Čísla se liší podle toho, jaké výrobky se testovaly, takže to není údaj o celém trhu. Riziko ale skutečné je.\n\nCo se zakazuje\nNapříklad stimulanty, anabolické látky, diuretika a některé hormony. Zakázané jsou i některé metody, třeba krevní doping. Seznam vydává Světová antidopingová agentura WADA a pravidelně ho mění.\n\nJak riziko snížit\nBer jen to, co opravdu potřebuješ. Vybírej výrobky s nezávislým testováním šarží. Vyhni se zázračným směsím na sílu, svaly a hubnutí. Ani test nedává stoprocentní jistotu.", "quiz": [["Může být v doplňku látka, která není na etiketě?", "Ano", "Ne, to nejde", "Jen u vitaminu C"], ["Kdo vydává seznam zakázaných látek?", "WADA", "Výrobce doplňku", "Prodejna"], ["Kdo odpovídá za látku v těle sportovce?", "Sám sportovec", "Jen výrobce", "Nikdo"], ["Co riziko snižuje?", "Nezávisle testované šarže", "Co nejvíc směsí", "Nákup od neznámého prodejce"], ["Dává test šarže stoprocentní jistotu?", "Ne", "Ano", "Ano, když je v angličtině"]]}, {"id": "spanek", "title": "Melatonin a byliny na spaní", "level": 35, "note": "Děti, těhotné, lidé s epilepsií nebo na ředění krve mají melatonin řešit s lékařem. Kozlík nekombinuj s alkoholem ani s léky na spaní.", "sources": [["NCCIH: melatonin", "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"], ["NCCIH: kozlík", "https://www.nccih.nih.gov/health/valerian"]], "text": "Nejdřív zkus pravidelný čas spaní, tmu, méně obrazovek večer a žádný kofein odpoledne.\n\nMelatonin\nJe to hormon, který tělu říká, že je noc. Může pomoct při pásmové nemoci nebo posunutém spánkovém rytmu. U dlouhodobé nespavosti jsou důkazy slabší. Krátkodobě je pro většinu dospělých bezpečný, o dlouhém užívání víme málo. Víc neznamená líp a dávku prober s lékárníkem.\n\nKozlík lékařský\nVýsledky studií se rozcházejí. Není dost důkazů, že na spaní funguje. Může způsobit bolest hlavy nebo žaludku.\n\nKdy k lékaři\nKdyž špatně spíš několik týdnů a ovlivňuje to tvůj den.", "quiz": [["Co zkusit jako první?", "Pravidelný režim a tmu", "Dvojnásobek melatoninu", "Kávu před spaním"], ["Co je melatonin?", "Hormon spojený s nocí", "Vitamin", "Minerál"], ["Kdy může melatonin pomoct?", "Při pásmové nemoci", "Při zlomenině", "Při hladu"], ["Jaké jsou důkazy u kozlíku na spaní?", "Rozporné a nedostatečné", "Jednoznačné", "Lepší než u všech léků"], ["Co s kozlíkem nekombinovat?", "Alkohol a léky na spaní", "Vodu", "Chleba"]]}, {"id": "antioxidanty", "title": "Antioxidanty a karotenoidy", "level": 36, "note": "Kouříš nebo jsi kouřil? Doplňky s betakarotenem neber.", "sources": [["NCI: antioxidanty a rakovina", "https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/antioxidants-fact-sheet"]], "text": "Antioxidanty chrání buňky před poškozením. Z toho ale neplyne, že čím víc v tabletách, tím líp.\n\nKarotenoidy\nBarviva v rostlinách. Betakaroten je v mrkvi, lykopen v rajčatech, lutein a zeaxantin ve špenátu a jiné listové zelenině. Lutein a zeaxantin se ukládají v oku.\n\nCo ukázaly studie\nU kuřáků doplňky s betakarotenem riziko rakoviny plic zvýšily, místo aby ho snížily.\n\nProč jídlo a ne tablety\nV zelenině a ovoci je spousta látek dohromady a jedna vytažená z nich se nemusí chovat stejně. Proto dává největší smysl jíst pestře a barevně.", "quiz": [["Kde najdeš lykopen?", "V rajčatech", "V oleji z ryb", "V soli"], ["Který karotenoid se ukládá v oku?", "Lutein", "Lykopen ze sušenek", "Kreatin"], ["Co udělal betakaroten v doplňcích u kuřáků?", "Zvýšil riziko rakoviny plic", "Rakovině zabránil", "Nahradil odvykání"], ["Platí, že čím víc antioxidantů v tabletách, tím líp?", "Ne", "Ano", "Ano, od 50 let"], ["Co dává největší smysl?", "Pestrá zelenina a ovoce", "Jedna silná tableta", "Vynechat ovoce"]]}]);
+articles.push(...[{"id": "aminokyseliny", "title": "BCAA, glutamin, HMB a arginin", "level": 37, "note": "Bereš léky na tlak nebo máš nemocné ledviny či játra? Aminokyseliny v doplňcích nejdřív prober s lékařem.", "sources": [["NIH ODS: doplňky pro sport", "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer"]], "text": "Aminokyseliny jsou stavební kameny bílkovin. Když jich máš dost z jídla, samostatné doplňky toho většinou moc nepřidají.\n\nBCAA\nLeucin, izoleucin a valin. U vytrvalosti nejspíš nepomáhají. Se silovým tréninkem můžou trochu pomoct svalům, ale není jasné, jestli víc než dostatek kvalitních bílkovin.\n\nGlutamin\nVýzkumu je málo. Na sílu a bolest svalů vychází žádný nebo jen malý účinek.\n\nHMB\nVzniká v těle z leucinu. Není jasné, jestli zlepšuje výkon. Může pomoct zotavení po hodně náročné zátěži.\n\nArginin\nZ něj vzniká oxid dusnatý, který rozšiřuje cévy. Na sílu ani vytrvalost ale vychází účinek malý nebo žádný. Vyšší dávky můžou rozhodit žaludek a snížit tlak.", "quiz": [["Co dodají BCAA, když máš dost bílkovin?", "Není jasné, že něco navíc", "Dvojnásobné svaly", "Nahradí spánek"], ["Jaké jsou důkazy u glutaminu na sílu?", "Žádný nebo malý účinek", "Velký a ověřený", "Funguje jen večer"], ["Z čeho vzniká HMB?", "Z leucinu", "Z cukru", "Z vitaminu C"], ["Co vzniká z argininu?", "Oxid dusnatý", "Kreatin z mléka", "Laktóza"], ["Co můžou udělat vyšší dávky argininu?", "Rozhodit žaludek", "Zlepšit zrak", "Nahradit vodu"]]}, {"id": "adaptogeny", "title": "Adaptogeny: ašvaganda, ženšen a rozchodnice", "level": 38, "note": "Těhotné a kojící, lidé s nemocí štítné žlázy nebo autoimunitní nemocí a lidé před operací by ašvagandu brát neměli.", "sources": [["NCCIH: ašvaganda", "https://nccih.nih.gov/health/ashwagandha"], ["NCCIH: ženšen", "https://www.nccih.nih.gov/health/asian-ginseng"], ["NCCIH: rozchodnice", "https://nccih.nih.gov/health/rhodiola"]], "text": "Adaptogen je označení pro byliny, které mají pomáhat zvládat stres. Není to přesná lékařská kategorie a důkazy se liší bylinu od byliny.\n\nAšvaganda\nNěkteré přípravky můžou pomoct se spánkem a stresem. U úzkosti je to nejasné. Dlouhodobá bezpečnost se neví a vzácně bylo hlášené poškození jater.\n\nŽenšen\nStudie jsou většinou malé a krátké. Sportovní výkon podle většiny z nich nezlepšuje. Častý vedlejší účinek je nespavost a může snížit krevní cukr.\n\nRozchodnice růžová\nZatím není dost spolehlivých důkazů, že na něco pomáhá. Může způsobit závratě, bolest hlavy nebo nespavost.", "quiz": [["S čím může ašvaganda u někoho pomoct?", "Se spánkem a stresem", "Se zlomeninou", "S krátkozrakostí"], ["Zlepšuje ženšen sportovní výkon?", "Většina studií ne", "Ano, výrazně", "Jen v zimě"], ["Jaké jsou důkazy u rozchodnice?", "Nedostatečné", "Jednoznačné", "Lepší než u léků"], ["Co je častý vedlejší účinek ženšenu?", "Nespavost", "Růst vlasů", "Lepší zrak"], ["Kdo by ašvagandu brát neměl?", "Těhotné", "Každý, kdo pije vodu", "Lidé, co chodí pěšky"]]}, {"id": "houby", "title": "Léčivé houby", "level": 39, "note": "Léčíš se s vážnou nemocí? Houby v doplňcích nikdy nebereš místo léčby a vždy o nich řekni lékaři.", "sources": [["NCI: léčivé houby", "https://www.cancer.gov/about-cancer/treatment/cam/patient/mushrooms-pdq"]], "text": "Reishi, outkovka a další houby se prodávají jako podpora imunity.\n\nCo se zkoumalo\nLátka PSK z outkovky pestré se v Japonsku používá jako doplněk k léčbě některých nádorů. U reishi je studií na lidech málo a jsou malé.\n\nCo z toho neplyne\nPokusy v laboratoři nebo na zvířatech nedokazují, že to funguje u lidí. V USA žádná z těchto hub není schválená k léčbě nemoci.\n\nJídlo a doplněk\nHlíva nebo shiitake v jídle jsou normální potravina. Koncentrovaný extrakt je něco jiného a jednotlivé šarže se můžou lišit.", "quiz": [["Stačí pokus na zvířatech jako důkaz u lidí?", "Ne", "Ano", "Ano, u hub vždy"], ["Nahradí houbový doplněk léčbu nádoru?", "Ne", "Ano", "Jen reishi"], ["Kolik je studií reishi na lidech?", "Málo a malé", "Stovky velkých", "Přesně tisíc"], ["Kde se PSK používá jako doplněk léčby?", "V Japonsku", "Nikde na světě", "Jen v kosmetice"], ["Jaký je rozdíl mezi hlívou v jídle a extraktem?", "Extrakt je koncentrovaný", "Žádný", "Hlíva je lék"]]}, {"id": "superpotraviny", "title": "Brusinky a „superpotraviny“", "level": 40, "note": "Pálení při močení, teplota nebo bolest v boku patří k lékaři. Bereš warfarin? Brusinkové doplňky prober s lékařem.", "sources": [["NCCIH: brusinky", "https://www.nccih.nih.gov/health/cranberry"]], "text": "Acai, goji, aronie nebo acerola jsou zajímavé plody. Slovo „superpotravina“ je ale hlavně marketing, žádná potravina nezachrání špatný jídelníček.\n\nBrusinky\nU žen s opakovanými záněty močových cest můžou riziko dalšího zánětu snížit, studie se ale neshodují. Probíhající zánět neléčí.\n\nOstatní plody\nBorůvky, rybíz nebo zelí z české nabídky jsou dobrá volba taky a obvykle levnější.\n\nPrášky a extrakty\nNejsou totéž co celé ovoce. Často v nich chybí vláknina a u džusů bývá hodně cukru.", "quiz": [["Léčí brusinky probíhající zánět?", "Ne", "Ano, do hodiny", "Ano, místo antibiotik"], ["Co mohou brusinky u některých žen snížit?", "Riziko opakovaného zánětu", "Výšku", "Potřebu spánku"], ["Co je „superpotravina“?", "Hlavně marketingové slovo", "Přesný lékařský pojem", "Druh léku"], ["Co často chybí v extraktech proti celému ovoci?", "Vláknina", "Barva", "Obal"], ["Co dělat při teplotě a bolesti v boku?", "Jít k lékaři", "Vypít džus a čekat", "Dát si prášek z acai"]]}, {"id": "rasy", "title": "Chlorella, spirulina a zelené prášky", "level": 41, "note": "Vegani: B12 si nehlídej přes řasy. Použij obohacené potraviny nebo doplněk s B12.", "sources": [["NIH ODS: vitamin B12", "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"], ["Studie: B12 ve spirulině", "https://pubmed.ncbi.nlm.nih.gov/10552882/"]], "text": "Chlorella a spirulina se prodávají jako koncentrát živin. Obsahují bílkoviny a barviva, ale v běžné dávce jde jen o pár gramů.\n\nPozor na B12\nVe spirulině je z velké části forma, kterou tělo neumí využít. Na obalu to pak může vypadat lépe, než to je.\n\nDetox\nŽe zelený prášek „vyčistí tělo“, doložené není. O čištění se starají hlavně játra a ledviny.\n\nKvalita\nZáleží, v jaké vodě řasy rostly. Vybírej výrobky, u kterých výrobce uvádí testování.", "quiz": [["Je spirulina spolehlivý zdroj B12?", "Ne", "Ano", "Ano, nejlepší ze všech"], ["Kolik bílkovin dodá běžná dávka?", "Jen pár gramů", "Celou denní potřebu", "Víc než kilo masa"], ["Kdo tělo hlavně čistí?", "Játra a ledviny", "Zelený prášek", "Vlasy"], ["Na čem závisí kvalita řas?", "Na vodě, kde rostly", "Na barvě krabičky", "Na ceně poštovného"], ["Odkud mají vegani brát B12?", "Z obohacených potravin nebo doplňku", "Jen z chlorelly", "Z vody"]]}, {"id": "homeopatie", "title": "Homeopatie", "level": 42, "note": "Homeopatikem nikdy nenahrazuj léčbu od lékaře.", "sources": [["NCCIH: homeopatie", "https://nccih.nih.gov/health/homeopathy"]], "text": "Homeopatické přípravky se vyrábějí opakovaným ředěním. Často tak silným, že v nich původní látka prakticky není.\n\nDůkazy\nVelký australský vládní přehled z roku 2015 nenašel spolehlivé důkazy, že homeopatie funguje u jakékoliv nemoci.\n\nRizika\nNejvětší je, že někdo kvůli ní odloží účinnou léčbu. Některé přípravky označené jako homeopatické navíc nejsou silně zředěné a můžou mít vedlejší účinky.", "quiz": [["Jak se homeopatika vyrábějí?", "Opakovaným ředěním", "Lisováním masa", "Pečením"], ["Co našel australský přehled z roku 2015?", "Žádné spolehlivé důkazy účinku", "Účinek u všech nemocí", "Účinek jen u zlomenin"], ["Jaké je hlavní riziko?", "Odložení účinné léčby", "Nárůst svalů", "Příliš bílkovin"], ["Můžou mít některé přípravky vedlejší účinky?", "Ano", "Nikdy", "Jen modré"], ["Nahrazuje homeopatie lékaře?", "Ne", "Ano", "Ano, u dětí"]]}, {"id": "jatra", "title": "Doplňky, které můžou ublížit játrům", "level": 43, "note": "Zežloutlé oči nebo kůže, tmavá moč a velká únava po začátku doplňku: přestaň ho brát a jdi hned k lékaři.", "sources": [["LiverTox: kurkuma", "https://ncbi.nlm.nih.gov/books/NBK548561/"], ["NCCIH: ašvaganda", "https://nccih.nih.gov/health/ashwagandha"], ["NIH ODS: doplňky na hubnutí", "https://ods.od.nih.gov/factsheets/WeightLoss/"]], "text": "Přírodní doplněk může poškodit játra. Stává se to vzácně, ale někdy vážně.\n\nKurkumin\nKurkuma jako koření je běžná věc. Poškození jater se popisuje hlavně u koncentrovaných doplňků, často s pepřovým piperinem pro lepší vstřebání. Potíže typicky začínají po 1 až 4 měsících.\n\nDalší příklady\nVzácné případy byly hlášené u ašvagandy a u přípravků s garcinií, tam často v kombinaci s dalšími látkami.\n\nCo z toho plyne\nČím víc přípravků najednou, tím hůř se zjistí viník. Napiš si, co bereš, a ukaž to lékaři.", "quiz": [["Který varovný příznak ukazuje na játra?", "Zežloutlé oči", "Hlad před obědem", "Bolest lýtka po běhu"], ["Co je rizikovější u kurkumy?", "Koncentrovaný doplněk", "Špetka koření v jídle", "Žlutá barva hrnce"], ["Co dělá piperin?", "Zlepšuje vstřebání", "Ničí kurkumin", "Nahrazuje vodu"], ["Kdy potíže z kurkuminu typicky začínají?", "Po 1 až 4 měsících", "Vždy do minuty", "Až po 20 letech"], ["Co pomůže lékaři?", "Seznam všeho, co bereš", "Barva kapslí", "Účtenka z pekárny"]]}, {"id": "energetaky", "title": "Energetické nápoje", "level": 44, "note": "Energeťáky nemíchej s alkoholem. Bušení srdce nebo bolest na hrudi: volej 155.", "sources": [["EFSA: kofein", "https://www.efsa.europa.eu/en/topics/topic/caffeine"]], "text": "Energeťák je hlavně kofein a často hodně cukru.\n\nKolik kofeinu\nPodle evropského úřadu EFSA zdravému dospělému nevadí do 400 mg za den a do 200 mg najednou. Těhotné a kojící do 200 mg za den. U dětí a dospívajících se počítá 3 mg na kilo váhy za den. Při 60 kg je to 180 mg.\n\nPočítá se všechno\nKáva, čaj, cola, guarana, maté i spalovače se sčítají.\n\nSpánek\nUž 100 mg může u někoho zhoršit usínání.", "quiz": [["Kolik kofeinu denně EFSA nevidí jako problém u zdravého dospělého?", "Do 400 mg", "Do 2000 mg", "Neomezeně"], ["Jak se počítá u dospívajících?", "3 mg na kilo váhy", "10 mg na kilo", "Stejně jako voda"], ["Počítá se kofein z guarany?", "Ano", "Ne", "Jen v létě"], ["Co s energeťáky nemíchat?", "Alkohol", "Vodu", "Rohlík"], ["Co může udělat 100 mg kofeinu večer?", "Zhoršit usínání", "Zlepšit hluboký spánek", "Nahradit večeři"]]}, {"id": "vyber", "title": "Jak vybrat doplněk", "level": 45, "note": "Doplňky drž mimo dosah dětí. Želé vitaminy vypadají jako bonbony.", "sources": [["Your Europe: označování doplňků", "https://europa.eu/youreurope/business/product-requirements/food-labelling/supplements/index_en.htm"]], "text": "Nejdřív si ujasni, proč doplněk chceš. Když nevíš, co ti má dodat, nejspíš ho nepotřebuješ.\n\nForma\nTablety a kapsle mají přesnou dávku. Prášek se snadno přesype. Šumivé tablety mívají hodně sodíku. Želé vitaminy obsahují cukr a svádí k tomu vzít jich víc.\n\nEtiketa\nHledej množství účinné látky v denní dávce a doporučené dávkování. Nepřekračuj ho.\n\nReklama\nVelké sliby a hezká propagace nejsou známka kvality. Lepší je výrobce, který ukazuje výsledky nezávislého testování.", "quiz": [["Co si ujasnit jako první?", "Proč ho chci", "Jakou má barvu", "Kdo je v reklamě"], ["Co mívají šumivé tablety?", "Hodně sodíku", "Hodně bílkovin", "Žádné přísady"], ["Jaké je riziko želé vitaminů?", "Vezme se jich víc", "Jsou moc hořké", "Nedají se kousat"], ["Co hledat na etiketě?", "Množství látky v denní dávce", "Velikost písma názvu", "Počet vykřičníků"], ["Je hezká reklama známka kvality?", "Ne", "Ano", "Ano, když je drahá"]]}]);
+// doplnění starších článků
+Object.entries({"kofein": ["Skryté zdroje\nGuarana, maté a kolový ořech obsahují kofein taky. Do denního součtu je počítej. Dospívajícím EFSA počítá nejvýš 3 mg na kilo váhy za den.", [["EFSA: kofein", "https://www.efsa.europa.eu/en/topics/topic/caffeine"]]], "proteiny": ["Kasein a vaječný protein\nKasein je druhá hlavní bílkovina mléka a tráví se pomaleji než syrovátka. Vaječný protein je možnost bez mléka. Při alergii na vejce se nehodí.", []], "klouby": ["Želatina\nŽelatina je upravený kolagen. I ta se v trávení rozloží, takže kloub se z ní přímo neopraví.", []], "bylinyleky": ["Další na seznamu\nAšvaganda může ovlivnit léky na cukrovku, tlak, štítnou žlázu, epilepsii, na spaní a na potlačení imunity. U rozchodnice byla hlášená interakce s lékem na tlak losartanem. Ženšen může snížit krevní cukr. U brusinek a warfarinu se studie neshodují.", [["NCCIH: ašvaganda", "https://nccih.nih.gov/health/ashwagandha"], ["NCCIH: rozchodnice", "https://nccih.nih.gov/health/rhodiola"], ["NCCIH: ženšen", "https://www.nccih.nih.gov/health/asian-ginseng"], ["NCCIH: brusinky", "https://www.nccih.nih.gov/health/cranberry"]]], "sul": ["Sůl z doplňků\nŠumivé tablety mívají hodně sodíku. Když si hlídáš tlak, zkontroluj etiketu.", []], "probiotika": ["Na kmeni záleží\nÚčinek jednoho kmene bakterií neplatí automaticky pro jiný. Na obalu hledej celý název kmene a počet bakterií.", []], "omega3": ["S léky\nBereš léky na ředění krve? Doplňky s omega-3 nejdřív prober s lékařem.", []], "doplnky": ["Víc není líp\nÚčinky z předávkování hrozí hlavně, když bereš několik přípravků se stejnou látkou nebo překračuješ dávku na obalu.", []]}).forEach(([id,[t,src]])=>{const a=articles.find(x=>x.id===id);if(!a)return;a.text+="\n\n"+t;a.sources=(a.sources||[]).concat(src.filter(x=>!(a.sources||[]).some(y=>y[1]===x[1])));});
 // hodnoty MET pro odhad výdeje při sportu
 const sports = {'Fotbal':7,'Florbal':8,'Basketbal':6.5,'Běh':9.8,'Chůze':3.5,'Jízda na kole':7.5,'Plavání':6,'Posilování':5,'Tenis':7,'Tanec':5,'Jóga':2.5};
 const fruitVeg = new Set(('Banán,Jablko,Pomeranč,Mandarinka,Hruška,Jahody,Borůvky,Maliny,Ostružiny,Rybíz červený,Rybíz černý,Angrešt,Brusinky,Hroznové víno,Meloun vodní,Meloun cukrový,Broskev,Nektarinka,Meruňky,Švestky,Třešně,Višně,Kiwi,Ananas,Mango,Grapefruit,Granátové jablko,Fíky čerstvé,Papája,Avokádo,Rajče,Rajčata konzervovaná,Okurka,Mrkev,Paprika červená,Paprika zelená,Paprika žlutá,Salát hlávkový,Ledový salát,Římský salát,Rukola,Špenát,Cibule,Jarní cibulka,Pórek,Brokolice,Květák,Zelí bílé,Zelí červené,Kysané zelí,Kapusta,Růžičková kapusta,Kedlubna,Cuketa,Lilek,Ředkvičky,Celer,Řapíkatý celer,Petržel kořen,Dýně,Červená řepa,Chřest,Zelené fazolky,Hrášek').split(','));
 
+const drunk = d => d.water + d.foods.reduce((a,f) => a+(+f.ml||0), 0);
+const sportExtra = d => data.sportWater ? Math.min(1500, Math.round((d.sport||[]).reduce((a,x) => a+(+x.min||0),0)/60*500/50)*50) : 0;
+const goalFor = d => data.waterGoal + sportExtra(d);
 function tasks(d){
   return [
     ['Zapiš 3 různá jídla dne', new Set(d.foods.map(f=>f.part)).size, 3, 20],
-    ['Splň cíl pití', d.water, data.waterGoal, 20],
+    ['Splň cíl pití', drunk(d), goalFor(d), 20],
     ['Sněz ovoce nebo zeleninu', d.foods.some(f=>fruitVeg.has(f.name)) ? 1 : 0, 1, 15]
   ];
 }
 function dayXp(d){
-  return 10*Math.min(d.foods.length,5) + 5*Math.floor(Math.min(d.water,2000)/250)
+  return 10*Math.min(d.foods.length,5) + 5*Math.floor(Math.min(drunk(d),2000)/250)
     + (d.bonus||0) + tasks(d).reduce((a,t) => a + (t[1]>=t[2] ? t[3] : 0), 0);
 }
 // XP se počítají jen za dnešek, aby nešly nasbírat zpětným vyplňováním
@@ -166,17 +2003,24 @@ function change(fn){
   unlock();
   save();
 }
-const level = () => Math.floor(data.xp/100)+1;
+// do 10. úrovně stojí úroveň 100 XP, od 10. 200, od 20. 300 a tak dál
+function levelInfo(){
+  let lv = 1, xp = data.xp;
+  while(xp >= (Math.floor(lv/10)+1)*100){ xp -= (Math.floor(lv/10)+1)*100; lv++; }
+  return {lv, xp, step:(Math.floor(lv/10)+1)*100};
+}
+const level = () => levelInfo().lv, levelStep = () => levelInfo().step, levelXp = () => levelInfo().xp;
 function count(kind){
   const all = Object.values(data.days).flatMap(d => d.foods);
   return all.filter(f => kind==='bilkoviny' ? f.grams>0 && f.p/f.grams*100>=10 : kind==='vlaknina' ? f.grams>0 && f.v/f.grams*100>=5 : fruitVeg.has(f.name)).length;
 }
 // jednou odemčený článek zůstane odemčený
-function unlock(){
-  articles.forEach(a => {
+function unlockArticles(){
+  articles.filter(a => !a.basic).forEach(a => {
     if(!data.unlocked.includes(a.id) && (a.level ? level()>=a.level : count(a.count)>=a.need)) data.unlocked.push(a.id);
   });
 }
+function unlock(){ unlockArticles(); award(); award(); unlockArticles(); save(); }
 
 function ring(name,value,goal,unit){
   return `<div>${name}<div class="circle" style="--p:${goal ? Math.min(100,value/goal*100) : 0}%">
@@ -184,16 +2028,46 @@ function ring(name,value,goal,unit){
 }
 // křivkový graf za 7 dní; null = ten den nic zapsáno
 function lineChart(dates,vals,goal,clickable){
-  const max = Math.max(goal||50, ...vals.map(v => v||0))*1.15;
-  const x = i => 22+i*49, y = v => 150-v/max*130;
+  const n = vals.length, present = vals.filter(v => v!==null);
+  const max = Math.max(goal||50, ...present)*1.15;
+  return plot(dates, vals, goal, 0, max, clickable);
+}
+// společné kreslení; dates jsou dny (RRRR-MM-DD) nebo měsíce (RRRR-MM)
+function plot(dates,vals,goal,lo,hi,clickable){
+  const n = vals.length, many = n>8;
+  const x = i => n===1 ? 170 : 22+i*(294/(n-1)), y = v => 150-(v-lo)/(hi-lo)*130;
   let out = goal ? `<line x1="8" x2="332" y1="${y(goal)}" y2="${y(goal)}" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 5"/>` : '';
   const pts = vals.map((v,i) => v===null ? null : [x(i),y(v),v,i]).filter(Boolean);
-  if(pts.length>1) out += `<polyline fill="none" stroke="#1f4e79" stroke-width="3" stroke-linejoin="round" points="${pts.map(p => p[0]+','+p[1]).join(' ')}"/>`;
-  out += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#1f4e79"/><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" fill="#102a43">${p[2]}</text>`).join('');
+  if(pts.length>1) out += `<polyline fill="none" stroke="#1f4e79" stroke-width="${many?2:3}" stroke-linejoin="round" points="${pts.map(p => p[0]+','+p[1]).join(' ')}"/>`;
+  // u dlouhých období popisujeme jen nejvyšší, nejnižší a poslední hodnotu
+  const show = new Set();
+  if(many && pts.length){ const by = [...pts].sort((a,b) => a[2]-b[2]); [by[0],by[by.length-1],pts[pts.length-1]].forEach(p => show.add(p[3])); }
+  out += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${n>14?2.5:many?3.5:5}" fill="#1f4e79"/>${!many||show.has(p[3]) ? `<text x="${Math.max(14,Math.min(326,p[0]))}" y="${p[1]-8}" text-anchor="middle" fill="#102a43">${p[2]}</text>` : ''}`).join('');
+  const step = Math.max(1, Math.ceil(n/6));
   out += dates.map((k,i) => {const [a,m,d]=k.split('-').map(Number);
-    return `<text x="${x(i)}" y="172" text-anchor="middle">${d}.${m}.</text>` +
-      (clickable ? `<rect x="${x(i)-24}" y="0" width="48" height="180" fill="transparent" onclick="openDay('${k}')"/>` : '');}).join('');
+    const label = (n-1-i)%step===0 || n<=8 ? `<text x="${x(i)}" y="172" text-anchor="middle">${d ? d+'.'+m+'.' : m+'/'+String(a).slice(2)}</text>` : '';
+    return label + (clickable && n<=8 ? `<rect x="${x(i)-24}" y="0" width="48" height="180" fill="transparent" onclick="openDay('${k}')"/>` : '');}).join('');
   return `<svg class="line" viewBox="0 0 340 180">${out}</svg>`;
+}
+// období grafů: týden a měsíc po dnech, rok po měsících
+const ranges = {week:['Týden',7], month:['Měsíc',30], year:['Rok',365]};
+const range = {kcal:'week', weight:'week', xp:'week'};
+function setRange(chartName,r){ const y = scrollY, t = el('track') && el('track').scrollLeft; range[chartName] = r; page(view); if(el('track')) el('track').scrollLeft = t; scrollTo(0,y); }
+const rangeButtons = name => `<div class="ranges">${Object.entries(ranges).map(([k,v]) => `<button type="button" class="chip${range[name]===k?' on':''}" aria-pressed="${range[name]===k}" onclick="setRange('${name}','${k}')">${v[0]}</button>`).join('')}</div>`;
+// body grafu: get(den) vrací číslo nebo null; v ročním zobrazení průměr (nebo součet) za měsíc
+function series(name,get,sum){
+  if(range[name]!=='year'){
+    const dates = Array.from({length:ranges[range[name]][1]}, (_,i) => shift(today(), i+1-ranges[range[name]][1]));
+    return [dates, dates.map(get)];
+  }
+  const now = today().split('-').map(Number);
+  const months = Array.from({length:12}, (_,i) => { const m = now[0]*12+now[1]-1-11+i; return Math.floor(m/12)+'-'+String(m%12+1).padStart(2,'0'); });
+  return [months, months.map(m => {
+    const v = Object.keys(data.days).concat(Object.keys(data.weights)).filter((k,i,a) => k.startsWith(m) && k<=today() && a.indexOf(k)===i).map(get).filter(v => v!==null);
+    if(!v.length) return null;
+    const total = v.reduce((a,b) => a+b, 0);
+    return sum ? total : Math.round(total/v.length*(name==='weight'?10:1))/(name==='weight'?10:1);
+  })];
 }
 const week = () => [-6,-5,-4,-3,-2,-1,0].map(n => shift(today(),n));
 function sportWeek(){
@@ -203,14 +2077,14 @@ function sportWeek(){
     ? `<p>Aktivit: ${list.length} · minut: ${min} · spáleno: ${kcal} kcal</p>` : '<p class="small">Zatím žádný sport.</p>'}</div>`;
 }
 function xpChart(){
-  const dates = week();
-  const vals = dates.map(k => k===today() ? dayXp(day(k)) : day(k).gain||0);
-  return `<div class="card"><b>XP za posledních 7 dní</b>${lineChart(dates,vals,0,false)}</div>`;
+  const year = range.xp==='year';
+  const [dates,vals] = series('xp', k => k===today() ? dayXp(day(k)) : (data.days[k]||{}).gain||0, true);
+  return `<div class="card"><b>XP</b>${rangeButtons('xp')}${lineChart(dates,vals,0,false)}${year ? '<p class="small">Součet za každý měsíc.</p>' : ''}</div>`;
 }
 function rewardsPage(){
   unlock();
-  return `<h1>Odměny</h1>` + pathCard() + tasksCard() + `<h2>Články</h2>` + articles.map(a => {
-    const open = data.unlocked.includes(a.id);
+  const card = a => {
+    const open = a.basic || data.unlocked.includes(a.id);
     const how = a.level ? `Odemkne se na úrovni ${a.level} (teď ${level()})` : `${a.hint} (${Math.min(count(a.count),a.need)}/${a.need})`;
     if(!open) return `<div class="card locked"><div class="row"><b>${a.title}</b><span class="small">Zamčeno</span></div><p class="small">${how}</p></div>`;
     const shown = openArticle===a.id;
@@ -218,8 +2092,59 @@ function rewardsPage(){
       ${shown ? `<p style="white-space:pre-line">${a.text ? esc(a.text) : 'Text připravujeme.'}</p>
         ${a.note ? `<p class="small"><b>Upozornění:</b> ${a.note}</p>` : ''}
         ${a.text ? '<p class="small">Informační text, nenahrazuje radu lékaře nebo nutričního terapeuta.</p>' : ''}
+        ${a.sources ? `<p class="small">Zdroje (anglicky): ${a.sources.map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</p>` : ''}
         ${a.quiz ? quizBox(a) : ''}` : ''}</div>`;
-  }).join('') + xpChart();
+  };
+  const group = (title,cats) => `<h2>${title}</h2>` + cats.map(([name,ids]) => {
+    const list = ids.map(id => articles.find(a => a.id===id)).filter(Boolean);
+    const done = list.filter(a => data.quizzes.includes(a.id)).length;
+    return `<details class="cat" ${openCats.has(name)?'open':''} ontoggle="this.open?openCats.add('${name}'):openCats.delete('${name}')">
+      <summary>${name}<span class="small">kvízy ${done}/${list.length}</span></summary>${list.map(card).join('')}</details>`;
+  }).join('');
+  const groups = [group('Základy',basicCats), group('Pro pokročilé',advCats)];
+  if(data.know==='adv') groups.reverse();
+  return `<h1>Odměny</h1>` + pathCard() + tasksCard() + groups.join('') + xpChart();
+}
+const z = (...n) => n.map(i => 'zaklad'+i);
+const basicCats = [['Energie a živiny',z(1,2,3,6,7)],['Jídlo v praxi',z(4,5,8,9,10,14)],['Hubnutí, svaly a spánek',z(11,12,13)]];
+const advCats = [['Makroživiny a tuky',['sacharidy','tuky','bilkoviny','omega3']],['Sport a doplňky',['hydratace','kofein','nitraty','kreatin']],
+  ['Zdraví a jídelníček',['sul','probiotika','sladidla','alkohol','vlaknina','zelenina','zelezo','vitamind','vapnik','vitaminy','cukrovka']],['Trávení',['traveni','pomocnici','intolerance','paleni']],['Režim a výběr jídla',['nacasovani','snidane','upf','tukykuchyne','vegan']],['Obaly a mýty',['obaly','nutriscore','myty']],['Doplňky a byliny',['doplnky','proteiny','klouby','bylinyleky','spalovace','antidoping','spanek','antioxidanty','aminokyseliny','adaptogeny','houby','superpotraviny','rasy','homeopatie','jatra','energetaky','vyber']]];
+const openCats = new Set();
+
+// volba znalostí a krátký rozřazovací test (správná odpověď je vždy první)
+const placement = [
+  ['Co má nejvíc kalorií na gram?','Tuky','Bílkoviny','Sacharidy'],
+  ['Složka je na etiketě uvedená první. Co to znamená?','Je jí ve výrobku nejvíc','Je nejzdravější','Je jí tam nejméně'],
+  ['Co patří mezi mikroživiny?','Železo','Bílkovina','Tuk'],
+  ['Jak nejlépe porovnat dva výrobky?','Podle hodnot na 100 g','Podle hodnot na porci','Podle přední strany obalu'],
+  ['Kde najdeš vlákninu?','V luštěninách','V mase','V oleji']];
+const knowNames = {beg:'Začátečník', adv:'Pokročilý'};
+let test = null;
+function setKnow(k){ data.know = k; test = null; save(); page(view); }
+function startTest(){
+  test = {order:placement.map(() => [0,1,2].map(v => [Math.random(),v]).sort((a,b) => a[0]-b[0]).map(v => v[1])), picked:[], result:null};
+  page(view);
+}
+function testAnswer(i,n){ const y = scrollY; test.picked[i] = n; page(view); scrollTo(0,y); }
+function finishTest(){
+  if(test.picked.filter(v => v!==undefined).length<placement.length){ alert('Odpověz na všechny otázky.'); return; }
+  test.result = test.picked.filter(v => v===0).length;
+  data.know = test.result>=4 ? 'adv' : 'beg'; save(); page(view);
+}
+function testBox(){
+  if(!test) return '';
+  if(test.result!==null) return `<p><b>${test.result} z ${placement.length} správně.</b> Nastavil jsem: ${knowNames[data.know]}. Změnit to můžeš v Profilu.</p><button onclick="test=null;page(view)">Hotovo</button>`;
+  return placement.map((q,i) => `<div class="food"><b>${i+1}. ${q[0]}</b>${test.order[i].map(n =>
+    `<button class="result${test.picked[i]===n?' picked':''}" onclick="testAnswer(${i},${n})">${q[n+1]}</button>`).join('')}</div>`).join('')
+    + '<button onclick="finishTest()">Vyhodnotit</button>';
+}
+const knowButtons = () => Object.entries(knowNames).map(([k,n]) => `<button class="chip" onclick="setKnow('${k}')">${data.know===k?'✓ ':''}${n}</button>`).join('')
+  + '<button class="chip" onclick="startTest()">Nevím, otestuj mě</button>';
+// karta při prvním spuštění
+function welcome(){
+  if(data.know && !(test && test.result!==null)) return '';
+  return `<div class="card"><b>Jak se vyznáš ve výživě?</b><p class="small">Podle toho seřadíme články v Odměnách. Nic se tím nezamkne.</p>
+    ${test ? '' : knowButtons()}${testBox()}</div>`;
 }
 
 let openArticle = null, quiz = null;
@@ -235,6 +2160,7 @@ function answer(i,n){ quiz.picked[i] = n; redraw(); }
 function finishQuiz(){
   if(quiz.picked.filter(v => v!==undefined).length<5){ alert('Odpověz na všech 5 otázek.'); return; }
   quiz.result = quiz.picked.filter(v => v===0).length;
+  if(quiz.result===5 && !data.perfect.includes(quiz.id)){ data.perfect.push(quiz.id); save(); }
   if(quiz.result>=4 && !data.quizzes.includes(quiz.id)){
     // XP za kvíz jen jednou, vždy k dnešku
     const d = data.days[today()] || (data.days[today()] = {foods:[],water:0});
@@ -263,29 +2189,80 @@ function streak(){
   dates.forEach((k,i) => { run = i && shift(dates[i-1],1)===k ? run+1 : 1; best = Math.max(best,run); });
   return best;
 }
-function badgeCard(){
+function badgeLists(){
   const days = Object.values(data.days);
-  const drink = days.filter(d => d.water>=data.waterGoal).length;
+  const drink = days.filter(d => drunk(d)>=goalFor(d)).length;
   const sport = days.reduce((a,d) => a+(d.sport||[]).length, 0);
   const veg = count('zelenina'), q = data.quizzes.length, row = streak();
   const all = articles.filter(a => a.quiz).length;
   const list = [['Série 3 dny',row,3],['Série 7 dní',row,7],['Série 30 dní',row,30],['Pití 5 dní',drink,5],['Pití 20 dní',drink,20],
-    ['Sport 5×',sport,5],['Sport 20×',sport,20],['3 kvízy',q,3],['Všechny kvízy',q,all],['Ovoce a zelenina 10×',veg,10]];
+    ['Ovoce a zelenina 10×',veg,10]];
+  const foods = days.flatMap(x => x.foods), kinds = new Set(foods.map(f => plain(f.name))).size;
+  const basics = articles.filter(a => a.basic), adv = articles.filter(a => !a.basic);
+  const passed = g => g.filter(a => data.quizzes.includes(a.id)).length;
+  [5,10,20,30,40,50].forEach(n => list.push([`Úroveň ${n}`,level(),n]));
+  list.push(['Série 14 dní',row,14],['Zapsáno 50 potravin',foods.length,50],['Zapsáno 300 potravin',foods.length,300],['30 různých potravin',kinds,30],
+    ['První vlastní jídlo',data.meals.length,1],['Pití 50 dní',drink,50]);
+  const quizList = [['První kvíz',q,1],['3 kvízy',q,3],['5 kvízů',q,5],['10 kvízů',q,10],['15 kvízů',q,15],['20 kvízů',q,20],['30 kvízů',q,30],['Všechny kvízy',q,all],
+    ['Všechny základy',passed(basics),basics.length],['Všechny pokročilé',passed(adv),adv.length],
+    ['První bez chyby',data.perfect.length,1],['5× bez chyby',data.perfect.length,5],['10× bez chyby',data.perfect.length,10],['20× bez chyby',data.perfect.length,20]];
   if(data.trackW && data.goal && data.profile.age>=18){
     if(data.goal.type==='keep') [14,28,56].forEach(n => list.push([`Váha drží ${n/7} ${n/7<5?'týdny':'týdnů'}`,keptDays(),n]));
-    else [25,50,75,100].forEach(n => list.push([n===100?'Cílová váha':`Cíl váhy ${n} %`,goalPercent(),n]));
+    else {
+      [25,50,75,100].forEach(n => list.push([n===100?'Cílová váha':`Cíl váhy ${n} %`,goalPercent(),n]));
+    }
   }
-  // jednou získaný odznak zůstane
-  list.forEach(([n,v,need]) => { if(v>=need && !data.badges.includes(n)) data.badges.push(n); });
-  return `<div class="card marks"><b>Odznaky</b> <span class="small">${list.filter(b => data.badges.includes(b[0])).length} z ${list.length}</span>
-    <div class="badges">${list.map(([n,v,need]) => {
+  const acts = days.flatMap(d => d.sport||[]);
+  const mins = acts.reduce((a,x) => a+(x.min||0), 0), spent = acts.reduce((a,x) => a+(x.kcal||0), 0);
+  const types = new Set(acts.map(x => plain(x.name))).size, longest = Math.max(0, ...acts.map(x => x.min||0));
+  const active = Object.keys(data.days).filter(k => (data.days[k].sport||[]).length);
+  const inWeek = Math.max(0, ...active.map(k => active.filter(x => x>=k && x<=shift(k,6)).length));
+  const sportList = [['První sport',sport,1],['Sport 5×',sport,5],['Sport 10×',sport,10],['Sport 20×',sport,20],['Sport 50×',sport,50],['Sport 100×',sport,100],
+    ['3 dny sportu za týden',inWeek,3],['5 dní sportu za týden',inWeek,5],['3 různé sporty',types,3],['5 různých sportů',types,5],
+    ['90 minut v kuse',longest,90],['300 minut pohybu',mins,300],['1000 minut pohybu',mins,1000],['5000 minut pohybu',mins,5000],
+    ['Spáleno 5 000 kcal',spent,5000],['Spáleno 20 000 kcal',spent,20000]];
+  list.push(['Série 60 dní',row,60],['Série 100 dní',row,100],['Zapsáno 1000 potravin',foods.length,1000],['100 různých potravin',kinds,100],
+    ['5 vlastních jídel',data.meals.length,5],['Ovoce a zelenina 50×',veg,50],['Ovoce a zelenina 200×',veg,200],['Pití 100 dní',drink,100]);
+  list.push(...sportList);
+  list.push(...quizList);
+  return {list, quizList, sportList};
+}
+// XP za odznak podle toho, jak je těžký; odznaky za úroveň XP nedávají
+const badgeTiers = [
+  [100,['Série 100 dní','Sport 100×','Zapsáno 1000 potravin','30 kvízů','Všechny kvízy','Všechny pokročilé','20× bez chyby','5000 minut pohybu','Spáleno 20 000 kcal','Ovoce a zelenina 200×','Pití 100 dní']],
+  [50,['Série 30 dní','Série 60 dní','Sport 20×','Sport 50×','Zapsáno 300 potravin','100 různých potravin','15 kvízů','20 kvízů','Všechny základy','10× bez chyby','1000 minut pohybu','Ovoce a zelenina 50×','Pití 50 dní']],
+  [10,['První kvíz','3 kvízy','První bez chyby','První sport','Série 3 dny','První vlastní jídlo','Pití 5 dní']]];
+const badgeXp = name => name.startsWith('Úroveň ') ? 0 : (badgeTiers.find(t => t[1].includes(name)) || [25])[0];
+// udělí nové odznaky a XP za každý jen jednou (XP se přičtou k dnešku)
+function award(){
+  badgeLists().list.forEach(([n,v,need]) => {
+    if(v>=need && !data.badges.includes(n)) data.badges.push(n);
+    if(data.badges.includes(n) && !data.paid.includes(n)){
+      data.paid.push(n);
+      const xp = badgeXp(n);
+      if(!xp) return;
+      const d = data.days[today()] || (data.days[today()] = {foods:[],water:0});
+      d.bonus = (d.bonus||0)+xp; data.xp += xp; d.gain = dayXp(d);
+    }
+  });
+}
+function badgeCard(){
+  award();
+  const {list, quizList, sportList} = badgeLists();
+  const grid = items => `<div class="badges">${items.map(([n,v,need]) => {
       const got = data.badges.includes(n);
-      return `<div class="badge${got?' got':''}"><i>${need}</i><span>${n}</span><span class="small">${got?'Získáno':Math.min(v,need)+'/'+need}</span></div>`;
-    }).join('')}</div></div>`;
+      return `<div class="badge${got?' got':''}"><i>${need}</i><span>${n}</span><span class="small">${got?'Získáno':Math.min(v,need)+'/'+need}${badgeXp(n) ? ' · +'+badgeXp(n)+' XP' : ''}</span></div>`;
+    }).join('')}</div>`;
+  const quizNames = quizList.map(x => x[0]), sportNames = sportList.map(x => x[0]);
+  const isWeight = b => /^(Cíl váhy|Cílová váha|Váha drží)/.test(b[0]);
+  const weightList = list.filter(isWeight);
+  return `<div class="card marks"><b>Odznaky</b> <span class="small">${list.filter(b => data.badges.includes(b[0])).length} z ${list.length}</span>
+    <p><b>Váha a cíl</b></p>${weightList.length ? grid(weightList) : '<p class="small">Odznaky za váhu se ukážou, když v Profilu zapneš sledování váhy, uložíš cíl a vyplníš věk (od 18 let).</p>'}
+    <p><b>Kvízy</b></p>${grid(quizList)}<p><b>Sport</b></p>${grid(sportList)}<p><b>Zápisy a zdraví</b></p>${grid(list.filter(b => !quizNames.includes(b[0]) && !sportNames.includes(b[0]) && !isWeight(b)))}</div>`;
 }
 
 function pathCard(){
-  const lv = level(), last = Math.max(15, lv+3);
+  const lv = level(), last = Math.max(50, lv+3);
   let tiles = '';
   for(let i=1;i<=last;i++){
     const art = articles.find(a => a.level===i);
@@ -293,8 +2270,8 @@ function pathCard(){
       ${art ? '<div class="small">článek</div>' : ''}</div>`;
   }
   return `<div class="card path"><b>Úroveň ${lv}</b>
-    <div class="bar"><i style="width:${data.xp%100}%"></i></div>
-    <p class="small">${data.xp%100}/100 XP do další úrovně</p>
+    <div class="bar"><i style="width:${levelXp()/levelStep()*100}%"></i></div>
+    <p class="small">${levelXp()}/${levelStep()} XP do další úrovně</p>
     <div class="track" id="track">${tiles}</div></div>`;
 }
 function tasksCard(){
@@ -351,10 +2328,11 @@ function addWater(ml){
   page('log');
 }
 function waterCard(){
-  const w = day(current).water, goal = data.waterGoal;
+  const d = day(current), w = d.water, all = drunk(d), goal = goalFor(d), extra = sportExtra(d);
   return `<div class="card"><b>Pití</b>
-    <p>${w} / ${goal} ml · ${w>=goal ? 'cíl splněn' : 'zbývá '+(goal-w)+' ml'}</p>
-    <div class="bar"><i style="width:${Math.min(100,w/goal*100)}%"></i></div>
+    <p>${all} / ${goal} ml · ${all>=goal ? 'cíl splněn' : 'zbývá '+(goal-all)+' ml'}</p>
+    <div class="bar"><i style="width:${Math.min(100,all/goal*100)}%"></i></div>
+    <p class="small">${all>w ? `Z toho nápoje ze zápisu: ${all-w} ml. ` : ''}${extra ? `Cíl je dnes o ${extra} ml vyšší kvůli sportu. ` : ''}Neslazený čaj nebo kávu můžeš přičíst tlačítky, mléko a další nápoje zapiš k jídlu v ml.</p>
     <button onclick="addWater(250)">+250 ml</button><button onclick="addWater(500)">+500 ml</button>
     <input id="ml" inputmode="numeric" placeholder="Jiné množství v ml">
     <button onclick="water(1)">Přidat pití</button><button onclick="water(-1)" ${w?'':'disabled'}>Ubrat</button></div>`;
@@ -381,7 +2359,7 @@ async function importData(input){
 }
 function profileCards(){
   const p = data.profile;
-  const input = (id,label,val) => `<label>${label}</label><input id="${id}" inputmode="decimal" value="${val||''}">`;
+  const input = (id,label,val) => `<label>${label}</label><input id="${id}" inputmode="decimal" value="${val||''}" oninput="const t=el({weight:'gnow',goalw:'gtarget'}[this.id]); if(t) t.value=this.value">`;
   return `<div class="card"><h2>O mně</h2>
       <label>Přezdívka</label><input id="nick" maxlength="20" value="${esc(p.nick||'')}">
       ${input('weight','Váha (kg)',p.weight)}${input('goalw','Cílová váha (kg), nepovinné',p.goalw)}${input('height','Výška (cm)',p.height)}${input('age','Věk',p.age)}
@@ -389,10 +2367,14 @@ function profileCards(){
         <option value="m"${p.sex==='m'?' selected':''}>Muž</option><option value="f"${p.sex==='f'?' selected':''}>Žena</option></select>
       <label>Oblíbený sport</label><select id="fav">${Object.keys(sports).map(k => `<option${k===p.sport?' selected':''}>${k}</option>`).join('')}</select>
       ${input('wgoal','Denní cíl pití (ml)',data.waterGoal)}
+      <button type="button" class="chip" onclick="suggestWater()">Navrhnout podle váhy</button>
+      <label class="check"><input type="checkbox" ${data.sportWater?'checked':''} onchange="data.sportWater=this.checked;save()"> Ve dnech se sportem cíl zvýšit (asi 500 ml za hodinu)</label>
+      <p class="small">Jde o odhad. V horku pij víc, při nemoci srdce nebo ledvin se řiď lékařem.</p>
       <button onclick="saveProfile()">Uložit</button>
       <button onclick="calculate()">Spočítat příjem a makra</button>
       <p class="small">Výpočet je orientační odhad pro zdravé dospělé, bez cílové váhy na udržení váhy (vzorec Mifflin–St Jeor). Sport se přičítá zvlášť podle zápisu.</p></div>
     ${weightSettings()}
+    <div class="card"><h2>Znalosti o výživě</h2>${knowButtons()}${testBox()}</div>
     <div class="card"><h2>Záloha dat</h2>
       <p class="small">Stáhne soubor se zápisy, odznaky i profilem. Obnovení přepíše to, co v aplikaci teď je.</p>
       <button onclick="exportData()">Stáhnout zálohu</button>
@@ -404,6 +2386,13 @@ function profileCards(){
       <p class="small">Kamera a fotky slouží jen k přečtení kódu a tabulky hodnot přímo v zařízení. Pro čtení tabulky se při prvním použití stáhne program z cdn.jsdelivr.net, fotka se nikam neposílá. Všechno smažeš tlačítkem „Vymazat všechna data“.</p></div>
     <div class="card"><h2>Registrace</h2><p class="small">Připravujeme. Zatím se nic nikam neodesílá.</p>
       <input type="email" placeholder="E-mail" disabled><button disabled>Zaregistrovat</button></div>`;
+}
+function suggestWater(){
+  const w = num(el('weight').value);
+  if(!(w>=30 && w<=300)){ alert('Nejdřív vyplň váhu.'); return; }
+  const ml = Math.min(3000, Math.max(1500, Math.round(w*30/100)*100));
+  el('wgoal').value = ml;
+  alert('Navržený cíl: '+ml+' ml. Potvrď ho tlačítkem Uložit.');
 }
 function readProfile(){
   const goal = Math.round(num(el('wgoal').value));
@@ -436,18 +2425,18 @@ function calculate(){
   kcal = Math.round(kcal);
   const protein = Math.round(1.2*p.weight), fat = Math.round(kcal*0.3/9);
   data.targets = {kcal, p:protein, f:fat, c:Math.max(0, Math.round((kcal-protein*4-fat*9)/4)), v:30};
-  data.activity = 'Sedavý režim';
+  data.activity = 'Sedavý režim'; data.selfSport = true;
   save(); alert('Cíle nastaveny na '+plan+': '+kcal+' kcal. Můžeš je níže upravit.'); page('profile');
 }
 
 function chart(){
-  const dates = week(), goal = kcalTarget();
-  const vals = dates.map(k => day(k).foods.length ? Math.round(sum(k,'kcal')) : null);
-  const used = vals.filter(v => v!==null);
-  const now = vals[6], before = vals[5];
+  const goal = kcalTarget(), get = k => data.days[k] && data.days[k].foods.length ? Math.round(sum(k,'kcal')) : null;
+  const [dates,vals] = series('kcal', get);
+  const used = Object.keys(data.days).filter(k => k<=today() && k>=shift(today(), 1-ranges[range.kcal][1])).map(get).filter(v => v!==null);
+  const now = get(today()), before = get(shift(today(),-1));
   const diff = now!==null && before!==null ? `<p>Dnes ${now>before?'▲ o '+(now-before)+' kcal víc':now<before?'▼ o '+(before-now)+' kcal méně':'stejně'}${now!==before?' než včera':' jako včera'}.</p>` : '';
-  return `<div class="card"><b>Posledních 7 dní (kcal)</b>${lineChart(dates,vals,goal,true)}${diff}
-    <p class="small">Čárkovaná čára je tvůj cíl ${goal} kcal.${used.length ? ' Průměr ze zapsaných dní: '+Math.round(used.reduce((a,b)=>a+b,0)/used.length)+' kcal.' : ''}</p></div>`;
+  return `<div class="card"><b>Kalorie (kcal)</b>${rangeButtons('kcal')}${lineChart(dates,vals,goal,true)}${diff}
+    <p class="small">Čárkovaná čára je tvůj cíl ${goal} kcal.${used.length ? ' Průměr ze zapsaných dní: '+Math.round(used.reduce((a,b)=>a+b,0)/used.length)+' kcal.' : ''}${range.kcal==='year' ? ' Každý bod je průměr za měsíc.' : ''}</p></div>`;
 }
 const parts = ['Snídaně','Dopolední svačina','Oběd','Odpolední svačina','Večeře'];
 const activityFactors = {"Sedavý režim":1,"Mírná aktivita":1.1,"Aktivní":1.25,"Velmi aktivní":1.4};
@@ -748,7 +2737,7 @@ const round = n => Math.round(n*10)/10;
 const num = s => Number(String(s).replace(',','.'));
 
 function blank(){
-  return {meals:[],weights:{},trackW:false,goal:null,badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
+  return {paid:[],selfSport:null,perfect:[],sportWater:false,know:null,meals:[],weights:{},trackW:false,goal:null,badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
 }
 function load(){
   let d;
@@ -781,7 +2770,11 @@ function save(){
 function day(date){ return data.days[date] || {foods:[],water:0}; }
 function editDay(){ return data.days[current] || (data.days[current] = {foods:[],water:0}); }
 function sum(date,field){ return round(day(date).foods.reduce((a,f) => a + (+f[field]||0), 0)); }
-function kcalTarget(){ return Math.round(data.targets.kcal * (activityFactors[data.activity]||1)); }
+// buď je sport zahrnutý v režimu aktivity, nebo si ho člověk zapisuje sám a přičítá se (nikdy obojí)
+const selfSport = () => data.selfSport===null ? data.activity==='Sedavý režim' : data.selfSport;
+const sportBonus = date => selfSport() ? burned(date) : 0;
+function kcalTarget(){ return Math.round(data.targets.kcal * (selfSport() ? 1 : activityFactors[data.activity]||1)); }
+function toggleSelfSport(on){ data.selfSport = on; save(); page('profile'); }
 
 function page(x){
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes("'"+x+"'")));
@@ -795,6 +2788,7 @@ function page(x){
     const d = day(current);
     a.innerHTML =
       `<h1>${current===today() ? 'Dnešní zápis' : 'Zápis'}</h1>
+      ${welcome()}
       <div class="card date">
         <div class="row">
           <button onclick="go(-1)" aria-label="Předchozí den">&#9664;</button>
@@ -805,9 +2799,9 @@ function page(x){
           <button onclick="pick(today())" ${current===today()?'disabled':''}>Dnes</button></div>
       </div>
       <div class="card sum">
-        ${ring('Kalorie', Math.round(sum(current,'kcal')), kcalTarget()+burned(current), 'kcal')}
-        ${ring('Pití', d.water, data.waterGoal, 'ml')}
-      </div>${burned(current) ? `<p class="small">Cíl kalorií zahrnuje +${burned(current)} kcal za sport.</p>` : ''}`+
+        ${ring('Kalorie', Math.round(sum(current,'kcal')), kcalTarget()+sportBonus(current), 'kcal')}
+        ${ring('Pití', drunk(d), goalFor(d), 'ml')}
+      </div>${burned(current) ? `<p class="small">${selfSport() ? `Cíl kalorií zahrnuje +${burned(current)} kcal za sport.` : 'Sport se k cíli nepřičítá, počítá s ním už tvůj režim aktivity (změníš v Profilu).'}</p>` : ''}`+
       parts.map((part,i) => {
         const list = d.foods.map((f,idx) => [f,idx]).filter(([f]) => f.part===part);
         return `<div class="card" id="meal-${i}">
@@ -815,8 +2809,8 @@ function page(x){
             <button onclick="toggleForm(${i})">${openForm===i ? 'Zavřít' : '+ Přidat potravinu'}</button></div>
           ${openForm===i ? form(i) : ''}
           ${list.length ? list.map(([f,idx]) =>
-            `<div class="food row"><span>${esc(f.name)}${f.grams ? ' · '+f.grams+' g' : ''} · ${Math.round(f.kcal)} kcal</span>
-              <button onclick="del(${idx})">Smazat</button></div>`).join('')
+            editIdx===idx ? editForm(f) : `<div class="food row"><span>${esc(f.name)}${f.grams ? ' · '+f.grams+(f.ml?' ml':' g') : ''} · ${Math.round(f.kcal)} kcal</span>
+              <span><button onclick="startEdit(${idx})">Upravit</button><button onclick="del(${idx})">Smazat</button></span></div>`).join('')
             : '<p class="small">Nic zatím není zapsáno.</p>'}
           ${!list.length && yesterday(i).length ? `<button onclick="copyYesterday(${i})">Zkopírovat ze včerejška (${Math.round(yesterday(i).reduce((a,f)=>a+(+f.kcal||0),0))} kcal)</button>` : ''}
           ${list.length>1 ? `<button onclick="saveMeal(${i})">Uložit jako moje jídlo</button>` : ''}
@@ -841,7 +2835,7 @@ function page(x){
       ${weightCard()}${chart()}${sportWeek()}
       <div class="card"><b>Historie</b>
         ${dates.length ? dates.slice(0,30).map(k =>
-          `<div class="food row"><span>${nice(k)}<br><span class="small">${Math.round(sum(k,'kcal'))} kcal · pití ${data.days[k].water} ml</span></span>
+          `<div class="food row"><span>${nice(k)}<br><span class="small">${Math.round(sum(k,'kcal'))} kcal · pití ${drunk(data.days[k])} ml</span></span>
             <button onclick="openDay('${k}')">Otevřít</button></div>`).join('')
           : '<p class="small">Zatím žádné záznamy.</p>'}
       </div>${badgeCard()}`;
@@ -850,9 +2844,11 @@ function page(x){
   else {
     a.innerHTML = `<h1>${data.profile.nick ? esc(data.profile.nick) : 'Profil'}</h1>${profileCards()}
       <div class="card"><label for="act">Fyzická aktivita:</label>
-        <select id="act" onchange="changeActivity(this.value)">
+        <select id="act" onchange="changeActivity(this.value)" ${selfSport()?'disabled':''}>
           ${Object.keys(activityFactors).map(k => `<option${k===data.activity?' selected':''}>${k}</option>`).join('')}
-        </select></div>
+        </select>
+        <label class="check"><input type="checkbox" ${selfSport()?'checked':''} onchange="toggleSelfSport(this.checked)"> Sport si zapisuju sám</label>
+        <p class="small">${selfSport() ? 'Cíl se počítá bez sportu a každý zapsaný sport se přičte. Výběr aktivity se teď nepoužívá.' : 'Sport je už zahrnutý ve vybraném režimu, zapsaný sport se k cíli nepřičítá.'}</p></div>
       <div class="card"><h2>Upravit cíle</h2>
         ${fields.map(k => `<label>${labels[k]}:</label><input type="number" min="0" id="t-${k}" value="${t[k]}">`).join('')}
         <button onclick="saveTargets()">Uložit cíle</button></div>
@@ -861,9 +2857,36 @@ function page(x){
   }
 }
 
+// nejčastěji a naposledy zapsané potraviny (za poslední 2 měsíce)
+function favorites(){
+  const map = new Map(), from = shift(today(),-60);
+  Object.keys(data.days).filter(k => k>=from).sort().forEach(k => data.days[k].foods.forEach(f => {
+    if(!(f.grams>0)) return;
+    const key = plain(f.name), o = map.get(key) || {n:0};
+    map.set(key, {n:o.n+1, last:k, f});
+  }));
+  const all = [...map.values()];
+  const recent = all.slice().sort((a,b) => b.last.localeCompare(a.last)).slice(0,3);
+  const often = all.filter(x => x.n>1 && !recent.includes(x)).sort((a,b) => b.n-a.n).slice(0,5);
+  return recent.concat(often).map(x => x.f);
+}
+function favList(){
+  const list = favorites();
+  return list.length ? `<p class="small">Naposledy a často:</p><div class="favs">${list.map((f,i) => `<button type="button" class="chip" onclick="useFavorite(${i})">${esc(f.name)}</button>`).join('')}</div>` : '';
+}
+function useFavorite(i){
+  const f = favorites()[i], own = (data.own||[]).find(o => plain(o.name)===plain(f.name));
+  el('name').value = f.name;
+  fields.forEach(k => el(k).value = own ? own[k] : round((f[k]||0)*100/f.grams));
+  const box = el('drink'); box.checked = !!f.ml; box.dataset.manual = 1;
+  el('grams').value = f.grams;
+  portions(); preview();
+  el('preview').scrollIntoView({block:'center'});
+}
 function form(i){
   return `<div class="form">
     ${myMeals(i)}
+    ${favList()}
     <label>Hledat potravinu nebo čárový kód</label>
     <input id="q" placeholder="název, nebo čísla čárového kódu" autocomplete="off" oninput="local()" onkeydown="if(event.key==='Enter')search()">
     <button onclick="search()">Najít podle čárového kódu</button>
@@ -874,7 +2897,8 @@ function form(i){
     <button id="stop" onclick="stopScan()" hidden>Zastavit kameru</button>
     <div id="results"></div>
     <label>Název</label><input id="name" autocomplete="off" oninput="portions()">
-    <label>Snědené množství (g)</label><input id="grams" inputmode="decimal" oninput="preview()">
+    <label class="check"><input type="checkbox" id="drink" onchange="this.dataset.manual=1;portions()"> Je to nápoj (v ml, počítá se do pití)</label>
+    <label id="glabel">Snědené množství (g)</label><input id="grams" inputmode="decimal" oninput="preview()">
     <div id="portions"></div>
     <p class="small">Hodnoty na 100 g (vyplní se výběrem, jdou i přepsat):</p>
     ${fields.map(k => `<label>${labels[k]}</label><input id="${k}" inputmode="decimal" oninput="preview()">`).join('')}
@@ -914,6 +2938,8 @@ async function scan(){
   }
 }
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// nápoje, které se rovnou počítají do pití (alkohol ne)
+const drinkNames = new Set(['Mléko polotučné','Mléko plnotučné','Mléko nízkotučné 1 %','Kozí mléko','Podmáslí','Kefír','Kakao','Sójový nápoj','Cola','Pomerančový džus','Jablečný džus','Káva bez cukru','Čaj bez cukru'].map(plain));
 // orientační váha jednoho kusu / porce v gramech
 const units = {};
 [['ks',{Banán:120,Jablko:150,Pomeranč:150,Mandarinka:70,Hruška:160,Broskev:150,Nektarinka:140,Meruňky:40,Švestky:30,Kiwi:75,Rajče:120,Okurka:350,Mrkev:80,Cibule:100,
@@ -924,15 +2950,20 @@ const units = {};
  ['lžíce',{'Olivový olej':13,'Řepkový olej':13,'Slunečnicový olej':13,'Med':21,'Džem':20,'Arašídové máslo':16,'Ovesné vločky':10,Nutella:18}],
  ['lžička',{Cukr:5,'Máslo':5}],
  ['sklenice',{'Mléko polotučné':250,'Mléko plnotučné':250,'Mléko nízkotučné 1 %':250,Cola:250,'Pomerančový džus':250,'Jablečný džus':250,'Sójový nápoj':250,Kefír:250}],
+ ['hrnek',{'Čaj bez cukru':250,'Káva bez cukru':200,Kakao:250}],['sklenice',{'Kozí mléko':250,'Podmáslí':250}],
  ['kelímek',{'Jogurt bílý':150,'Jogurt bílý nízkotučný':150,'Řecký jogurt bílý':140,'Skyr bílý':140,'Cottage sýr':150}],
  ['půllitr',{'Pivo světlé':500}],['sklenka',{'Víno bílé':150,'Víno červené':150}],['panák',{Vodka:40}],['odměrka',{'Proteinový prášek':30}]
 ].forEach(([label,list]) => Object.entries(list).forEach(([name,g]) => units[plain(name)] = [label,g]));
 function portions(){
   const key = plain(el('name').value.trim()), u = units[key];
   const last = (data.own||[]).find(f => plain(f.name)===key);
+  const box = el('drink');
+  if(!box.dataset.manual) box.checked = drinkNames.has(key) || !!(last && last.drink);
+  const unit = box.checked ? 'ml' : 'g';
+  el('glabel').textContent = box.checked ? 'Vypité množství (ml)' : 'Snědené množství (g)';
   let out = u ? [0.5,1,2,3].map(n => `<button type="button" class="chip" onclick="setGrams(${round(u[1]*n)})">${n===0.5?'½':n} ${u[0]}</button>`).join('')
-    + `<p class="small">1 ${u[0]} = asi ${u[1]} g</p>` : '';
-  if(last && last.g) out += `<button type="button" class="chip" onclick="setGrams(${+last.g})">Naposledy ${+last.g} g</button>`;
+    + `<p class="small">1 ${u[0]} = asi ${u[1]} ${unit}</p>` : '';
+  if(last && last.g) out += `<button type="button" class="chip" onclick="setGrams(${+last.g})">Naposledy ${+last.g} ${unit}</button>`;
   el('portions').innerHTML = out;
 }
 function setGrams(g){ el('grams').value = g; preview(); }
@@ -968,19 +2999,32 @@ const goalNames = {lose:'Hubnout', keep:'Držet váhu', gain:'Přibrat'};
 const weighDates = () => Object.keys(data.weights).sort();
 const lastWeight = () => { const d = weighDates(); return d.length ? data.weights[d[d.length-1]] : 0; };
 const bmi = (w,h) => w/(h/100)**2;
-function toggleWeight(on){ data.trackW = on; save(); page('profile'); }
+// překreslí Profil a nechá v něm rozepsané hodnoty
+function keepForm(fn){
+  const ids = ['nick','weight','goalw','height','age','sex','fav','wgoal'];
+  const vals = ids.map(i => el(i) ? el(i).value : null), y = scrollY;
+  fn(); page('profile');
+  ids.forEach((i,k) => { if(el(i) && vals[k]!==null) el(i).value = vals[k]; }); scrollTo(0,y);
+}
+function toggleWeight(on){ keepForm(() => { data.trackW = on; save(); }); }
+function goalMsg(text){ el('goalmsg').textContent = text; }
 function setGoal(){
+  const type = el('goaltype').value;
+  el('weight').value = el('gnow').value; el('goalw').value = el('gtarget').value;
   if(!readProfile()) return;
-  const p = data.profile, type = el('goaltype').value;
-  if(!type){ data.goal = null; save(); alert('Cíl zrušen.'); page('profile'); return; }
-  if(!(p.age>=18 && p.height && p.weight)){ save(); alert('Cíl váhy je jen pro dospělé (18+). Vyplň váhu, výšku a věk.'); return; }
+  const p = data.profile;
+  if(!type){ data.goal = null; save(); goalMsg('Cíl zrušen.'); return; }
+  const miss = [!p.weight && 'teď vážím', !p.height && 'výšku (v části O mně)', !p.age && 'věk (v části O mně)',
+    type!=='keep' && !p.goalw && 'chci vážit'].filter(Boolean);
+  if(miss.length){ save(); goalMsg('Neuloženo. Ještě vyplň: '+miss.join(', ')+'.'); return; }
+  if(!(p.age>=18)){ save(); goalMsg('Neuloženo. Cíl váhy je jen pro dospělé (18+).'); return; }
   const target = type==='keep' ? (p.goalw||p.weight) : p.goalw;
-  if(type==='lose' && !(target && target<=p.weight-1)){ save(); alert('Pro hubnutí vyplň cílovou váhu aspoň o 1 kg nižší, než máš teď.'); return; }
-  if(type==='gain' && !(target>=p.weight+1)){ save(); alert('Pro přibírání vyplň cílovou váhu aspoň o 1 kg vyšší, než máš teď.'); return; }
-  if(type!=='gain' && bmi(target,p.height)<18.5){ save(); alert('Tahle cílová váha je pod zdravým rozmezím pro tvou výšku. Poraď se s lékařem nebo nutričním terapeutem.'); return; }
+  if(type==='lose' && !(target<=p.weight-1)){ save(); goalMsg('Neuloženo. Pro hubnutí musí být „chci vážit“ aspoň o 1 kg méně, než vážíš teď.'); return; }
+  if(type==='gain' && !(target>=p.weight+1)){ save(); goalMsg('Neuloženo. Pro přibírání musí být „chci vážit“ aspoň o 1 kg více, než vážíš teď.'); return; }
+  if(type!=='gain' && bmi(target,p.height)<18.5){ save(); goalMsg('Neuloženo. Tahle cílová váha je pod zdravým rozmezím pro tvou výšku. Poraď se s lékařem nebo nutričním terapeutem.'); return; }
   data.goal = {type, start:p.weight, target};
   if(!data.weights[today()]) data.weights[today()] = p.weight;
-  save(); alert('Cíl uložen.'); page('profile');
+  save(); goalMsg('Cíl uložen. Kalorie podle něj přepočítáš tlačítkem „Spočítat příjem a makra“.');
 }
 function addWeight(){
   const w = round(num(el('neww').value));
@@ -1009,15 +3053,13 @@ function keptDays(){
   return Math.min(span, n*10); // pár zápisů daleko od sebe nestačí
 }
 function weightChart(){
-  const d = weighDates().slice(-8), vals = d.map(k => data.weights[k]), g = data.goal;
-  const all = g ? vals.concat(g.target) : vals;
-  const lo = Math.min(...all)-1, hi = Math.max(...all)+1;
-  const x = i => d.length===1 ? 170 : 25+i*(290/(d.length-1)), y = v => 145-(v-lo)/(hi-lo)*120;
-  let out = g ? `<line x1="8" x2="332" y1="${y(g.target)}" y2="${y(g.target)}" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 5"/>` : '';
-  if(d.length>1) out += `<polyline fill="none" stroke="#1f4e79" stroke-width="3" stroke-linejoin="round" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
-  out += vals.map((v,i) => { const [a,m,dd] = d[i].split('-').map(Number);
-    return `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#1f4e79"/><text x="${x(i)}" y="${y(v)-10}" text-anchor="middle" fill="#102a43">${v}</text><text x="${x(i)}" y="172" text-anchor="middle">${dd}.${m}.</text>`; }).join('');
-  return `<svg class="line" viewBox="0 0 340 180">${out}</svg>`;
+  const [dates,vals] = series('weight', k => data.weights[k] || null), g = data.goal;
+  // týden a měsíc: jen dny se zápisem, aby v grafu nebyly mezery
+  const keep = vals.map((v,i) => i).filter(i => range.weight==='year' || vals[i]!==null);
+  const d = keep.map(i => dates[i]), w = keep.map(i => vals[i]), present = w.filter(v => v!==null);
+  if(!present.length) return '<p class="small">V tomhle období není žádný zápis váhy.</p>';
+  const all = g ? present.concat(g.target) : present;
+  return plot(d, w, g ? g.target : 0, Math.min(...all)-1, Math.max(...all)+1, false) + (range.weight==='year' ? '<p class="small">Každý bod je průměr za měsíc.</p>' : '');
 }
 function weightCard(){
   if(!data.trackW) return '';
@@ -1028,7 +3070,7 @@ function weightCard(){
   const span = old ? (Date.parse(d[d.length-1])-Date.parse(old))/864e5 : 0;
   if(span>=14 && (data.weights[old]-w)/(span/7) > 1) info += '<p class="small">Váha klesá rychleji než asi 1 kg týdně. Zpomal a poraď se s lékařem nebo nutričním terapeutem.</p>';
   if(w && h && data.profile.age>=18 && bmi(w,h)<18.5) info += '<p class="small">Váha je pod zdravým rozmezím pro tvou výšku. Poraď se s lékařem.</p>';
-  return `<div class="card"><b>Váha</b>${d.length ? weightChart() : '<p class="small">Zatím žádný zápis váhy.</p>'}${info}
+  return `<div class="card"><b>Váha</b>${d.length ? rangeButtons('weight')+weightChart() : '<p class="small">Zatím žádný zápis váhy.</p>'}${info}
     <label>Dnešní váha (kg)</label><input id="neww" inputmode="decimal">
     <button onclick="addWeight()">Zapsat váhu</button>${d.length ? '<button onclick="delWeight()">Smazat poslední</button>' : ''}</div>`;
 }
@@ -1038,8 +3080,11 @@ function weightSettings(){
     <label class="check"><input type="checkbox" ${data.trackW?'checked':''} onchange="toggleWeight(this.checked)"> Chci sledovat váhu</label>
     ${data.trackW ? `<label>Můj cíl</label><select id="goaltype"><option value="">Bez cíle</option>
       ${Object.entries(goalNames).map(([k,n]) => `<option value="${k}"${g&&g.type===k?' selected':''}>${n}</option>`).join('')}</select>
+      <label for="gnow">Teď vážím (kg)</label><input id="gnow" inputmode="decimal" value="${data.profile.weight||''}" oninput="el('weight').value=this.value">
+      <label for="gtarget">Chci vážit (kg)</label><input id="gtarget" inputmode="decimal" value="${data.profile.goalw||''}" oninput="el('goalw').value=this.value">
       <button onclick="setGoal()">Uložit cíl</button>
-      <p class="small">Bere váhu a cílovou váhu z části „O mně“. Váhu pak zapisuješ v záložce Pokrok. Cíle jsou jen pro dospělé.</p>`
+      <p class="small" id="goalmsg" role="status"></p>
+      <p class="small">Potřebuje ještě výšku a věk z části „O mně“. Váhu pak zapisuješ v záložce Pokrok. Cíle jsou jen pro dospělé.</p>`
     : '<p class="small">Po zapnutí se v Pokroku objeví zápis váhy a graf.</p>'}</div>`;
 }
 
@@ -1190,7 +3235,7 @@ function addFood(i){
   const name = el('name').value.trim();
   const grams = num(el('grams').value);
   if(!name || !(grams > 0) || el('kcal').value.trim() === ''){
-    alert('Vyplň název, gramy a kalorie na 100 g.'); return;
+    alert('Vyplň název, množství a kalorie na 100 g (ml).'); return;
   }
   const values = {}, per100 = {name, g:grams};
   for(const k of fields){
@@ -1199,20 +3244,49 @@ function addFood(i){
     values[k] = round(v*grams/100);
     per100[k] = v;
   }
+  const drink = el('drink').checked;
+  per100.drink = drink;
   data.own = [per100].concat((data.own||[]).filter(f => plain(f.name) !== plain(name)));
-  change(d => d.foods.push(Object.assign({part:parts[i],name,grams}, values)));
+  change(d => d.foods.push(Object.assign({part:parts[i],name,grams}, drink ? {ml:grams} : {}, values)));
   openForm = null;
   page('log');
   // zůstat u jídla, kam se právě zapsalo
   el('meal-'+i).scrollIntoView({block:'start'});
 }
-function toggleForm(i){ openForm = openForm===i ? null : i; page('log'); }
+function toggleForm(i){ editIdx = null; openForm = openForm===i ? null : i; page('log'); }
+let editIdx = null;
+function startEdit(i){ editIdx = i; openForm = null; redrawLog(); }
+function cancelEdit(){ editIdx = null; redrawLog(); }
+function redrawLog(){ const y = scrollY; page('log'); scrollTo(0,y); }
+function editForm(f){
+  return `<div class="food"><b>${esc(f.name)}</b>
+    ${f.grams ? `<label>Množství (${f.ml?'ml':'g'})</label><input id="egrams" inputmode="decimal" value="${f.grams}">` : ''}
+    <label>Jídlo</label><select id="epart">${parts.map(p => `<option${p===f.part?' selected':''}>${p}</option>`).join('')}</select>
+    <button onclick="saveEdit()">Uložit</button><button onclick="cancelEdit()">Zrušit</button></div>`;
+}
+function saveEdit(){
+  const f = day(current).foods[editIdx];
+  const grams = f.grams ? num(el('egrams').value) : 0;
+  if(f.grams && !(grams>0 && grams<=5000)){ alert('Zadej množství od 1 do 5000.'); return; }
+  const part = el('epart').value, i = editIdx;
+  change(d => {
+    const x = d.foods[i];
+    x.part = part;
+    if(x.grams && grams!==x.grams){
+      // hodnoty se přepočítají v poměru k novému množství
+      fields.forEach(k => x[k] = round((+x[k]||0)*grams/x.grams));
+      x.grams = grams; if(x.ml) x.ml = grams;
+    }
+  });
+  editIdx = null; redrawLog();
+}
 function del(i){
+  editIdx = null;
   change(d => d.foods.splice(i,1));
   page('log');
 }
 function go(n){ pick(shift(current,n)); }
-function pick(date){ if(!date) return; current = date; openForm = null; page('log'); }
+function pick(date){ if(!date) return; current = date; openForm = null; editIdx = null; page('log'); }
 function openDay(date){ view = 'log'; pick(date); }
 function changeActivity(v){ data.activity = v; save(); page('profile'); }
 function saveTargets(){
