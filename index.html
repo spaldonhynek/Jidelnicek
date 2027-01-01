@@ -2099,7 +2099,7 @@ function rewardsPage(){
     const list = ids.map(id => articles.find(a => a.id===id)).filter(Boolean);
     const done = list.filter(a => data.quizzes.includes(a.id)).length;
     return `<details class="cat" ${openCats.has(name)?'open':''} ontoggle="this.open?openCats.add('${name}'):openCats.delete('${name}')">
-      <summary>${name}<span class="small">kvízy ${done}/${list.length}</span></summary>${list.map(card).join('')}</details>`;
+      <summary>${name}<span class="small">kvízy ${done}/${list.length}</span></summary>${list.map(card).join('')}${examBox(name)}</details>`;
   }).join('');
   const groups = [group('Základy',basicCats), group('Pro pokročilé',advCats)];
   if(data.know==='adv') groups.reverse();
@@ -2182,6 +2182,41 @@ function quizBox(a){
       : `<p><b>${r} z 5 správně.</b> ${r>=4 ? 'Kvíz splněn, 10 XP se počítá jen jednou.' : 'Na 10 XP potřebuješ aspoň 4.'}</p><button onclick="startQuiz('${a.id}')">Zkusit znovu</button>`);
 }
 
+// velké testy do kategorií: 15 náhodných otázek z kvízů, na splnění 12 správně
+const allCats = () => basicCats.concat(advCats);
+const catArticles = ids => ids.map(id => articles.find(a => a.id===id)).filter(a => a && a.quiz);
+const shuffle = list => list.map(v => [Math.random(),v]).sort((a,b) => a[0]-b[0]).map(v => v[1]);
+let exam = null;
+function startExam(c){
+  const qs = shuffle(catArticles(allCats()[c][1]).flatMap(a => a.quiz)).slice(0,15);
+  exam = {c, qs, order:qs.map(() => shuffle([0,1,2])), picked:[], result:null};
+  redraw();
+}
+function examAnswer(i,n){ exam.picked[i] = n; redraw(); }
+function closeExam(){ exam = null; redraw(); }
+function finishExam(){
+  if(exam.picked.filter(v => v!==undefined).length<exam.qs.length){ alert('Odpověz na všechny otázky.'); return; }
+  exam.result = exam.picked.filter(v => v===0).length;
+  const name = allCats()[exam.c][0];
+  if(exam.result>=12 && !data.tests.includes(name)){ data.tests.push(name); unlock(); save(); }
+  redraw();
+}
+function examBox(name){
+  const c = allCats().findIndex(x => x[0]===name), list = catArticles(allCats()[c][1]);
+  const done = list.filter(a => data.quizzes.includes(a.id)).length, passed = data.tests.includes(name);
+  const head = `<div class="card"><b>Velký test: ${name}</b>`;
+  if(!passed && done<list.length) return head + `<p class="small">Odemkne se po splnění všech kvízů v této kategorii (${done}/${list.length}).</p></div>`;
+  if(!exam || exam.c!==c) return head + `<p class="small">15 otázek, na splnění 12 správně.${passed?' Splněno.':''}</p><button onclick="startExam(${c})">${passed?'Test znovu':'Spustit test (+50 XP)'}</button></div>`;
+  const r = exam.result;
+  return head + exam.qs.map((q,i) => `<div class="food"><b>${i+1}. ${q[0]}</b>${exam.order[i].map(n => {
+      const mine = exam.picked[i]===n;
+      const mark = r===null ? '' : n===0 ? ' (správně)' : mine ? ' (tvoje odpověď)' : '';
+      return `<button class="result${mine?' picked':''}" ${r===null?`onclick="examAnswer(${i},${n})"`:'disabled'}>${q[n+1]}${mark}</button>`;
+    }).join('')}</div>`).join('') +
+    (r===null ? '<button onclick="finishExam()">Vyhodnotit</button> <button onclick="closeExam()">Zavřít</button>'
+      : `<p><b>${r} z ${exam.qs.length} správně.</b> ${r>=12 ? 'Test splněn, XP se počítá jen jednou.' : 'Na splnění potřebuješ aspoň 12.'}</p><button onclick="startExam(${c})">Zkusit znovu</button> <button onclick="closeExam()">Zavřít</button>`) + '</div>';
+}
+
 // nejdelší série dní po sobě, kdy je zapsané aspoň jedno jídlo
 function streak(){
   const dates = Object.keys(data.days).filter(k => data.days[k].foods.length && k<=today()).sort();
@@ -2224,6 +2259,7 @@ function badgeLists(){
   list.push(['Série 60 dní',row,60],['Série 100 dní',row,100],['Zapsáno 1000 potravin',foods.length,1000],['100 různých potravin',kinds,100],
     ['5 vlastních jídel',data.meals.length,5],['Ovoce a zelenina 50×',veg,50],['Ovoce a zelenina 200×',veg,200],['Pití 100 dní',drink,100]);
   list.push(...sportList);
+  allCats().forEach(([n]) => quizList.push([`Test: ${n}`, data.tests.includes(n)?1:0, 1]));
   list.push(...quizList);
   return {list, quizList, sportList};
 }
@@ -2232,7 +2268,7 @@ const badgeTiers = [
   [100,['Série 100 dní','Sport 100×','Zapsáno 1000 potravin','30 kvízů','Všechny kvízy','Všechny pokročilé','20× bez chyby','5000 minut pohybu','Spáleno 20 000 kcal','Ovoce a zelenina 200×','Pití 100 dní']],
   [50,['Série 30 dní','Série 60 dní','Sport 20×','Sport 50×','Zapsáno 300 potravin','100 různých potravin','15 kvízů','20 kvízů','Všechny základy','10× bez chyby','1000 minut pohybu','Ovoce a zelenina 50×','Pití 50 dní']],
   [10,['První kvíz','3 kvízy','První bez chyby','První sport','Série 3 dny','První vlastní jídlo','Pití 5 dní']]];
-const badgeXp = name => name.startsWith('Úroveň ') ? 0 : (badgeTiers.find(t => t[1].includes(name)) || [25])[0];
+const badgeXp = name => name.startsWith('Test: ') ? 50 : name.startsWith('Úroveň ') ? 0 : (badgeTiers.find(t => t[1].includes(name)) || [25])[0];
 // udělí nové odznaky a XP za každý jen jednou (XP se přičtou k dnešku)
 function award(){
   badgeLists().list.forEach(([n,v,need]) => {
@@ -2737,7 +2773,7 @@ const round = n => Math.round(n*10)/10;
 const num = s => Number(String(s).replace(',','.'));
 
 function blank(){
-  return {paid:[],selfSport:null,perfect:[],sportWater:false,know:null,meals:[],weights:{},trackW:false,goal:null,badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
+  return {tests:[],paid:[],selfSport:null,perfect:[],sportWater:false,know:null,meals:[],weights:{},trackW:false,goal:null,badges:[],quizzes:[],ml:true,waterGoal:2000,unlocked:[],profile:{},xp:0,days:{},activity:'Mírná aktivita',targets:{kcal:2100,p:120,c:250,f:70,v:30}};
 }
 function load(){
   let d;
@@ -2867,7 +2903,7 @@ function favorites(){
   }));
   const all = [...map.values()];
   const recent = all.slice().sort((a,b) => b.last.localeCompare(a.last)).slice(0,3);
-  const often = all.filter(x => x.n>1 && !recent.includes(x)).sort((a,b) => b.n-a.n).slice(0,5);
+  const often = all.filter(x => x.n>1 && !recent.includes(x)).sort((a,b) => b.n-a.n).slice(0,5-recent.length);
   return recent.concat(often).map(x => x.f);
 }
 function favList(){
